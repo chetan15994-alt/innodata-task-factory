@@ -39,4 +39,4 @@ During pipeline development, three real prompt/selector issues were surfaced and
 |---|---|---|
 | `factory/llm.py` (`google-genai`, `anthropic`, `openai`) | Live API client (`gemini-2.5-flash`, temp 0.7 / 0.2 / 0.1) | Configured in `config/factory.yaml`; USD 0.00 during cached replay |
 | Antigravity (`antigravity-coding-agent`) | Authored pipeline code + Stage 2/4 `cache/llm/` entries (no `.env` API key set) | 16 cached calls (1 propose, 5 instructions, 5 solutions, 5 tests) |
-| Harbor `0.25.0` + Docker | `nop` (`k=1`), `oracle` (`k=1`, `k=3`), mutation & cross-task containers | 245.15 s total validation wall time across all 5 tasks |
+| Harbor `0.25.0` + Docker | `nop` (`k=1`), `oracle` (`k=1`, `k=3`), mutation & cross-task containers | 188.97 s total validation wall time across all 5 tasks |

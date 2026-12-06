@@ -28,7 +28,7 @@
       "description": "Line 92: swap Or -> And",
       "killed": true,
       "exit_code": 1,
-      "summary": "1 failed, 4 passed in 0.03s"
+      "summary": "1 failed, 4 passed in 0.02s"
     },
     {
       "id": "M02",
@@ -38,7 +38,7 @@
       "description": "Line 94: flip IsNot -> Is",
       "killed": true,
       "exit_code": 1,
-      "summary": "1 failed, 4 passed in 0.02s"
+      "summary": "1 failed, 4 passed in 0.01s"
     },
     {
       "id": "M03",
@@ -48,7 +48,7 @@
       "description": "Line 94: replace if-body with pass",
       "killed": true,
       "exit_code": 1,
-      "summary": "1 failed, 4 passed in 0.02s"
+      "summary": "1 failed, 4 passed in 0.01s"
     },
     {
       "id": "M04",
@@ -68,7 +68,7 @@
       "description": "Line 2042: replace return value with None",
       "killed": true,
       "exit_code": 1,
-      "summary": "1 failed in 0.02s"
+      "summary": "1 failed in 0.01s"
     },
     {
       "id": "M06",
@@ -78,7 +78,7 @@
       "description": "Line 94: swap And -> Or",
       "killed": true,
       "exit_code": 1,
-      "summary": "1 failed in 0.04s"
+      "summary": "1 failed in 0.03s"
     },
     {
       "id": "M07",
@@ -98,7 +98,7 @@
       "description": "Line 86: replace if-body with pass",
       "killed": true,
       "exit_code": 1,
-      "summary": "1 failed in 0.04s"
+      "summary": "1 failed in 0.03s"
     },
     {
       "id": "M09",
@@ -108,7 +108,7 @@
       "description": "Line 1863: negate condition `if name in self._command_aliases`",
       "killed": true,
       "exit_code": 1,
-      "summary": "1 failed in 0.04s"
+      "summary": "1 failed in 0.02s"
     },
     {
       "id": "M10",
@@ -118,7 +118,7 @@
       "description": "Line 101: replace return value with None",
       "killed": true,
       "exit_code": 1,
-      "summary": "1 failed in 0.02s"
+      "summary": "1 failed in 0.01s"
     },
     {
       "id": "M11",
@@ -128,7 +128,7 @@
       "description": "Line 1875: swap And -> Or",
       "killed": true,
       "exit_code": 1,
-      "summary": "1 failed in 0.04s"
+      "summary": "1 failed in 0.02s"
     },
     {
       "id": "M12",
@@ -138,7 +138,7 @@
       "description": "Line 1870: flip In -> NotIn",
       "killed": true,
       "exit_code": 1,
-      "summary": "1 failed in 0.04s"
+      "summary": "1 failed in 0.02s"
     },
     {
       "id": "M13",
@@ -158,7 +158,7 @@
       "description": "Line 1870: negate condition `if alias in self.commands`",
       "killed": true,
       "exit_code": 1,
-      "summary": "1 failed in 0.04s"
+      "summary": "1 failed in 0.03s"
     },
     {
       "id": "M15",
@@ -168,7 +168,7 @@
       "description": "Line 87: replace return value with None",
       "killed": true,
       "exit_code": 1,
-      "summary": "1 failed, 1 passed in 0.04s"
+      "summary": "1 failed, 1 passed in 0.02s"
     },
     {
       "id": "M16",
@@ -188,7 +188,7 @@
       "description": "Line 98: replace if-body with pass",
       "killed": true,
       "exit_code": 1,
-      "summary": "1 failed, 4 passed in 0.02s"
+      "summary": "1 failed, 4 passed in 0.01s"
     },
     {
       "id": "M18",
@@ -198,7 +198,7 @@
       "description": "Line 86: negate condition `if not aliases`",
       "killed": true,
       "exit_code": 1,
-      "summary": "1 failed in 0.04s"
+      "summary": "1 failed in 0.03s"
     },
     {
       "id": "M19",
@@ -218,7 +218,7 @@
       "description": "Line 98: flip In -> NotIn",
       "killed": true,
       "exit_code": 1,
-      "summary": "1 failed in 0.04s"
+      "summary": "1 failed in 0.03s"
     },
     {
       "id": "M21",
@@ -238,7 +238,7 @@
       "description": "Line 712: negate condition `if isinstance(command, Group)`",
       "killed": true,
       "exit_code": 1,
-      "summary": "1 failed, 5 passed in 0.02s"
+      "summary": "1 failed, 5 passed in 0.01s"
     },
     {
       "id": "M23",
@@ -248,7 +248,7 @@
       "description": "Line 1875: flip NotEq -> Eq",
       "killed": true,
       "exit_code": 1,
-      "summary": "1 failed, 3 passed in 0.02s"
+      "summary": "1 failed, 3 passed in 0.01s"
     },
     {
       "id": "M24",
@@ -258,7 +258,7 @@
       "description": "Line 2081: replace if-body with pass",
       "killed": true,
       "exit_code": 1,
-      "summary": "1 failed, 1 passed in 0.02s"
+      "summary": "1 failed, 1 passed in 0.01s"
     },
     {
       "id": "M25",
@@ -268,7 +268,7 @@
       "description": "Line 94: negate condition `if primary_name is not None and alias == primary_name`",
       "killed": true,
       "exit_code": 1,
-      "summary": "1 failed in 0.04s"
+      "summary": "1 failed in 0.03s"
     }
   ]
 }

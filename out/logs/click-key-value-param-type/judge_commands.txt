@@ -1,5 +1,5 @@
 $ harbor run -p tasks/click-key-value-param-type -a nop -k 1 -o out/runs/click-key-value-param-type/nop --no-delete -y
-  1/1 Mean: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:09 0:00:00
+  1/1 Mean: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:07 0:00:00
 adhoc • nop
 ┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
 ┃ Trials ┃ Exceptions ┃  Mean ┃
@@ -14,16 +14,16 @@ adhoc • nop
 └────────┴───────┘
 
 Job Info
-Total runtime: 9s
+Total runtime: 7s
 Results written to 
 /Users/akkic/Documents/GenAI_Projects/innodata_hackathon/out/runs/click-key-valu
-e-param-type/nop/2026-12-06__17-13-42/result.json
+e-param-type/nop/2026-12-06__17-48-57/result.json
 Inspect results by running `harbor view 
 /Users/akkic/Documents/GenAI_Projects/innodata_hackathon/out/runs/click-key-valu
 e-param-type/nop`
 Share results by running `harbor upload 
 /Users/akkic/Documents/GenAI_Projects/innodata_hackathon/out/runs/click-key-valu
-e-param-type/nop/2026-12-06__17-13-42`
+e-param-type/nop/2026-12-06__17-48-57`
 
 
 
@@ -62,7 +62,7 @@ e-param-type/nop/2026-12-06__17-13-42`
 ........................................................................ [ 94%]
 ........................................................................ [ 97%]
 ..........................................................               [100%]
-2434 passed in 3.17s
+2434 passed in 2.08s
 ============================= test session starts ==============================
 platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python3.12
 rootdir: /app
@@ -1166,13 +1166,13 @@ FAILED tests/test_feature.py::test_key_value_envvar_splitting_with_multiple
 FAILED tests/test_feature.py::test_key_value_default_mapping_passthrough - At...
 FAILED tests/test_feature.py::test_key_value_constructor_and_info_dict - Attr...
 FAILED tests/test_feature.py::test_key_value_default_none_and_non_kv_coexistence
-============================== 12 failed in 0.09s ==============================
+============================== 12 failed in 0.06s ==============================
 P2P_SUMMARY: total=2434 bad=0
 F2P_SUMMARY: total=12 passed=0 reward=0.0
 
 
 $ harbor run -p tasks/click-key-value-param-type -a oracle -k 1 -o out/runs/click-key-value-param-type/oracle --no-delete -y
-  1/1 Mean: 1.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:09 0:00:00
+  1/1 Mean: 1.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:07 0:00:00
 adhoc • oracle
 ┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
 ┃ Trials ┃ Exceptions ┃  Mean ┃
@@ -1187,16 +1187,16 @@ adhoc • oracle
 └────────┴───────┘
 
 Job Info
-Total runtime: 9s
+Total runtime: 7s
 Results written to 
 /Users/akkic/Documents/GenAI_Projects/innodata_hackathon/out/runs/click-key-valu
-e-param-type/oracle/2026-12-06__17-13-54/result.json
+e-param-type/oracle/2026-12-06__17-49-06/result.json
 Inspect results by running `harbor view 
 /Users/akkic/Documents/GenAI_Projects/innodata_hackathon/out/runs/click-key-valu
 e-param-type/oracle`
 Share results by running `harbor upload 
 /Users/akkic/Documents/GenAI_Projects/innodata_hackathon/out/runs/click-key-valu
-e-param-type/oracle/2026-12-06__17-13-54`
+e-param-type/oracle/2026-12-06__17-49-06`
 
 
 
@@ -1235,7 +1235,7 @@ e-param-type/oracle/2026-12-06__17-13-54`
 ........................................................................ [ 94%]
 ........................................................................ [ 97%]
 ..........................................................               [100%]
-2434 passed in 3.18s
+2434 passed in 2.08s
 ============================= test session starts ==============================
 platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python3.12
 rootdir: /app
@@ -1270,7 +1270,7 @@ PASSED tests/test_feature.py::test_key_value_envvar_splitting_with_multiple
 PASSED tests/test_feature.py::test_key_value_default_mapping_passthrough
 PASSED tests/test_feature.py::test_key_value_constructor_and_info_dict
 PASSED tests/test_feature.py::test_key_value_default_none_and_non_kv_coexistence
-============================== 12 passed in 0.03s ==============================
+============================== 12 passed in 0.02s ==============================
 P2P_SUMMARY: total=2434 bad=0
 F2P_SUMMARY: total=12 passed=12 reward=1.0
 

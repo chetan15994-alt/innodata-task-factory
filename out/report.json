@@ -86,8 +86,8 @@
       ],
       "instruction_leak_clean": true,
       "repair_rounds": 0,
-      "build_sec": 0.06,
-      "run_sec": 53.54
+      "build_sec": 0.05,
+      "run_sec": 42.96
     },
     {
       "task_id": "click-duration-param-type",
@@ -107,8 +107,8 @@
       ],
       "mutants_generated": 74,
       "mutants_tested": 25,
-      "mutants_killed": 22,
-      "mutation_kill_rate": 0.88,
+      "mutants_killed": 23,
+      "mutation_kill_rate": 0.92,
       "mutation_survivors": [
         {
           "id": "M13",
@@ -118,17 +118,7 @@
           "description": "Line 577: swap Or -> And",
           "killed": false,
           "exit_code": 0,
-          "summary": "27 passed in 0.02s"
-        },
-        {
-          "id": "M14",
-          "operator": "cmp_flip",
-          "file_path": "src/click/types.py",
-          "line": 626,
-          "description": "Line 626: flip Lt -> LtE",
-          "killed": false,
-          "exit_code": 0,
-          "summary": "27 passed in 0.02s"
+          "summary": "27 passed in 0.01s"
         },
         {
           "id": "M22",
@@ -138,13 +128,13 @@
           "description": "Line 556: replace if-body with pass",
           "killed": false,
           "exit_code": 0,
-          "summary": "27 passed in 0.02s"
+          "summary": "27 passed in 0.01s"
         }
       ],
       "instruction_leak_clean": true,
       "repair_rounds": 0,
-      "build_sec": 0.06,
-      "run_sec": 46.03
+      "build_sec": 0.05,
+      "run_sec": 36.09
     },
     {
       "task_id": "click-key-value-param-type",
@@ -175,13 +165,13 @@
           "description": "Line 2571: swap And -> Or",
           "killed": false,
           "exit_code": 0,
-          "summary": "12 passed in 0.03s"
+          "summary": "12 passed in 0.02s"
         }
       ],
       "instruction_leak_clean": true,
       "repair_rounds": 0,
-      "build_sec": 0.06,
-      "run_sec": 48.5
+      "build_sec": 0.04,
+      "run_sec": 37.02
     },
     {
       "task_id": "click-mutually-exclusive-options",
@@ -217,8 +207,8 @@
       ],
       "instruction_leak_clean": true,
       "repair_rounds": 0,
-      "build_sec": 0.07,
-      "run_sec": 50.45
+      "build_sec": 0.04,
+      "run_sec": 38.18
     },
     {
       "task_id": "click-option-help-sections",
@@ -243,18 +233,18 @@
       "mutation_survivors": [],
       "instruction_leak_clean": true,
       "repair_rounds": 0,
-      "build_sec": 0.07,
-      "run_sec": 46.31
+      "build_sec": 0.05,
+      "run_sec": 34.49
     }
   ],
   "summary": {
     "total_tasks": 5,
     "tasks_passed": 5,
     "total_mutants_tested": 113,
-    "total_mutants_killed": 107,
-    "overall_mutation_kill_rate": 0.9469,
+    "total_mutants_killed": 108,
+    "overall_mutation_kill_rate": 0.9558,
     "cross_task_passed": true,
-    "total_wall_sec": 245.15
+    "total_wall_sec": 188.97
   },
   "variation": {
     "tasks": [

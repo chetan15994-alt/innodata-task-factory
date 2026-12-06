@@ -1,5 +1,5 @@
 $ harbor run -p tasks/click-duration-param-type -a nop -k 1 -o out/runs/click-duration-param-type/nop --no-delete -y
-  1/1 Mean: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:09 0:00:00
+  1/1 Mean: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:07 0:00:00
 adhoc • nop
 ┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
 ┃ Trials ┃ Exceptions ┃  Mean ┃
@@ -14,16 +14,16 @@ adhoc • nop
 └────────┴───────┘
 
 Job Info
-Total runtime: 9s
+Total runtime: 7s
 Results written to 
 /Users/akkic/Documents/GenAI_Projects/innodata_hackathon/out/runs/click-duration
--param-type/nop/2026-12-06__17-12-56/result.json
+-param-type/nop/2026-12-06__17-48-21/result.json
 Inspect results by running `harbor view 
 /Users/akkic/Documents/GenAI_Projects/innodata_hackathon/out/runs/click-duration
 -param-type/nop`
 Share results by running `harbor upload 
 /Users/akkic/Documents/GenAI_Projects/innodata_hackathon/out/runs/click-duration
--param-type/nop/2026-12-06__17-12-56`
+-param-type/nop/2026-12-06__17-48-21`
 
 
 
@@ -62,7 +62,7 @@ Share results by running `harbor upload
 ........................................................................ [ 94%]
 ........................................................................ [ 97%]
 ..........................................................               [100%]
-2434 passed in 3.33s
+2434 passed in 2.07s
 ============================= test session starts ==============================
 platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python3.12
 rootdir: /app
@@ -2660,13 +2660,13 @@ FAILED tests/test_feature.py::test_duration_timedelta_passthrough_and_negative_r
 FAILED tests/test_feature.py::test_duration_default_passthrough_and_help_metavar
 FAILED tests/test_feature.py::test_duration_envvar_and_multiple - AttributeEr...
 FAILED tests/test_feature.py::test_duration_to_info_dict - AttributeError: Du...
-============================== 27 failed in 0.15s ==============================
+============================== 27 failed in 0.10s ==============================
 P2P_SUMMARY: total=2434 bad=0
 F2P_SUMMARY: total=27 passed=0 reward=0.0
 
 
 $ harbor run -p tasks/click-duration-param-type -a oracle -k 1 -o out/runs/click-duration-param-type/oracle --no-delete -y
-  1/1 Mean: 1.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:09 0:00:00
+  1/1 Mean: 1.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:07 0:00:00
 adhoc • oracle
 ┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
 ┃ Trials ┃ Exceptions ┃  Mean ┃
@@ -2681,16 +2681,16 @@ adhoc • oracle
 └────────┴───────┘
 
 Job Info
-Total runtime: 9s
+Total runtime: 7s
 Results written to 
 /Users/akkic/Documents/GenAI_Projects/innodata_hackathon/out/runs/click-duration
--param-type/oracle/2026-12-06__17-13-08/result.json
+-param-type/oracle/2026-12-06__17-48-30/result.json
 Inspect results by running `harbor view 
 /Users/akkic/Documents/GenAI_Projects/innodata_hackathon/out/runs/click-duration
 -param-type/oracle`
 Share results by running `harbor upload 
 /Users/akkic/Documents/GenAI_Projects/innodata_hackathon/out/runs/click-duration
--param-type/oracle/2026-12-06__17-13-08`
+-param-type/oracle/2026-12-06__17-48-30`
 
 
 
@@ -2729,7 +2729,7 @@ Share results by running `harbor upload
 ........................................................................ [ 94%]
 ........................................................................ [ 97%]
 ..........................................................               [100%]
-2434 passed in 3.21s
+2434 passed in 2.07s
 ============================= test session starts ==============================
 platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python3.12
 rootdir: /app
@@ -2794,7 +2794,7 @@ PASSED tests/test_feature.py::test_duration_timedelta_passthrough_and_negative_r
 PASSED tests/test_feature.py::test_duration_default_passthrough_and_help_metavar
 PASSED tests/test_feature.py::test_duration_envvar_and_multiple
 PASSED tests/test_feature.py::test_duration_to_info_dict
-============================== 27 passed in 0.04s ==============================
+============================== 27 passed in 0.03s ==============================
 P2P_SUMMARY: total=2434 bad=0
 F2P_SUMMARY: total=27 passed=27 reward=1.0
 

@@ -2,7 +2,7 @@ $ harbor run -p tasks/click-command-aliases -a nop -k 1 -o out/runs/click-comman
 Tip: There are many benchmarks available in Harbor's registry.
 Run `harbor datasets list` to see all available datasets.
 
-  1/1 Mean: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:09 0:00:00
+  1/1 Mean: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:07 0:00:00
 adhoc • nop
 ┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
 ┃ Trials ┃ Exceptions ┃  Mean ┃
@@ -17,16 +17,16 @@ adhoc • nop
 └────────┴───────┘
 
 Job Info
-Total runtime: 9s
+Total runtime: 7s
 Results written to 
 /Users/akkic/Documents/GenAI_Projects/innodata_hackathon/out/runs/click-command-
-aliases/nop/2026-12-06__17-12-03/result.json
+aliases/nop/2026-12-06__17-47-38/result.json
 Inspect results by running `harbor view 
 /Users/akkic/Documents/GenAI_Projects/innodata_hackathon/out/runs/click-command-
 aliases/nop`
 Share results by running `harbor upload 
 /Users/akkic/Documents/GenAI_Projects/innodata_hackathon/out/runs/click-command-
-aliases/nop/2026-12-06__17-12-03`
+aliases/nop/2026-12-06__17-47-38`
 
 
 
@@ -65,7 +65,7 @@ aliases/nop/2026-12-06__17-12-03`
 ........................................................................ [ 94%]
 ........................................................................ [ 97%]
 ..........................................................               [100%]
-2434 passed in 3.17s
+2434 passed in 2.10s
 ============================= test session starts ==============================
 platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python3.12
 rootdir: /app
@@ -101,7 +101,7 @@ src/click/core.py:1853: in decorator
                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-f = <function test_command_aliases_invocation_and_info_name.<locals>.remove at 0xffff806ae160>
+f = <function test_command_aliases_invocation_and_info_name.<locals>.remove at 0xffffa0c1e160>
 
     def decorator(f: _AnyCallable) -> CmdType:
         if isinstance(f, Command):
@@ -183,11 +183,11 @@ src/click/decorators.py:248: in decorator
           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0xffff806a1af0>
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0xffffa0c11c70>
 name = 'config', commands = None, invoke_without_command = False
 no_args_is_help = None, subcommand_metavar = None, chain = False
 result_callback = None
-kwargs = {'callback': <function test_nested_group_aliases.<locals>.config at 0xffff806ad580>, 'params': [], 'aliases': ['cfg'], 'help': None}
+kwargs = {'callback': <function test_nested_group_aliases.<locals>.config at 0xffffa0c1d580>, 'params': [], 'aliases': ['cfg'], 'help': None}
 
     def __init__(
         self,
@@ -223,7 +223,7 @@ src/click/core.py:1853: in decorator
                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-f = <function test_alias_collisions_raise_value_error.<locals>.remove at 0xffff806ae480>
+f = <function test_alias_collisions_raise_value_error.<locals>.remove at 0xffffa0c1e480>
 
     def decorator(f: _AnyCallable) -> CmdType:
         if isinstance(f, Command):
@@ -288,7 +288,7 @@ src/click/core.py:1853: in decorator
                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-f = <function test_alias_shell_completion_lists_primary_only_and_resolves_alias.<locals>.remove at 0xffff806aed40>
+f = <function test_alias_shell_completion_lists_primary_only_and_resolves_alias.<locals>.remove at 0xffffa0c1ed40>
 
     def decorator(f: _AnyCallable) -> CmdType:
         if isinstance(f, Command):
@@ -345,7 +345,7 @@ src/click/core.py:1853: in decorator
                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-f = <function test_hidden_aliased_command_excluded_from_help.<locals>.secret at 0xffff806ad6c0>
+f = <function test_hidden_aliased_command_excluded_from_help.<locals>.secret at 0xffffa0c1d6c0>
 
     def decorator(f: _AnyCallable) -> CmdType:
         if isinstance(f, Command):
@@ -402,7 +402,7 @@ src/click/core.py:1853: in decorator
                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-f = <function test_alias_with_token_normalize_func.<locals>.remove at 0xffff806aede0>
+f = <function test_alias_with_token_normalize_func.<locals>.remove at 0xffffa0c1ede0>
 
     def decorator(f: _AnyCallable) -> CmdType:
         if isinstance(f, Command):
@@ -450,13 +450,13 @@ FAILED tests/test_feature.py::test_alias_validation_errors - TypeError: Comma...
 FAILED tests/test_feature.py::test_alias_shell_completion_lists_primary_only_and_resolves_alias
 FAILED tests/test_feature.py::test_hidden_aliased_command_excluded_from_help
 FAILED tests/test_feature.py::test_alias_with_token_normalize_func - TypeErro...
-============================== 8 failed in 0.21s ===============================
+============================== 8 failed in 0.14s ===============================
 P2P_SUMMARY: total=2434 bad=0
 F2P_SUMMARY: total=8 passed=0 reward=0.0
 
 
 $ harbor run -p tasks/click-command-aliases -a oracle -k 1 -o out/runs/click-command-aliases/oracle --no-delete -y
-  1/1 Mean: 1.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:09 0:00:00
+  1/1 Mean: 1.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:07 0:00:00
 adhoc • oracle
 ┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
 ┃ Trials ┃ Exceptions ┃  Mean ┃
@@ -471,16 +471,16 @@ adhoc • oracle
 └────────┴───────┘
 
 Job Info
-Total runtime: 9s
+Total runtime: 7s
 Results written to 
 /Users/akkic/Documents/GenAI_Projects/innodata_hackathon/out/runs/click-command-
-aliases/oracle/2026-12-06__17-12-15/result.json
+aliases/oracle/2026-12-06__17-47-48/result.json
 Inspect results by running `harbor view 
 /Users/akkic/Documents/GenAI_Projects/innodata_hackathon/out/runs/click-command-
 aliases/oracle`
 Share results by running `harbor upload 
 /Users/akkic/Documents/GenAI_Projects/innodata_hackathon/out/runs/click-command-
-aliases/oracle/2026-12-06__17-12-15`
+aliases/oracle/2026-12-06__17-47-48`
 
 
 
@@ -519,7 +519,7 @@ aliases/oracle/2026-12-06__17-12-15`
 ........................................................................ [ 94%]
 ........................................................................ [ 97%]
 ..........................................................               [100%]
-2434 passed in 3.16s
+2434 passed in 2.08s
 ============================= test session starts ==============================
 platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python3.12
 rootdir: /app

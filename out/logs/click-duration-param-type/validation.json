@@ -4,11 +4,11 @@
   "passed": true,
   "failed_gate": null,
   "repair_rounds": 0,
-  "run_sec": 46.03,
+  "run_sec": 36.09,
   "gates": {
     "G1_build": {
       "passed": true,
-      "build_sec": 0.06,
+      "build_sec": 0.05,
       "lint_returncode": 0,
       "lint_output": ""
     },
@@ -50,8 +50,8 @@
     "G5_mutation": {
       "passed": true,
       "mutants_tested": 25,
-      "killed": 22,
-      "kill_rate": 0.88
+      "killed": 23,
+      "kill_rate": 0.92
     },
     "G6_instruction_leak": {
       "passed": true,

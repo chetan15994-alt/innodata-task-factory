@@ -6,15 +6,15 @@ Baseline click pytest suite (in container): 2434 passed, 24 skipped, 1 xfailed.
 
 ## Validation summary
 
-Tasks passed: **5/5** | Overall mutation kill rate: **94.7%** (107/113) | Cross-task isolation passed: **True**.
+Tasks passed: **5/5** | Overall mutation kill rate: **95.6%** (108/113) | Cross-task isolation passed: **True**.
 
 | Task ID | Changed lines | Feature tests | Nop | Oracle (x3) | Kill rate | Repairs | Build (s) | Run (s) |
 |---|---|---|---|---|---|---|---|---|
-| `click-command-aliases` | +94/-6 | 8 | 0.0 | 1.0, 1.0, 1.0 | 96.0% (24/25) | 0 | 0.06 | 53.54 |
-| `click-duration-param-type` | +131/-0 | 8 | 0.0 | 1.0, 1.0, 1.0 | 88.0% (22/25) | 0 | 0.06 | 46.03 |
-| `click-key-value-param-type` | +121/-2 | 10 | 0.0 | 1.0, 1.0, 1.0 | 96.0% (24/25) | 0 | 0.06 | 48.5 |
-| `click-mutually-exclusive-options` | +94/-0 | 7 | 0.0 | 1.0, 1.0, 1.0 | 96.0% (24/25) | 0 | 0.07 | 50.45 |
-| `click-option-help-sections` | +24/-5 | 8 | 0.0 | 1.0, 1.0, 1.0 | 100.0% (13/13) | 0 | 0.07 | 46.31 |
+| `click-command-aliases` | +94/-6 | 8 | 0.0 | 1.0, 1.0, 1.0 | 96.0% (24/25) | 0 | 0.05 | 42.96 |
+| `click-duration-param-type` | +131/-0 | 8 | 0.0 | 1.0, 1.0, 1.0 | 92.0% (23/25) | 0 | 0.05 | 36.09 |
+| `click-key-value-param-type` | +121/-2 | 10 | 0.0 | 1.0, 1.0, 1.0 | 96.0% (24/25) | 0 | 0.04 | 37.02 |
+| `click-mutually-exclusive-options` | +94/-0 | 7 | 0.0 | 1.0, 1.0, 1.0 | 96.0% (24/25) | 0 | 0.04 | 38.18 |
+| `click-option-help-sections` | +24/-5 | 8 | 0.0 | 1.0, 1.0, 1.0 | 100.0% (13/13) | 0 | 0.05 | 34.49 |
 
 ## Rejected candidates
 

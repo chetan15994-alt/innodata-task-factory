@@ -27,7 +27,7 @@
       "description": "Line 1302: negate condition `if rv is not None and (not isinstance(param, Argument))`",
       "killed": true,
       "exit_code": 1,
-      "summary": "1 failed in 0.02s"
+      "summary": "1 failed in 0.01s"
     },
     {
       "id": "M03",
@@ -37,7 +37,7 @@
       "description": "Line 1303: swap Or -> And",
       "killed": true,
       "exit_code": 1,
-      "summary": "1 failed in 0.02s"
+      "summary": "1 failed in 0.01s"
     },
     {
       "id": "M04",
@@ -47,7 +47,7 @@
       "description": "Line 1306: replace if-body with pass",
       "killed": true,
       "exit_code": 1,
-      "summary": "1 failed in 0.02s"
+      "summary": "1 failed in 0.01s"
     },
     {
       "id": "M05",
@@ -67,7 +67,7 @@
       "description": "Line 3059: flip IsNot -> Is",
       "killed": true,
       "exit_code": 1,
-      "summary": "1 failed in 0.04s"
+      "summary": "1 failed in 0.03s"
     },
     {
       "id": "M07",
@@ -77,7 +77,7 @@
       "description": "Line 3059: replace if-body with pass",
       "killed": true,
       "exit_code": 1,
-      "summary": "1 failed, 5 passed in 0.02s"
+      "summary": "1 failed, 5 passed in 0.01s"
     },
     {
       "id": "M08",
@@ -87,7 +87,7 @@
       "description": "Line 3059: negate condition `if help_section is not None`",
       "killed": true,
       "exit_code": 1,
-      "summary": "1 failed in 0.04s"
+      "summary": "1 failed in 0.03s"
     },
     {
       "id": "M09",
@@ -97,7 +97,7 @@
       "description": "Line 3060: swap Or -> And",
       "killed": true,
       "exit_code": 1,
-      "summary": "1 failed, 5 passed in 0.02s"
+      "summary": "1 failed, 5 passed in 0.01s"
     },
     {
       "id": "M10",
@@ -107,7 +107,7 @@
       "description": "Line 3060: replace if-body with pass",
       "killed": true,
       "exit_code": 1,
-      "summary": "1 failed, 5 passed in 0.02s"
+      "summary": "1 failed, 5 passed in 0.01s"
     },
     {
       "id": "M11",
@@ -117,7 +117,7 @@
       "description": "Line 3060: negate condition `if not isinstance(help_section, str) or not help_section.strip()`",
       "killed": true,
       "exit_code": 1,
-      "summary": "1 failed in 0.04s"
+      "summary": "1 failed in 0.03s"
     },
     {
       "id": "M12",
@@ -127,7 +127,7 @@
       "description": "Line 305: replace if-body with pass",
       "killed": true,
       "exit_code": 1,
-      "summary": "1 failed in 0.02s"
+      "summary": "1 failed in 0.01s"
     },
     {
       "id": "M13",
@@ -137,7 +137,7 @@
       "description": "Line 305: negate condition `if row_list`",
       "killed": true,
       "exit_code": 1,
-      "summary": "1 failed in 0.02s"
+      "summary": "1 failed in 0.01s"
     }
   ]
 }

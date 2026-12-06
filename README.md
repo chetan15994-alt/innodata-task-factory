@@ -1,6 +1,6 @@
 # Innodata Task Factory
 
-A self-checking benchmark task factory that generates Harbor 0.25 feature-development tasks from `pallets/click` at release `8.5.1` (`cf19179e8e2fd54c601378cec9e0d21bb12b6fb1`). Five of five selected tasks pass the full validation suite (`nop` reward `0.0`, `oracle` reward `1.0` across three runs, 2,434 baseline regression tests passing), achieving an overall AST mutation kill rate of 94.7% (107 of 113 mutants killed) and 0.00 cross-task off-diagonal pass rate.
+A self-checking benchmark task factory that generates Harbor 0.25 feature-development tasks from `pallets/click` at release `8.5.1` (`cf19179e8e2fd54c601378cec9e0d21bb12b6fb1`). Five of five selected tasks pass the full validation suite (`nop` reward `0.0`, `oracle` reward `1.0` across three runs, 2,434 baseline regression tests passing), achieving an overall AST mutation kill rate of 95.6% (108 of 113 mutants killed) and 0.00 cross-task off-diagonal pass rate.
 
 ## Quick start for judges
 
@@ -22,7 +22,7 @@ All figures below are emitted from [out/report.json](out/report.json) and raw Ha
 
 | Task ID | Category | Changed lines | Feature tests | Nop | Oracle (x3) | Mutation kill rate | Cross-task |
 |---|---|---:|---:|---:|---|---:|---|
-| `click-duration-param-type` | `param-type` | +131 / -0 | 8 | 0.0 | 1.0 / 1.0 / 1.0 | 88.0% (22/25) | PASS |
+| `click-duration-param-type` | `param-type` | +131 / -0 | 8 | 0.0 | 1.0 / 1.0 / 1.0 | 92.0% (23/25) | PASS |
 | `click-mutually-exclusive-options` | `parameter-constraints` | +94 / -0 | 7 | 0.0 | 1.0 / 1.0 / 1.0 | 96.0% (24/25) | PASS |
 | `click-option-help-sections` | `help-rendering` | +24 / -5 | 8 | 0.0 | 1.0 / 1.0 / 1.0 | 100.0% (13/13) | PASS |
 | `click-command-aliases` | `command-dispatch` | +94 / -6 | 8 | 0.0 | 1.0 / 1.0 / 1.0 | 96.0% (24/25) | PASS |
@@ -61,6 +61,7 @@ flowchart LR
 ├── cache/llm/               # SHA-256 prompt-hashed responses enabling offline make replay
 ├── tasks/                   # Five self-contained Harbor 0.25 task packages
 ├── out/                     # report.json, report.md, variation_matrix.md, rejected/, logs/
+├── tests/                   # Offline unit, security, schema, and contract tests (make test)
 ├── docs/                    # TECHNICAL.md, VALIDATION.md, HARBOR_NOTES.md, diagrams/
 ├── deck/                    # 10-slide PDF submission deck (<= 5 MB)
 └── video/                   # Demo script, English SRT captions, and MP4 recording

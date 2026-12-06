@@ -4,11 +4,11 @@
   "passed": true,
   "failed_gate": null,
   "repair_rounds": 0,
-  "run_sec": 48.5,
+  "run_sec": 37.02,
   "gates": {
     "G1_build": {
       "passed": true,
-      "build_sec": 0.06,
+      "build_sec": 0.04,
       "lint_returncode": 0,
       "lint_output": ""
     },

@@ -8,11 +8,11 @@
       "passed": true,
       "failed_gate": null,
       "repair_rounds": 0,
-      "run_sec": 53.54,
+      "run_sec": 42.96,
       "gates": {
         "G1_build": {
           "passed": true,
-          "build_sec": 0.06,
+          "build_sec": 0.05,
           "lint_returncode": 0,
           "lint_output": ""
         },
@@ -70,11 +70,11 @@
       "passed": true,
       "failed_gate": null,
       "repair_rounds": 0,
-      "run_sec": 46.03,
+      "run_sec": 36.09,
       "gates": {
         "G1_build": {
           "passed": true,
-          "build_sec": 0.06,
+          "build_sec": 0.05,
           "lint_returncode": 0,
           "lint_output": ""
         },
@@ -116,8 +116,8 @@
         "G5_mutation": {
           "passed": true,
           "mutants_tested": 25,
-          "killed": 22,
-          "kill_rate": 0.88
+          "killed": 23,
+          "kill_rate": 0.92
         },
         "G6_instruction_leak": {
           "passed": true,
@@ -132,11 +132,11 @@
       "passed": true,
       "failed_gate": null,
       "repair_rounds": 0,
-      "run_sec": 48.5,
+      "run_sec": 37.02,
       "gates": {
         "G1_build": {
           "passed": true,
-          "build_sec": 0.06,
+          "build_sec": 0.04,
           "lint_returncode": 0,
           "lint_output": ""
         },
@@ -194,11 +194,11 @@
       "passed": true,
       "failed_gate": null,
       "repair_rounds": 0,
-      "run_sec": 50.45,
+      "run_sec": 38.18,
       "gates": {
         "G1_build": {
           "passed": true,
-          "build_sec": 0.07,
+          "build_sec": 0.04,
           "lint_returncode": 0,
           "lint_output": ""
         },
@@ -256,11 +256,11 @@
       "passed": true,
       "failed_gate": null,
       "repair_rounds": 0,
-      "run_sec": 46.31,
+      "run_sec": 34.49,
       "gates": {
         "G1_build": {
           "passed": true,
-          "build_sec": 0.07,
+          "build_sec": 0.05,
           "lint_returncode": 0,
           "lint_output": ""
         },

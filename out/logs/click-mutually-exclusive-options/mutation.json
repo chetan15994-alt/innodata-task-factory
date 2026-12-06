@@ -28,7 +28,7 @@
       "description": "Line 88: swap And -> Or",
       "killed": true,
       "exit_code": 1,
-      "summary": "1 failed, 4 passed in 0.06s"
+      "summary": "1 failed, 4 passed in 0.04s"
     },
     {
       "id": "M02",
@@ -38,7 +38,7 @@
       "description": "Line 122: flip Lt -> LtE",
       "killed": true,
       "exit_code": 1,
-      "summary": "1 failed, 3 passed in 0.02s"
+      "summary": "1 failed, 3 passed in 0.01s"
     },
     {
       "id": "M03",
@@ -48,7 +48,7 @@
       "description": "Line 126: constant 0 -> 1",
       "killed": true,
       "exit_code": 1,
-      "summary": "1 failed, 1 passed in 0.02s"
+      "summary": "1 failed, 1 passed in 0.01s"
     },
     {
       "id": "M04",
@@ -58,7 +58,7 @@
       "description": "Line 3482: replace if-body with pass",
       "killed": true,
       "exit_code": 1,
-      "summary": "1 failed, 4 passed in 0.02s"
+      "summary": "1 failed, 4 passed in 0.01s"
     },
     {
       "id": "M05",
@@ -78,7 +78,7 @@
       "description": "Line 3505: negate condition `if isinstance(p, Option) and p.name and (p.name != self.name) and (self.name in p.exclusive_with) and (p.name not in peers)`",
       "killed": true,
       "exit_code": 1,
-      "summary": "1 failed, 4 passed in 0.02s"
+      "summary": "1 failed, 4 passed in 0.01s"
     },
     {
       "id": "M07",
@@ -88,7 +88,7 @@
       "description": "Line 3513: replace return value with None",
       "killed": true,
       "exit_code": 1,
-      "summary": "1 failed, 4 passed in 0.02s"
+      "summary": "1 failed, 4 passed in 0.01s"
     },
     {
       "id": "M08",
@@ -108,7 +108,7 @@
       "description": "Line 122: flip IsNot -> Is",
       "killed": true,
       "exit_code": 1,
-      "summary": "1 failed, 1 passed in 0.02s"
+      "summary": "1 failed, 1 passed in 0.01s"
     },
     {
       "id": "M10",
@@ -118,7 +118,7 @@
       "description": "Line 127: constant 0 -> 1",
       "killed": true,
       "exit_code": 1,
-      "summary": "1 failed, 1 passed in 0.02s"
+      "summary": "1 failed, 1 passed in 0.01s"
     },
     {
       "id": "M11",
@@ -128,7 +128,7 @@
       "description": "Line 1442: replace if-body with pass",
       "killed": true,
       "exit_code": 1,
-      "summary": "1 failed, 1 passed in 0.02s"
+      "summary": "1 failed, 1 passed in 0.01s"
     },
     {
       "id": "M12",
@@ -138,7 +138,7 @@
       "description": "Line 3502: negate condition `if target in options_by_name`",
       "killed": true,
       "exit_code": 1,
-      "summary": "1 failed, 4 passed in 0.02s"
+      "summary": "1 failed, 4 passed in 0.01s"
     },
     {
       "id": "M13",
@@ -148,7 +148,7 @@
       "description": "Line 122: swap And -> Or",
       "killed": true,
       "exit_code": 1,
-      "summary": "1 failed in 0.02s"
+      "summary": "1 failed in 0.01s"
     },
     {
       "id": "M14",
@@ -158,7 +158,7 @@
       "description": "Line 113: flip LtE -> Lt",
       "killed": true,
       "exit_code": 1,
-      "summary": "1 failed in 0.02s"
+      "summary": "1 failed in 0.01s"
     },
     {
       "id": "M15",
@@ -168,7 +168,7 @@
       "description": "Line 3514: constant 0 -> 1",
       "killed": true,
       "exit_code": 1,
-      "summary": "1 failed, 4 passed in 0.02s"
+      "summary": "1 failed, 4 passed in 0.01s"
     },
     {
       "id": "M16",
@@ -178,7 +178,7 @@
       "description": "Line 88: replace if-body with pass",
       "killed": true,
       "exit_code": 1,
-      "summary": "1 failed, 5 passed in 0.02s"
+      "summary": "1 failed, 5 passed in 0.01s"
     },
     {
       "id": "M17",
@@ -188,7 +188,7 @@
       "description": "Line 3119: negate condition `if self.name and self.name in self.exclusive_with`",
       "killed": true,
       "exit_code": 1,
-      "summary": "1 failed in 0.04s"
+      "summary": "1 failed in 0.03s"
     },
     {
       "id": "M18",
@@ -198,7 +198,7 @@
       "description": "Line 3506: swap And -> Or",
       "killed": true,
       "exit_code": 1,
-      "summary": "1 failed, 4 passed in 0.02s"
+      "summary": "1 failed, 4 passed in 0.01s"
     },
     {
       "id": "M19",
@@ -208,7 +208,7 @@
       "description": "Line 116: flip In -> NotIn",
       "killed": true,
       "exit_code": 1,
-      "summary": "1 failed, 1 passed in 0.02s"
+      "summary": "1 failed, 1 passed in 0.01s"
     },
     {
       "id": "M20",
@@ -218,7 +218,7 @@
       "description": "Line 3505: replace if-body with pass",
       "killed": true,
       "exit_code": 1,
-      "summary": "1 failed, 4 passed in 0.02s"
+      "summary": "1 failed, 4 passed in 0.01s"
     },
     {
       "id": "M21",
@@ -228,7 +228,7 @@
       "description": "Line 1442: negate condition `if not ctx.resilient_parsing`",
       "killed": true,
       "exit_code": 1,
-      "summary": "1 failed, 1 passed in 0.02s"
+      "summary": "1 failed, 1 passed in 0.01s"
     },
     {
       "id": "M22",
@@ -238,7 +238,7 @@
       "description": "Line 124: swap And -> Or",
       "killed": true,
       "exit_code": 1,
-      "summary": "1 failed in 0.02s"
+      "summary": "1 failed in 0.01s"
     },
     {
       "id": "M23",
@@ -248,7 +248,7 @@
       "description": "Line 3510: flip NotIn -> In",
       "killed": true,
       "exit_code": 1,
-      "summary": "1 failed, 4 passed in 0.02s"
+      "summary": "1 failed, 4 passed in 0.01s"
     },
     {
       "id": "M24",
@@ -258,7 +258,7 @@
       "description": "Line 90: replace if-body with pass",
       "killed": true,
       "exit_code": 1,
-      "summary": "1 failed, 5 passed in 0.02s"
+      "summary": "1 failed, 5 passed in 0.01s"
     },
     {
       "id": "M25",

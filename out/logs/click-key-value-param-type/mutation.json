@@ -16,7 +16,7 @@
       "description": "Line 2571: swap And -> Or",
       "killed": false,
       "exit_code": 0,
-      "summary": "12 passed in 0.03s"
+      "summary": "12 passed in 0.02s"
     }
   ],
   "mutants": [
@@ -28,7 +28,7 @@
       "description": "Line 2571: swap And -> Or",
       "killed": false,
       "exit_code": 0,
-      "summary": "12 passed in 0.03s"
+      "summary": "12 passed in 0.02s"
     },
     {
       "id": "M02",
@@ -38,7 +38,7 @@
       "description": "Line 617: flip Eq -> NotEq",
       "killed": true,
       "exit_code": 1,
-      "summary": "1 failed, 6 passed in 0.02s"
+      "summary": "1 failed, 6 passed in 0.01s"
     },
     {
       "id": "M03",
@@ -48,7 +48,7 @@
       "description": "Line 2641: constant 1 -> 2",
       "killed": true,
       "exit_code": 1,
-      "summary": "1 failed, 11 passed in 0.02s"
+      "summary": "1 failed, 11 passed in 0.01s"
     },
     {
       "id": "M04",
@@ -58,7 +58,7 @@
       "description": "Line 2620: replace if-body with pass",
       "killed": true,
       "exit_code": 1,
-      "summary": "1 failed, 2 passed in 0.02s"
+      "summary": "1 failed, 2 passed in 0.01s"
     },
     {
       "id": "M05",
@@ -68,7 +68,7 @@
       "description": "Line 611: negate condition `if self.on_duplicate == 'error'`",
       "killed": true,
       "exit_code": 1,
-      "summary": "1 failed, 5 passed in 0.02s"
+      "summary": "1 failed, 5 passed in 0.01s"
     },
     {
       "id": "M06",
@@ -78,7 +78,7 @@
       "description": "Line 2572: replace return value with None",
       "killed": true,
       "exit_code": 1,
-      "summary": "1 failed, 11 passed in 0.02s"
+      "summary": "1 failed, 11 passed in 0.01s"
     },
     {
       "id": "M07",
@@ -88,7 +88,7 @@
       "description": "Line 2641: swap Or -> And",
       "killed": true,
       "exit_code": 1,
-      "summary": "1 failed, 4 passed in 0.02s"
+      "summary": "1 failed, 4 passed in 0.01s"
     },
     {
       "id": "M08",
@@ -98,7 +98,7 @@
       "description": "Line 611: flip Eq -> NotEq",
       "killed": true,
       "exit_code": 1,
-      "summary": "1 failed, 5 passed in 0.02s"
+      "summary": "1 failed, 5 passed in 0.01s"
     },
     {
       "id": "M09",
@@ -108,7 +108,7 @@
       "description": "Line 2667: constant 1 -> 2",
       "killed": true,
       "exit_code": 1,
-      "summary": "1 failed, 11 passed in 0.02s"
+      "summary": "1 failed, 11 passed in 0.01s"
     },
     {
       "id": "M10",
@@ -118,7 +118,7 @@
       "description": "Line 2570: replace if-body with pass",
       "killed": true,
       "exit_code": 1,
-      "summary": "1 failed, 11 passed in 0.02s"
+      "summary": "1 failed, 11 passed in 0.01s"
     },
     {
       "id": "M11",
@@ -128,7 +128,7 @@
       "description": "Line 2664: negate condition `if value is UNSET`",
       "killed": true,
       "exit_code": 1,
-      "summary": "1 failed in 0.02s"
+      "summary": "1 failed in 0.01s"
     },
     {
       "id": "M12",
@@ -138,7 +138,7 @@
       "description": "Line 622: replace return value with None",
       "killed": true,
       "exit_code": 1,
-      "summary": "1 failed, 2 passed in 0.02s"
+      "summary": "1 failed, 2 passed in 0.01s"
     },
     {
       "id": "M13",
@@ -148,7 +148,7 @@
       "description": "Line 2667: swap Or -> And",
       "killed": true,
       "exit_code": 1,
-      "summary": "1 failed, 11 passed in 0.02s"
+      "summary": "1 failed, 11 passed in 0.01s"
     },
     {
       "id": "M14",
@@ -158,7 +158,7 @@
       "description": "Line 610: flip In -> NotIn",
       "killed": true,
       "exit_code": 1,
-      "summary": "1 failed, 2 passed in 0.02s"
+      "summary": "1 failed, 2 passed in 0.01s"
     },
     {
       "id": "M15",
@@ -168,7 +168,7 @@
       "description": "Line 2667: replace if-body with pass",
       "killed": true,
       "exit_code": 1,
-      "summary": "1 failed, 11 passed in 0.02s"
+      "summary": "1 failed, 11 passed in 0.01s"
     },
     {
       "id": "M16",
@@ -178,7 +178,7 @@
       "description": "Line 576: negate condition `if not isinstance(value, str)`",
       "killed": true,
       "exit_code": 1,
-      "summary": "1 failed in 0.02s"
+      "summary": "1 failed in 0.01s"
     },
     {
       "id": "M17",
@@ -188,7 +188,7 @@
       "description": "Line 558: replace return value with None",
       "killed": true,
       "exit_code": 1,
-      "summary": "1 failed, 2 passed in 0.02s"
+      "summary": "1 failed, 2 passed in 0.01s"
     },
     {
       "id": "M18",
@@ -198,7 +198,7 @@
       "description": "Line 2665: swap And -> Or",
       "killed": true,
       "exit_code": 1,
-      "summary": "1 failed in 0.02s"
+      "summary": "1 failed in 0.01s"
     },
     {
       "id": "M19",
@@ -208,7 +208,7 @@
       "description": "Line 2667: flip Eq -> NotEq",
       "killed": true,
       "exit_code": 1,
-      "summary": "1 failed in 0.02s"
+      "summary": "1 failed in 0.01s"
     },
     {
       "id": "M20",
@@ -218,7 +218,7 @@
       "description": "Line 2665: replace if-body with pass",
       "killed": true,
       "exit_code": 1,
-      "summary": "1 failed, 3 passed in 0.02s"
+      "summary": "1 failed, 3 passed in 0.01s"
     },
     {
       "id": "M21",
@@ -228,7 +228,7 @@
       "description": "Line 2665: negate condition `if self.multiple and isinstance(self.type, types.KeyValue)`",
       "killed": true,
       "exit_code": 1,
-      "summary": "1 failed in 0.02s"
+      "summary": "1 failed in 0.01s"
     },
     {
       "id": "M22",
@@ -238,7 +238,7 @@
       "description": "Line 625: replace return value with None",
       "killed": true,
       "exit_code": 1,
-      "summary": "1 failed, 10 passed in 0.02s"
+      "summary": "1 failed, 10 passed in 0.01s"
     },
     {
       "id": "M23",
@@ -248,7 +248,7 @@
       "description": "Line 2641: swap And -> Or",
       "killed": true,
       "exit_code": 1,
-      "summary": "1 failed, 11 passed in 0.03s"
+      "summary": "1 failed, 11 passed in 0.01s"
     },
     {
       "id": "M24",
@@ -258,7 +258,7 @@
       "description": "Line 543: flip NotIn -> In",
       "killed": true,
       "exit_code": 1,
-      "summary": "1 failed in 0.03s"
+      "summary": "1 failed in 0.02s"
     },
     {
       "id": "M25",
@@ -268,7 +268,7 @@
       "description": "Line 617: replace if-body with pass",
       "killed": true,
       "exit_code": 1,
-      "summary": "1 failed, 6 passed in 0.02s"
+      "summary": "1 failed, 6 passed in 0.01s"
     }
   ]
 }
