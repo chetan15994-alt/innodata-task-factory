@@ -1,0 +1,5 @@
+flowchart TD
+    P["Proposed candidates: 12"] --> U["Passed upstream + collision checks: 9 (3 rejected)"]
+    U --> D["Diversity selection: 5 tasks"]
+    D --> H["Passed Harbor nop 0.0 / oracle 1.0 x3: 5"]
+    H --> M["Passed AST mutation >= 80% & cross-task: 5 shipped"]

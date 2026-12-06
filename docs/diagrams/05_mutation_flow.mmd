@@ -1,0 +1,9 @@
+flowchart LR
+    P["solution.patch<br/>Added + lines"] --> AST["Python AST Parser<br/>Identify target nodes"]
+    AST --> OPS["7 Mutation Operators<br/>cmp, bool, if, const, raise, ret, branch"]
+    OPS --> CAP["Deterministic Sample<br/>Up to 25 mutants (seed=42)"]
+    CAP --> RUN["Task Docker Container<br/>pytest test_feature.py (timeout=5s)"]
+    RUN -->|Any test fails or times out| K["Killed"]
+    RUN -->|All tests pass| S["Survived<br/>Inspect equivalent vs test gap"]
+    K --> RATE["Kill Rate >= 80% Gate"]
+    S --> RATE

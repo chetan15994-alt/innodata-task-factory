@@ -1,0 +1,12 @@
+flowchart TD
+    Root["tasks/&lt;task-id&gt;/"] --> Instr["instruction.md<br/>Agent-visible spec only"]
+    Root --> Toml["task.toml<br/>Harbor 1.4 config + 40-char SHA"]
+    Root --> Env["environment/Dockerfile<br/>python:3.12-slim + click@8.5.1"]
+    Root --> Sol["solution/"]
+    Root --> Tests["tests/"]
+    Sol --> Patch["solution.patch<br/>git diff from clean worktree"]
+    Sol --> Solve["solve.sh<br/>git apply solution.patch"]
+    Tests --> Feat["test_feature.py<br/>8-15 public API pytest tests"]
+    Tests --> F2P["fail_to_pass.json<br/>Feature test node IDs"]
+    Tests --> P2P["pass_to_pass.json<br/>2434 verified baseline IDs"]
+    Tests --> TestSh["test.sh<br/>Runs p2p + f2p, writes reward.txt"]

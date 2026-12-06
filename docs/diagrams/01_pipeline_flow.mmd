@@ -1,0 +1,10 @@
+flowchart LR
+    A["Stage 1: Analyze<br/>AST walk of pallets/click"] --> B["Stage 2: Propose<br/>12 feature candidates"]
+    B --> C["Stage 3: Select<br/>Upstream check + diversity pick (5)"]
+    C --> D["Stage 4: Build<br/>instruction.md + patch + tests"]
+    D --> E["Stage 5: Validate<br/>G1-G7 gates"]
+    E -->|Gate fail, <= 2 rounds| R["Repair loop<br/>Failure logs -> model"]
+    R --> D
+    E -->|All gates pass| F["Stage 6: Package & Report<br/>tasks/ + report.json"]
+    E -->|Fails after 2 rounds| X["Reject & promote backup<br/>out/rejected/"]
+    X --> D
