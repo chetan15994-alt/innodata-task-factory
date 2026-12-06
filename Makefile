@@ -1,6 +1,6 @@
 PYTHON := $(shell if [ ! -f /.dockerenv ] && [ -x .venv/bin/python ]; then echo .venv/bin/python; else echo python3; fi)
 
-.PHONY: setup analyze propose select build validate replay report all clean-runs
+.PHONY: setup analyze propose select build validate replay report all test clean-runs
 
 setup:
 	python3 -m venv .venv
@@ -42,6 +42,9 @@ report:
 
 all: ensure-click
 	$(PYTHON) -m factory all
+
+test:
+	$(PYTHON) -m pytest -q tests
 
 clean-runs:
 	rm -rf out/runs/*

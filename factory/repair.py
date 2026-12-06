@@ -3,19 +3,12 @@
 from __future__ import annotations
 
 import json
-import re
 from pathlib import Path
 from typing import Any
 
 from factory.build import extract_test_ids, make_git_patch
 from factory.config import PATHS, load_config
-from factory.llm import LLMClient
-
-
-def _strip_json_fences(text: str) -> str:
-    stripped = text.strip()
-    match = re.match(r"^```(?:json)?\s*(.*?)\s*```$", stripped, flags=re.DOTALL)
-    return match.group(1).strip() if match else stripped
+from factory.llm import LLMClient, strip_json_fences
 
 
 def attempt_repair(
@@ -54,7 +47,7 @@ def attempt_repair(
         temperature=temp,
         json_mode=True,
     )
-    payload = json.loads(_strip_json_fences(res.text))
+    payload = json.loads(strip_json_fences(res.text))
 
     if payload.get("instruction"):
         (task_dir / "instruction.md").write_text(

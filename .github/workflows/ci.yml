@@ -1,0 +1,39 @@
+name: Offline Factory Tests & Schema Verification
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install factory dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run factory unit and contract tests
+        run: python -m pytest -v tests
+
+      - name: Verify offline cached replay determinism (Stage 1-4)
+        run: |
+          git clone https://github.com/pallets/click.git work/click
+          git -C work/click checkout cf19179e8e2fd54c601378cec9e0d21bb12b6fb1
+          cp -R tasks /tmp/tasks_orig
+          python -m factory analyze
+          python -m factory propose --replay
+          python -m factory select
+          python -m factory build --replay
+          diff -ru /tmp/tasks_orig tasks
+          rm -rf /tmp/tasks_orig work
+
+      - name: Run Harbor lint across all shipped tasks
+        run: harbor lint tasks/click-*

@@ -3,12 +3,11 @@
 from __future__ import annotations
 
 import json
-import re
 from pathlib import Path
 from typing import Any
 
 from factory.config import PATHS, load_config
-from factory.llm import LLMClient
+from factory.llm import LLMClient, strip_json_fences
 
 REQUIRED_KEYS = {
     "id",
@@ -21,12 +20,6 @@ REQUIRED_KEYS = {
     "files_likely_touched",
     "why_not_upstream",
 }
-
-
-def _strip_json_fences(text: str) -> str:
-    stripped = text.strip()
-    match = re.match(r"^```(?:json)?\s*(.*?)\s*```$", stripped, flags=re.DOTALL)
-    return match.group(1).strip() if match else stripped
 
 
 def _build_repo_summary(repo_map: dict[str, Any]) -> str:
@@ -84,7 +77,7 @@ def run_propose(
         json_mode=True,
     )
 
-    raw_json = _strip_json_fences(res.text)
+    raw_json = strip_json_fences(res.text)
     candidates = json.loads(raw_json)
     if not isinstance(candidates, list) or len(candidates) < 5:
         raise ValueError(f"Expected list of >=5 candidates, got {type(candidates).__name__}")

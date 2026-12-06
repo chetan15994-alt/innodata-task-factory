@@ -234,7 +234,10 @@ def validate_single_task(
                 ora_proc.returncode == 0
                 and len(ora_trials) == 1
                 and ora_reward == 1.0
+                and ora_p2p.get("total", 0) > 0
                 and ora_p2p.get("bad", 1) == 0
+                and ora_f2p.get("total", 0) > 0
+                and ora_f2p.get("passed", 0) == ora_f2p.get("total", 0)
             )
             gates["G3_oracle"] = {
                 "passed": g3_ok,

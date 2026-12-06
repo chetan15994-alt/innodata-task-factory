@@ -12,7 +12,7 @@ from pathlib import Path
 from typing import Any
 
 from factory.config import PATHS, load_config
-from factory.llm import LLMClient
+from factory.llm import LLMClient, strip_json_fences
 
 
 def _strip_code_fences(text: str, lang: str = "") -> str:
@@ -22,16 +22,18 @@ def _strip_code_fences(text: str, lang: str = "") -> str:
     return match.group(1).strip() + "\n" if match else stripped + "\n"
 
 
-def _strip_json_fences(text: str) -> str:
-    stripped = text.strip()
-    match = re.match(r"^```(?:json)?\s*(.*?)\s*```$", stripped, flags=re.DOTALL)
-    return match.group(1).strip() if match else stripped
+def _validate_rel_path(rel_path: str) -> Path:
+    p = Path(rel_path)
+    if not rel_path or p.is_absolute() or ".." in p.parts or ".git" in p.parts:
+        raise ValueError(f"Unsafe modified file path rejected: {rel_path!r}")
+    return p
 
 
 def make_git_patch(
     click_dir: Path, base_commit: str, modified_files: dict[str, str]
 ) -> str:
     """Apply full replacement files to a clean checkout at base_commit and return git diff."""
+    validated_paths = {rel: _validate_rel_path(rel) for rel in modified_files}
     with tempfile.TemporaryDirectory(prefix="click-patch-") as tmp:
         wt = Path(tmp) / "repo"
         subprocess.run(
@@ -42,7 +44,7 @@ def make_git_patch(
         )
         try:
             for rel_path, content in modified_files.items():
-                dest = wt / rel_path
+                dest = wt / validated_paths[rel_path]
                 dest.parent.mkdir(parents=True, exist_ok=True)
                 dest.write_text(content, encoding="utf-8")
             subprocess.run(["git", "-C", str(wt), "add", "-N", "."], check=True)
@@ -260,7 +262,7 @@ def build_task(
         temperature=build_temp,
         json_mode=True,
     )
-    modified_files = json.loads(_strip_json_fences(res_sol.text))
+    modified_files = json.loads(strip_json_fences(res_sol.text))
     if not isinstance(modified_files, dict) or not modified_files:
         raise ValueError(f"Expected non-empty dict of modified files for {task_id}")
     patch_text = make_git_patch(

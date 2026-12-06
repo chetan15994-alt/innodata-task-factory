@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import re
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -61,6 +62,13 @@ class UsageLedger:
             "models": sorted({e["model"] for e in self.entries}),
             "entries": self.entries,
         }
+
+
+def strip_json_fences(text: str) -> str:
+    """Strip optional Markdown JSON code fences from model output."""
+    stripped = text.strip()
+    match = re.match(r"^```(?:json)?\s*(.*?)\s*```$", stripped, flags=re.DOTALL)
+    return match.group(1).strip() if match else stripped
 
 
 def compute_prompt_hash(stage: str, label: str, system_prompt: str, user_prompt: str) -> str:
@@ -182,20 +190,32 @@ class LLMClient:
 
         provider = self._resolve_provider()
         t0 = time.monotonic()
-        if provider == "gemini":
-            text, model, tok_in, tok_out = self._call_gemini(
-                system_prompt, user_prompt, temperature=temperature, json_mode=json_mode
-            )
-        elif provider == "anthropic":
-            text, model, tok_in, tok_out = self._call_anthropic(
-                system_prompt, user_prompt, temperature=temperature
-            )
-        elif provider == "openai":
-            text, model, tok_in, tok_out = self._call_openai(
-                system_prompt, user_prompt, temperature=temperature, json_mode=json_mode
-            )
-        else:
-            raise LLMError(f"Unsupported provider: {provider!r}")
+        max_attempts = 3
+        last_exc: Exception | None = None
+        for attempt in range(max_attempts):
+            try:
+                if provider == "gemini":
+                    text, model, tok_in, tok_out = self._call_gemini(
+                        system_prompt, user_prompt, temperature=temperature, json_mode=json_mode
+                    )
+                elif provider == "anthropic":
+                    text, model, tok_in, tok_out = self._call_anthropic(
+                        system_prompt, user_prompt, temperature=temperature
+                    )
+                elif provider == "openai":
+                    text, model, tok_in, tok_out = self._call_openai(
+                        system_prompt, user_prompt, temperature=temperature, json_mode=json_mode
+                    )
+                else:
+                    raise LLMError(f"Unsupported provider: {provider!r}")
+                break
+            except LLMError:
+                raise
+            except Exception as exc:
+                last_exc = exc
+                if attempt + 1 >= max_attempts:
+                    raise LLMError(f"{provider} call failed after {max_attempts} attempts: {exc}") from exc
+                time.sleep(2**attempt)
         dt = time.monotonic() - t0
 
         save_cache_entry(
