@@ -1,0 +1,33 @@
+repo:
+  url: https://github.com/pallets/click.git
+  name: pallets/click
+  tag: "8.5.1"
+  base_commit: "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+  license: "BSD-3-Clause"
+  baseline_tests:
+    passed: 2434
+    skipped: 24
+    deselected: 31000
+    xfailed: 1
+    duration_sec: 2.84
+
+llm:
+  provider: "auto" # gemini | anthropic | openai | agent_cache
+  model: "gemini-2.5-flash"
+  temperatures:
+    propose: 0.7
+    build: 0.2
+    repair: 0.1
+  cache_dir: "cache/llm"
+
+pipeline:
+  propose_count: 12
+  select_count: 5
+  max_repair_rounds: 2
+  flakiness_runs: 3
+  mutation_cap: 25
+  mutation_seed: 42
+  min_mutation_kill_rate: 0.80
+  docker_base_image: "python:3.12-slim"
+  task_timeout_verifier_sec: 600
+  task_timeout_agent_sec: 1800

@@ -5,6 +5,7 @@ __pycache__/
 .pytest_cache/
 work/
 out/runs/
+out/.tmp/
 Innodata-Antigravity-Brief.md
 video/*.mp4
 video/*.aiff

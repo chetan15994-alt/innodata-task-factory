@@ -1,0 +1,11 @@
+services:
+  factory:
+    build: .
+    image: innodata-task-factory:latest
+    working_dir: ${PWD:-/workspace}
+    volumes:
+      - ${PWD:-.}:${PWD:-/workspace}
+      - /var/run/docker.sock:/var/run/docker.sock
+    env_file:
+      - path: .env
+        required: false
