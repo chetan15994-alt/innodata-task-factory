@@ -1,0 +1,9 @@
+[
+  "tests/test_feature.py::test_exclusive_allows_either_or_neither",
+  "tests/test_feature.py::test_exclusive_conflict_symmetric_and_reverse_order",
+  "tests/test_feature.py::test_exclusive_envvar_triggers_conflict",
+  "tests/test_feature.py::test_exclusive_defaults_and_default_map_do_not_conflict",
+  "tests/test_feature.py::test_exclusive_help_renders_symmetric_notes",
+  "tests/test_feature.py::test_exclusive_configuration_errors",
+  "tests/test_feature.py::test_exclusive_three_way_and_short_flag_names"
+]

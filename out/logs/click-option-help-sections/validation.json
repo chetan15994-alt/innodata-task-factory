@@ -1,0 +1,62 @@
+{
+  "task_id": "click-option-help-sections",
+  "image_tag": "harbor-task-click-option-help-sections",
+  "passed": true,
+  "failed_gate": null,
+  "repair_rounds": 0,
+  "run_sec": 46.31,
+  "gates": {
+    "G1_build": {
+      "passed": true,
+      "build_sec": 0.07,
+      "lint_returncode": 0,
+      "lint_output": ""
+    },
+    "G2_nop": {
+      "passed": true,
+      "reward": 0.0,
+      "p2p": {
+        "total": 2434,
+        "bad": 0
+      },
+      "f2p": {
+        "total": 8,
+        "passed": 0,
+        "reward": 0.0
+      }
+    },
+    "G3_oracle": {
+      "passed": true,
+      "reward": 1.0,
+      "p2p": {
+        "total": 2434,
+        "bad": 0
+      },
+      "f2p": {
+        "total": 8,
+        "passed": 8,
+        "reward": 1.0
+      }
+    },
+    "G4_flakiness": {
+      "passed": true,
+      "runs": 3,
+      "rewards": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "G5_mutation": {
+      "passed": true,
+      "mutants_tested": 13,
+      "killed": 13,
+      "kill_rate": 1.0
+    },
+    "G6_instruction_leak": {
+      "passed": true,
+      "leaked_test_names": [],
+      "leaked_body_lines": []
+    }
+  }
+}

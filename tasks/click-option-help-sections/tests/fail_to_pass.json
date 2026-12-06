@@ -1,0 +1,10 @@
+[
+  "tests/test_feature.py::test_help_sections_ordering_and_grouping",
+  "tests/test_feature.py::test_help_sections_all_custom_omits_default_options_when_no_help",
+  "tests/test_feature.py::test_help_sections_hidden_only_section_is_omitted",
+  "tests/test_feature.py::test_help_sections_hidden_and_visible_in_same_section",
+  "tests/test_feature.py::test_help_sections_works_on_group_before_commands",
+  "tests/test_feature.py::test_help_sections_invalid_values_raise",
+  "tests/test_feature.py::test_help_sections_default_none_matches_standard_help",
+  "tests/test_feature.py::test_help_formatter_write_option_sections_direct"
+]

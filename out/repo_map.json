@@ -1,0 +1,6529 @@
+{
+  "repo": "pallets/click",
+  "tag": "8.5.1",
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "license": "BSD-3-Clause",
+  "exports": [
+    {
+      "symbol": "annotations",
+      "source_module": "__future__"
+    },
+    {
+      "symbol": "Argument",
+      "source_module": "core"
+    },
+    {
+      "symbol": "Command",
+      "source_module": "core"
+    },
+    {
+      "symbol": "CommandCollection",
+      "source_module": "core"
+    },
+    {
+      "symbol": "Context",
+      "source_module": "core"
+    },
+    {
+      "symbol": "Group",
+      "source_module": "core"
+    },
+    {
+      "symbol": "Option",
+      "source_module": "core"
+    },
+    {
+      "symbol": "Parameter",
+      "source_module": "core"
+    },
+    {
+      "symbol": "ParameterSource",
+      "source_module": "core"
+    },
+    {
+      "symbol": "argument",
+      "source_module": "decorators"
+    },
+    {
+      "symbol": "command",
+      "source_module": "decorators"
+    },
+    {
+      "symbol": "confirmation_option",
+      "source_module": "decorators"
+    },
+    {
+      "symbol": "custom_version_option",
+      "source_module": "decorators"
+    },
+    {
+      "symbol": "group",
+      "source_module": "decorators"
+    },
+    {
+      "symbol": "help_option",
+      "source_module": "decorators"
+    },
+    {
+      "symbol": "make_pass_decorator",
+      "source_module": "decorators"
+    },
+    {
+      "symbol": "option",
+      "source_module": "decorators"
+    },
+    {
+      "symbol": "pass_context",
+      "source_module": "decorators"
+    },
+    {
+      "symbol": "pass_obj",
+      "source_module": "decorators"
+    },
+    {
+      "symbol": "password_option",
+      "source_module": "decorators"
+    },
+    {
+      "symbol": "version_option",
+      "source_module": "decorators"
+    },
+    {
+      "symbol": "Abort",
+      "source_module": "exceptions"
+    },
+    {
+      "symbol": "BadArgumentUsage",
+      "source_module": "exceptions"
+    },
+    {
+      "symbol": "BadOptionUsage",
+      "source_module": "exceptions"
+    },
+    {
+      "symbol": "BadParameter",
+      "source_module": "exceptions"
+    },
+    {
+      "symbol": "ClickException",
+      "source_module": "exceptions"
+    },
+    {
+      "symbol": "FileError",
+      "source_module": "exceptions"
+    },
+    {
+      "symbol": "MissingParameter",
+      "source_module": "exceptions"
+    },
+    {
+      "symbol": "NoSuchCommand",
+      "source_module": "exceptions"
+    },
+    {
+      "symbol": "NoSuchOption",
+      "source_module": "exceptions"
+    },
+    {
+      "symbol": "UsageError",
+      "source_module": "exceptions"
+    },
+    {
+      "symbol": "HelpFormatter",
+      "source_module": "formatting"
+    },
+    {
+      "symbol": "wrap_text",
+      "source_module": "formatting"
+    },
+    {
+      "symbol": "get_current_context",
+      "source_module": "globals"
+    },
+    {
+      "symbol": "clear",
+      "source_module": "termui"
+    },
+    {
+      "symbol": "confirm",
+      "source_module": "termui"
+    },
+    {
+      "symbol": "echo_via_pager",
+      "source_module": "termui"
+    },
+    {
+      "symbol": "edit",
+      "source_module": "termui"
+    },
+    {
+      "symbol": "get_pager_file",
+      "source_module": "termui"
+    },
+    {
+      "symbol": "getchar",
+      "source_module": "termui"
+    },
+    {
+      "symbol": "launch",
+      "source_module": "termui"
+    },
+    {
+      "symbol": "pause",
+      "source_module": "termui"
+    },
+    {
+      "symbol": "progressbar",
+      "source_module": "termui"
+    },
+    {
+      "symbol": "prompt",
+      "source_module": "termui"
+    },
+    {
+      "symbol": "secho",
+      "source_module": "termui"
+    },
+    {
+      "symbol": "style",
+      "source_module": "termui"
+    },
+    {
+      "symbol": "unstyle",
+      "source_module": "termui"
+    },
+    {
+      "symbol": "BOOL",
+      "source_module": "types"
+    },
+    {
+      "symbol": "Choice",
+      "source_module": "types"
+    },
+    {
+      "symbol": "DateTime",
+      "source_module": "types"
+    },
+    {
+      "symbol": "File",
+      "source_module": "types"
+    },
+    {
+      "symbol": "FLOAT",
+      "source_module": "types"
+    },
+    {
+      "symbol": "FloatRange",
+      "source_module": "types"
+    },
+    {
+      "symbol": "INT",
+      "source_module": "types"
+    },
+    {
+      "symbol": "IntRange",
+      "source_module": "types"
+    },
+    {
+      "symbol": "ParamType",
+      "source_module": "types"
+    },
+    {
+      "symbol": "Path",
+      "source_module": "types"
+    },
+    {
+      "symbol": "STRING",
+      "source_module": "types"
+    },
+    {
+      "symbol": "Tuple",
+      "source_module": "types"
+    },
+    {
+      "symbol": "UNPROCESSED",
+      "source_module": "types"
+    },
+    {
+      "symbol": "UUID",
+      "source_module": "types"
+    },
+    {
+      "symbol": "echo",
+      "source_module": "utils"
+    },
+    {
+      "symbol": "format_filename",
+      "source_module": "utils"
+    },
+    {
+      "symbol": "get_app_dir",
+      "source_module": "utils"
+    },
+    {
+      "symbol": "open_file",
+      "source_module": "utils"
+    }
+  ],
+  "core_signatures": {
+    "Context": [
+      {
+        "name": "command",
+        "kind": "positional_or_keyword",
+        "default": null
+      },
+      {
+        "name": "parent",
+        "kind": "positional_or_keyword",
+        "default": "None"
+      },
+      {
+        "name": "info_name",
+        "kind": "positional_or_keyword",
+        "default": "None"
+      },
+      {
+        "name": "obj",
+        "kind": "positional_or_keyword",
+        "default": "None"
+      },
+      {
+        "name": "auto_envvar_prefix",
+        "kind": "positional_or_keyword",
+        "default": "None"
+      },
+      {
+        "name": "default_map",
+        "kind": "positional_or_keyword",
+        "default": "None"
+      },
+      {
+        "name": "terminal_width",
+        "kind": "positional_or_keyword",
+        "default": "None"
+      },
+      {
+        "name": "max_content_width",
+        "kind": "positional_or_keyword",
+        "default": "None"
+      },
+      {
+        "name": "resilient_parsing",
+        "kind": "positional_or_keyword",
+        "default": "False"
+      },
+      {
+        "name": "allow_extra_args",
+        "kind": "positional_or_keyword",
+        "default": "None"
+      },
+      {
+        "name": "allow_interspersed_args",
+        "kind": "positional_or_keyword",
+        "default": "None"
+      },
+      {
+        "name": "ignore_unknown_options",
+        "kind": "positional_or_keyword",
+        "default": "None"
+      },
+      {
+        "name": "help_option_names",
+        "kind": "positional_or_keyword",
+        "default": "None"
+      },
+      {
+        "name": "token_normalize_func",
+        "kind": "positional_or_keyword",
+        "default": "None"
+      },
+      {
+        "name": "color",
+        "kind": "positional_or_keyword",
+        "default": "None"
+      },
+      {
+        "name": "show_default",
+        "kind": "positional_or_keyword",
+        "default": "None"
+      }
+    ],
+    "Command": [
+      {
+        "name": "name",
+        "kind": "positional_or_keyword",
+        "default": null
+      },
+      {
+        "name": "context_settings",
+        "kind": "positional_or_keyword",
+        "default": "None"
+      },
+      {
+        "name": "callback",
+        "kind": "positional_or_keyword",
+        "default": "None"
+      },
+      {
+        "name": "params",
+        "kind": "positional_or_keyword",
+        "default": "None"
+      },
+      {
+        "name": "help",
+        "kind": "positional_or_keyword",
+        "default": "None"
+      },
+      {
+        "name": "epilog",
+        "kind": "positional_or_keyword",
+        "default": "None"
+      },
+      {
+        "name": "short_help",
+        "kind": "positional_or_keyword",
+        "default": "None"
+      },
+      {
+        "name": "options_metavar",
+        "kind": "positional_or_keyword",
+        "default": "'[OPTIONS]'"
+      },
+      {
+        "name": "add_help_option",
+        "kind": "positional_or_keyword",
+        "default": "True"
+      },
+      {
+        "name": "no_args_is_help",
+        "kind": "positional_or_keyword",
+        "default": "False"
+      },
+      {
+        "name": "hidden",
+        "kind": "positional_or_keyword",
+        "default": "False"
+      },
+      {
+        "name": "deprecated",
+        "kind": "positional_or_keyword",
+        "default": "False"
+      }
+    ],
+    "Group": [
+      {
+        "name": "name",
+        "kind": "positional_or_keyword",
+        "default": "None"
+      },
+      {
+        "name": "commands",
+        "kind": "positional_or_keyword",
+        "default": "None"
+      },
+      {
+        "name": "invoke_without_command",
+        "kind": "positional_or_keyword",
+        "default": "False"
+      },
+      {
+        "name": "no_args_is_help",
+        "kind": "positional_or_keyword",
+        "default": "None"
+      },
+      {
+        "name": "subcommand_metavar",
+        "kind": "positional_or_keyword",
+        "default": "None"
+      },
+      {
+        "name": "chain",
+        "kind": "positional_or_keyword",
+        "default": "False"
+      },
+      {
+        "name": "result_callback",
+        "kind": "positional_or_keyword",
+        "default": "None"
+      },
+      {
+        "name": "**kwargs",
+        "kind": "kwarg",
+        "default": null
+      }
+    ],
+    "Parameter": [
+      {
+        "name": "param_decls",
+        "kind": "positional_or_keyword",
+        "default": "None"
+      },
+      {
+        "name": "type",
+        "kind": "positional_or_keyword",
+        "default": "None"
+      },
+      {
+        "name": "required",
+        "kind": "positional_or_keyword",
+        "default": "False"
+      },
+      {
+        "name": "default",
+        "kind": "positional_or_keyword",
+        "default": "UNSET"
+      },
+      {
+        "name": "callback",
+        "kind": "positional_or_keyword",
+        "default": "None"
+      },
+      {
+        "name": "nargs",
+        "kind": "positional_or_keyword",
+        "default": "None"
+      },
+      {
+        "name": "multiple",
+        "kind": "positional_or_keyword",
+        "default": "False"
+      },
+      {
+        "name": "metavar",
+        "kind": "positional_or_keyword",
+        "default": "None"
+      },
+      {
+        "name": "expose_value",
+        "kind": "positional_or_keyword",
+        "default": "True"
+      },
+      {
+        "name": "is_eager",
+        "kind": "positional_or_keyword",
+        "default": "False"
+      },
+      {
+        "name": "envvar",
+        "kind": "positional_or_keyword",
+        "default": "None"
+      },
+      {
+        "name": "shell_complete",
+        "kind": "positional_or_keyword",
+        "default": "None"
+      },
+      {
+        "name": "deprecated",
+        "kind": "positional_or_keyword",
+        "default": "False"
+      },
+      {
+        "name": "help",
+        "kind": "positional_or_keyword",
+        "default": "None"
+      }
+    ],
+    "Option": [
+      {
+        "name": "param_decls",
+        "kind": "positional_or_keyword",
+        "default": "None"
+      },
+      {
+        "name": "show_default",
+        "kind": "positional_or_keyword",
+        "default": "None"
+      },
+      {
+        "name": "prompt",
+        "kind": "positional_or_keyword",
+        "default": "False"
+      },
+      {
+        "name": "confirmation_prompt",
+        "kind": "positional_or_keyword",
+        "default": "False"
+      },
+      {
+        "name": "prompt_required",
+        "kind": "positional_or_keyword",
+        "default": "True"
+      },
+      {
+        "name": "hide_input",
+        "kind": "positional_or_keyword",
+        "default": "False"
+      },
+      {
+        "name": "is_flag",
+        "kind": "positional_or_keyword",
+        "default": "None"
+      },
+      {
+        "name": "flag_value",
+        "kind": "positional_or_keyword",
+        "default": "UNSET"
+      },
+      {
+        "name": "multiple",
+        "kind": "positional_or_keyword",
+        "default": "False"
+      },
+      {
+        "name": "count",
+        "kind": "positional_or_keyword",
+        "default": "False"
+      },
+      {
+        "name": "allow_from_autoenv",
+        "kind": "positional_or_keyword",
+        "default": "True"
+      },
+      {
+        "name": "type",
+        "kind": "positional_or_keyword",
+        "default": "None"
+      },
+      {
+        "name": "help",
+        "kind": "positional_or_keyword",
+        "default": "None"
+      },
+      {
+        "name": "hidden",
+        "kind": "positional_or_keyword",
+        "default": "False"
+      },
+      {
+        "name": "show_choices",
+        "kind": "positional_or_keyword",
+        "default": "True"
+      },
+      {
+        "name": "show_envvar",
+        "kind": "positional_or_keyword",
+        "default": "False"
+      },
+      {
+        "name": "deprecated",
+        "kind": "positional_or_keyword",
+        "default": "False"
+      },
+      {
+        "name": "**attrs",
+        "kind": "kwarg",
+        "default": null
+      }
+    ],
+    "Argument": [
+      {
+        "name": "param_decls",
+        "kind": "positional_or_keyword",
+        "default": null
+      },
+      {
+        "name": "required",
+        "kind": "positional_or_keyword",
+        "default": "None"
+      },
+      {
+        "name": "help",
+        "kind": "positional_or_keyword",
+        "default": "None"
+      },
+      {
+        "name": "**attrs",
+        "kind": "kwarg",
+        "default": null
+      }
+    ]
+  },
+  "param_types": [
+    {
+      "class": "ParamType",
+      "type_name": null,
+      "bases": [
+        "t.Generic[_ValueT_co, _InputT_contra]",
+        "abc.ABC"
+      ],
+      "init_params": [],
+      "methods": [
+        "to_info_dict",
+        "get_metavar",
+        "get_missing_message",
+        "convert",
+        "split_envvar_value",
+        "fail",
+        "shell_complete"
+      ]
+    },
+    {
+      "class": "CompositeParamType",
+      "type_name": null,
+      "bases": [
+        "ParamType[_ValueT_co]"
+      ],
+      "init_params": [],
+      "methods": [
+        "arity"
+      ]
+    },
+    {
+      "class": "FuncParamType",
+      "type_name": null,
+      "bases": [
+        "ParamType[_ValueT_co]",
+        "t.Generic[_ValueT_contra, _ValueT_co]"
+      ],
+      "init_params": [
+        {
+          "name": "func",
+          "kind": "positional_or_keyword",
+          "default": null
+        }
+      ],
+      "methods": [
+        "to_info_dict",
+        "convert"
+      ]
+    },
+    {
+      "class": "UnprocessedParamType",
+      "type_name": "text",
+      "bases": [
+        "ParamType[t.Any]"
+      ],
+      "init_params": [],
+      "methods": [
+        "convert"
+      ]
+    },
+    {
+      "class": "StringParamType",
+      "type_name": "text",
+      "bases": [
+        "ParamType[str]"
+      ],
+      "init_params": [],
+      "methods": [
+        "convert"
+      ]
+    },
+    {
+      "class": "Choice",
+      "type_name": "choice",
+      "bases": [
+        "ParamType[_ValueT_co]",
+        "t.Generic[_ValueT_co]"
+      ],
+      "init_params": [
+        {
+          "name": "choices",
+          "kind": "positional_or_keyword",
+          "default": null
+        },
+        {
+          "name": "case_sensitive",
+          "kind": "positional_or_keyword",
+          "default": "True"
+        }
+      ],
+      "methods": [
+        "to_info_dict",
+        "normalize_choice",
+        "get_metavar",
+        "get_missing_message",
+        "convert",
+        "get_invalid_choice_message",
+        "shell_complete"
+      ]
+    },
+    {
+      "class": "DateTime",
+      "type_name": "datetime",
+      "bases": [
+        "ParamType[datetime]"
+      ],
+      "init_params": [
+        {
+          "name": "formats",
+          "kind": "positional_or_keyword",
+          "default": "None"
+        }
+      ],
+      "methods": [
+        "to_info_dict",
+        "get_metavar",
+        "convert"
+      ]
+    },
+    {
+      "class": "_NumberParamTypeBase",
+      "type_name": null,
+      "bases": [
+        "ParamType[_ValueT_co]",
+        "t.Generic[_ValueT_contra, _ValueT_co]"
+      ],
+      "init_params": [],
+      "methods": [
+        "convert"
+      ]
+    },
+    {
+      "class": "_NumberRangeBase",
+      "type_name": null,
+      "bases": [
+        "_NumberParamTypeBase[_ValueT_contra, _FloatValueT_co]",
+        "t.Generic[_ValueT_contra, _FloatValueT_co]"
+      ],
+      "init_params": [
+        {
+          "name": "min",
+          "kind": "positional_or_keyword",
+          "default": "None"
+        },
+        {
+          "name": "max",
+          "kind": "positional_or_keyword",
+          "default": "None"
+        },
+        {
+          "name": "min_open",
+          "kind": "positional_or_keyword",
+          "default": "False"
+        },
+        {
+          "name": "max_open",
+          "kind": "positional_or_keyword",
+          "default": "False"
+        },
+        {
+          "name": "clamp",
+          "kind": "positional_or_keyword",
+          "default": "False"
+        }
+      ],
+      "methods": [
+        "to_info_dict",
+        "convert"
+      ]
+    },
+    {
+      "class": "IntParamType",
+      "type_name": "integer",
+      "bases": [
+        "_NumberParamTypeBase[t.SupportsInt | t.SupportsIndex, int]"
+      ],
+      "init_params": [],
+      "methods": []
+    },
+    {
+      "class": "IntRange",
+      "type_name": "integer range",
+      "bases": [
+        "_NumberRangeBase[int, int]",
+        "IntParamType"
+      ],
+      "init_params": [],
+      "methods": []
+    },
+    {
+      "class": "FloatParamType",
+      "type_name": "float",
+      "bases": [
+        "_NumberParamTypeBase[t.SupportsFloat | t.SupportsIndex, float]"
+      ],
+      "init_params": [],
+      "methods": []
+    },
+    {
+      "class": "FloatRange",
+      "type_name": "float range",
+      "bases": [
+        "_NumberRangeBase[float, float]",
+        "FloatParamType"
+      ],
+      "init_params": [
+        {
+          "name": "min",
+          "kind": "positional_or_keyword",
+          "default": "None"
+        },
+        {
+          "name": "max",
+          "kind": "positional_or_keyword",
+          "default": "None"
+        },
+        {
+          "name": "min_open",
+          "kind": "positional_or_keyword",
+          "default": "False"
+        },
+        {
+          "name": "max_open",
+          "kind": "positional_or_keyword",
+          "default": "False"
+        },
+        {
+          "name": "clamp",
+          "kind": "positional_or_keyword",
+          "default": "False"
+        }
+      ],
+      "methods": []
+    },
+    {
+      "class": "BoolParamType",
+      "type_name": "boolean",
+      "bases": [
+        "ParamType[bool]"
+      ],
+      "init_params": [],
+      "methods": [
+        "str_to_bool",
+        "convert"
+      ]
+    },
+    {
+      "class": "UUIDParameterType",
+      "type_name": "uuid",
+      "bases": [
+        "ParamType[uuid.UUID]"
+      ],
+      "init_params": [],
+      "methods": [
+        "convert"
+      ]
+    },
+    {
+      "class": "File",
+      "type_name": "filename",
+      "bases": [
+        "ParamType[t.IO[t.Any]]"
+      ],
+      "init_params": [
+        {
+          "name": "mode",
+          "kind": "positional_or_keyword",
+          "default": "'r'"
+        },
+        {
+          "name": "encoding",
+          "kind": "positional_or_keyword",
+          "default": "None"
+        },
+        {
+          "name": "errors",
+          "kind": "positional_or_keyword",
+          "default": "'strict'"
+        },
+        {
+          "name": "lazy",
+          "kind": "positional_or_keyword",
+          "default": "None"
+        },
+        {
+          "name": "atomic",
+          "kind": "positional_or_keyword",
+          "default": "False"
+        }
+      ],
+      "methods": [
+        "to_info_dict",
+        "resolve_lazy_flag",
+        "convert",
+        "shell_complete"
+      ]
+    },
+    {
+      "class": "Path",
+      "type_name": null,
+      "bases": [
+        "ParamType[_PathT_co, str | os.PathLike[str]]",
+        "t.Generic[_PathT_co]"
+      ],
+      "init_params": [
+        {
+          "name": "exists",
+          "kind": "positional_or_keyword",
+          "default": "False"
+        },
+        {
+          "name": "file_okay",
+          "kind": "positional_or_keyword",
+          "default": "True"
+        },
+        {
+          "name": "dir_okay",
+          "kind": "positional_or_keyword",
+          "default": "True"
+        },
+        {
+          "name": "writable",
+          "kind": "positional_or_keyword",
+          "default": "False"
+        },
+        {
+          "name": "readable",
+          "kind": "positional_or_keyword",
+          "default": "True"
+        },
+        {
+          "name": "resolve_path",
+          "kind": "positional_or_keyword",
+          "default": "False"
+        },
+        {
+          "name": "allow_dash",
+          "kind": "positional_or_keyword",
+          "default": "False"
+        },
+        {
+          "name": "path_type",
+          "kind": "positional_or_keyword",
+          "default": "None"
+        },
+        {
+          "name": "executable",
+          "kind": "positional_or_keyword",
+          "default": "False"
+        }
+      ],
+      "methods": [
+        "to_info_dict",
+        "coerce_path_result",
+        "convert",
+        "shell_complete"
+      ]
+    },
+    {
+      "class": "Tuple",
+      "type_name": null,
+      "bases": [
+        "CompositeParamType[tuple[t.Any, ...]]"
+      ],
+      "init_params": [
+        {
+          "name": "types",
+          "kind": "positional_or_keyword",
+          "default": null
+        }
+      ],
+      "methods": [
+        "to_info_dict",
+        "name",
+        "arity",
+        "convert"
+      ]
+    }
+  ],
+  "help_entry_points": [
+    "src/click/_termui_impl.py:ProgressBar.format_eta",
+    "src/click/_termui_impl.py:ProgressBar.format_pos",
+    "src/click/_termui_impl.py:ProgressBar.format_pct",
+    "src/click/_termui_impl.py:ProgressBar.format_bar",
+    "src/click/_termui_impl.py:ProgressBar.format_progress_line",
+    "src/click/core.py:Context.make_formatter",
+    "src/click/core.py:Context.get_help",
+    "src/click/core.py:Command.format_usage",
+    "src/click/core.py:Command.get_help_option_names",
+    "src/click/core.py:Command.get_help_option",
+    "src/click/core.py:Command.get_help",
+    "src/click/core.py:Command.get_short_help_str",
+    "src/click/core.py:Command.format_help",
+    "src/click/core.py:Command.format_help_text",
+    "src/click/core.py:Command.format_options",
+    "src/click/core.py:Command.format_arguments",
+    "src/click/core.py:Command.format_epilog",
+    "src/click/core.py:Group.format_options",
+    "src/click/core.py:Group.format_commands",
+    "src/click/core.py:Parameter.get_help_record",
+    "src/click/core.py:Option.get_help_spec",
+    "src/click/core.py:Option.get_help_record",
+    "src/click/core.py:Option.get_help_extra",
+    "src/click/core.py:Argument.get_help_record",
+    "src/click/decorators.py:help_option",
+    "src/click/exceptions.py:ClickException.format_message",
+    "src/click/exceptions.py:BadParameter.format_message",
+    "src/click/exceptions.py:MissingParameter.format_message",
+    "src/click/exceptions.py:NoSuchOption.format_message",
+    "src/click/exceptions.py:NoSuchCommand.format_message",
+    "src/click/exceptions.py:FileError.format_message",
+    "src/click/shell_completion.py:ShellComplete.format_completion",
+    "src/click/shell_completion.py:BashComplete.format_completion",
+    "src/click/shell_completion.py:ZshComplete.format_completion",
+    "src/click/shell_completion.py:FishComplete.format_completion",
+    "src/click/shell_completion.py:PowerShellComplete.format_completion",
+    "src/click/utils.py:format_filename"
+  ],
+  "modules": [
+    {
+      "path": "src/click/__init__.py",
+      "lines": 144,
+      "classes": [],
+      "functions": [],
+      "param_types": [],
+      "help_entry_points": []
+    },
+    {
+      "path": "src/click/_compat.py",
+      "lines": 590,
+      "classes": [
+        {
+          "name": "_NonClosingTextIOWrapper",
+          "bases": [
+            "io.TextIOWrapper"
+          ],
+          "lineno": 59,
+          "init_params": [
+            {
+              "name": "stream",
+              "kind": "positional_or_keyword",
+              "default": null
+            },
+            {
+              "name": "encoding",
+              "kind": "positional_or_keyword",
+              "default": null
+            },
+            {
+              "name": "errors",
+              "kind": "positional_or_keyword",
+              "default": null
+            },
+            {
+              "name": "force_readable",
+              "kind": "positional_or_keyword",
+              "default": "False"
+            },
+            {
+              "name": "force_writable",
+              "kind": "positional_or_keyword",
+              "default": "False"
+            },
+            {
+              "name": "**extra",
+              "kind": "kwarg",
+              "default": null
+            }
+          ],
+          "public_methods": [
+            "__init__",
+            "isatty"
+          ]
+        },
+        {
+          "name": "_FixupStream",
+          "bases": [],
+          "lineno": 85,
+          "init_params": [
+            {
+              "name": "stream",
+              "kind": "positional_or_keyword",
+              "default": null
+            },
+            {
+              "name": "force_readable",
+              "kind": "positional_or_keyword",
+              "default": "False"
+            },
+            {
+              "name": "force_writable",
+              "kind": "positional_or_keyword",
+              "default": "False"
+            }
+          ],
+          "public_methods": [
+            "__init__",
+            "read1",
+            "readable",
+            "writable",
+            "seekable"
+          ]
+        },
+        {
+          "name": "_AtomicFile",
+          "bases": [],
+          "lineno": 455,
+          "init_params": [
+            {
+              "name": "f",
+              "kind": "positional_or_keyword",
+              "default": null
+            },
+            {
+              "name": "tmp_filename",
+              "kind": "positional_or_keyword",
+              "default": null
+            },
+            {
+              "name": "real_filename",
+              "kind": "positional_or_keyword",
+              "default": null
+            }
+          ],
+          "public_methods": [
+            "__init__",
+            "name",
+            "close"
+          ]
+        }
+      ],
+      "functions": [
+        {
+          "name": "is_ascii_encoding",
+          "lineno": 43,
+          "params": [
+            {
+              "name": "encoding",
+              "kind": "positional_or_keyword",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "get_best_encoding",
+          "lineno": 51,
+          "params": [
+            {
+              "name": "stream",
+              "kind": "positional_or_keyword",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "get_binary_stdin",
+          "lineno": 319,
+          "params": []
+        },
+        {
+          "name": "get_binary_stdout",
+          "lineno": 326,
+          "params": []
+        },
+        {
+          "name": "get_binary_stderr",
+          "lineno": 333,
+          "params": []
+        },
+        {
+          "name": "get_text_stdin",
+          "lineno": 340,
+          "params": [
+            {
+              "name": "encoding",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "errors",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            }
+          ]
+        },
+        {
+          "name": "get_text_stdout",
+          "lineno": 347,
+          "params": [
+            {
+              "name": "encoding",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "errors",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            }
+          ]
+        },
+        {
+          "name": "get_text_stderr",
+          "lineno": 354,
+          "params": [
+            {
+              "name": "encoding",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "errors",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            }
+          ]
+        },
+        {
+          "name": "open_stream",
+          "lineno": 374,
+          "params": [
+            {
+              "name": "filename",
+              "kind": "positional_or_keyword",
+              "default": null
+            },
+            {
+              "name": "mode",
+              "kind": "positional_or_keyword",
+              "default": "'r'"
+            },
+            {
+              "name": "encoding",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "errors",
+              "kind": "positional_or_keyword",
+              "default": "'strict'"
+            },
+            {
+              "name": "atomic",
+              "kind": "positional_or_keyword",
+              "default": "False"
+            }
+          ]
+        },
+        {
+          "name": "strip_ansi",
+          "lineno": 491,
+          "params": [
+            {
+              "name": "value",
+              "kind": "positional_or_keyword",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "should_strip_ansi",
+          "lineno": 502,
+          "params": [
+            {
+              "name": "stream",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "color",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            }
+          ]
+        },
+        {
+          "name": "term_len",
+          "lineno": 536,
+          "params": [
+            {
+              "name": "x",
+              "kind": "positional_or_keyword",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "isatty",
+          "lineno": 540,
+          "params": [
+            {
+              "name": "stream",
+              "kind": "positional_or_keyword",
+              "default": null
+            }
+          ]
+        }
+      ],
+      "param_types": [],
+      "help_entry_points": []
+    },
+    {
+      "path": "src/click/_termui_impl.py",
+      "lines": 970,
+      "classes": [
+        {
+          "name": "ProgressBar",
+          "bases": [
+            "t.Generic[V]"
+          ],
+          "lineno": 43,
+          "init_params": [
+            {
+              "name": "iterable",
+              "kind": "positional_or_keyword",
+              "default": null
+            },
+            {
+              "name": "length",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "fill_char",
+              "kind": "positional_or_keyword",
+              "default": "'#'"
+            },
+            {
+              "name": "empty_char",
+              "kind": "positional_or_keyword",
+              "default": "' '"
+            },
+            {
+              "name": "bar_template",
+              "kind": "positional_or_keyword",
+              "default": "'%(bar)s'"
+            },
+            {
+              "name": "info_sep",
+              "kind": "positional_or_keyword",
+              "default": "'  '"
+            },
+            {
+              "name": "hidden",
+              "kind": "positional_or_keyword",
+              "default": "False"
+            },
+            {
+              "name": "show_eta",
+              "kind": "positional_or_keyword",
+              "default": "True"
+            },
+            {
+              "name": "show_percent",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "show_pos",
+              "kind": "positional_or_keyword",
+              "default": "False"
+            },
+            {
+              "name": "item_show_func",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "label",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "file",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "color",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "update_min_steps",
+              "kind": "positional_or_keyword",
+              "default": "1"
+            },
+            {
+              "name": "width",
+              "kind": "positional_or_keyword",
+              "default": "30"
+            }
+          ],
+          "public_methods": [
+            "__init__",
+            "render_finish",
+            "pct",
+            "time_per_iteration",
+            "eta",
+            "format_eta",
+            "format_pos",
+            "format_pct",
+            "format_bar",
+            "format_progress_line",
+            "render_progress",
+            "make_step",
+            "update",
+            "finish",
+            "generator"
+          ]
+        },
+        {
+          "name": "_PagerWriter",
+          "bases": [],
+          "lineno": 383,
+          "init_params": [
+            {
+              "name": "stream",
+              "kind": "positional_or_keyword",
+              "default": null
+            },
+            {
+              "name": "color",
+              "kind": "positional_or_keyword",
+              "default": null
+            }
+          ],
+          "public_methods": [
+            "__init__",
+            "write",
+            "writelines",
+            "flush",
+            "close"
+          ]
+        },
+        {
+          "name": "Editor",
+          "bases": [],
+          "lineno": 681,
+          "init_params": [
+            {
+              "name": "editor",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "env",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "require_save",
+              "kind": "positional_or_keyword",
+              "default": "True"
+            },
+            {
+              "name": "extension",
+              "kind": "positional_or_keyword",
+              "default": "'.txt'"
+            }
+          ],
+          "public_methods": [
+            "__init__",
+            "get_editor",
+            "edit_files",
+            "edit",
+            "edit",
+            "edit"
+          ]
+        }
+      ],
+      "functions": [
+        {
+          "name": "get_pager_file",
+          "lineno": 495,
+          "params": [
+            {
+              "name": "color",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            }
+          ]
+        },
+        {
+          "name": "open_url",
+          "lineno": 797,
+          "params": [
+            {
+              "name": "url",
+              "kind": "positional_or_keyword",
+              "default": null
+            },
+            {
+              "name": "wait",
+              "kind": "positional_or_keyword",
+              "default": "False"
+            },
+            {
+              "name": "locate",
+              "kind": "positional_or_keyword",
+              "default": "False"
+            }
+          ]
+        }
+      ],
+      "param_types": [],
+      "help_entry_points": [
+        "ProgressBar.format_eta",
+        "ProgressBar.format_pos",
+        "ProgressBar.format_pct",
+        "ProgressBar.format_bar",
+        "ProgressBar.format_progress_line"
+      ]
+    },
+    {
+      "path": "src/click/_textwrap.py",
+      "lines": 188,
+      "classes": [
+        {
+          "name": "TextWrapper",
+          "bases": [
+            "textwrap.TextWrapper"
+          ],
+          "lineno": 38,
+          "init_params": [],
+          "public_methods": [
+            "extra_indent",
+            "indent_only"
+          ]
+        }
+      ],
+      "functions": [],
+      "param_types": [],
+      "help_entry_points": []
+    },
+    {
+      "path": "src/click/_utils.py",
+      "lines": 45,
+      "classes": [
+        {
+          "name": "Sentinel",
+          "bases": [
+            "enum.Enum"
+          ],
+          "lineno": 7,
+          "init_params": [],
+          "public_methods": []
+        }
+      ],
+      "functions": [],
+      "param_types": [],
+      "help_entry_points": []
+    },
+    {
+      "path": "src/click/_winconsole.py",
+      "lines": 292,
+      "classes": [
+        {
+          "name": "_WindowsConsoleRawIOBase",
+          "bases": [
+            "io.RawIOBase"
+          ],
+          "lineno": 114,
+          "init_params": [
+            {
+              "name": "handle",
+              "kind": "positional_or_keyword",
+              "default": null
+            }
+          ],
+          "public_methods": [
+            "__init__",
+            "isatty"
+          ]
+        },
+        {
+          "name": "_WindowsConsoleReader",
+          "bases": [
+            "_WindowsConsoleRawIOBase"
+          ],
+          "lineno": 123,
+          "init_params": [],
+          "public_methods": [
+            "readable",
+            "readinto"
+          ]
+        },
+        {
+          "name": "_WindowsConsoleWriter",
+          "bases": [
+            "_WindowsConsoleRawIOBase"
+          ],
+          "lineno": 158,
+          "init_params": [],
+          "public_methods": [
+            "writable",
+            "write"
+          ]
+        },
+        {
+          "name": "ConsoleStream",
+          "bases": [],
+          "lineno": 190,
+          "init_params": [
+            {
+              "name": "text_stream",
+              "kind": "positional_or_keyword",
+              "default": null
+            },
+            {
+              "name": "byte_stream",
+              "kind": "positional_or_keyword",
+              "default": null
+            }
+          ],
+          "public_methods": [
+            "__init__",
+            "name",
+            "write",
+            "writelines",
+            "isatty"
+          ]
+        }
+      ],
+      "functions": [],
+      "param_types": [],
+      "help_entry_points": []
+    },
+    {
+      "path": "src/click/core.py",
+      "lines": 3825,
+      "classes": [
+        {
+          "name": "ParameterSource",
+          "bases": [
+            "enum.IntEnum"
+          ],
+          "lineno": 174,
+          "init_params": [],
+          "public_methods": []
+        },
+        {
+          "name": "Context",
+          "bases": [],
+          "lineno": 213,
+          "init_params": [
+            {
+              "name": "command",
+              "kind": "positional_or_keyword",
+              "default": null
+            },
+            {
+              "name": "parent",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "info_name",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "obj",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "auto_envvar_prefix",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "default_map",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "terminal_width",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "max_content_width",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "resilient_parsing",
+              "kind": "positional_or_keyword",
+              "default": "False"
+            },
+            {
+              "name": "allow_extra_args",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "allow_interspersed_args",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "ignore_unknown_options",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "help_option_names",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "token_normalize_func",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "color",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "show_default",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            }
+          ],
+          "public_methods": [
+            "__init__",
+            "protected_args",
+            "to_info_dict",
+            "scope",
+            "meta",
+            "make_formatter",
+            "with_resource",
+            "call_on_close",
+            "close",
+            "command_path",
+            "find_root",
+            "find_object",
+            "ensure_object",
+            "lookup_default",
+            "lookup_default",
+            "lookup_default",
+            "fail",
+            "abort",
+            "exit",
+            "get_usage",
+            "get_help",
+            "invoke",
+            "invoke",
+            "invoke",
+            "forward",
+            "set_parameter_source",
+            "get_parameter_source"
+          ]
+        },
+        {
+          "name": "Command",
+          "bases": [],
+          "lineno": 960,
+          "init_params": [
+            {
+              "name": "name",
+              "kind": "positional_or_keyword",
+              "default": null
+            },
+            {
+              "name": "context_settings",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "callback",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "params",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "help",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "epilog",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "short_help",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "options_metavar",
+              "kind": "positional_or_keyword",
+              "default": "'[OPTIONS]'"
+            },
+            {
+              "name": "add_help_option",
+              "kind": "positional_or_keyword",
+              "default": "True"
+            },
+            {
+              "name": "no_args_is_help",
+              "kind": "positional_or_keyword",
+              "default": "False"
+            },
+            {
+              "name": "hidden",
+              "kind": "positional_or_keyword",
+              "default": "False"
+            },
+            {
+              "name": "deprecated",
+              "kind": "positional_or_keyword",
+              "default": "False"
+            }
+          ],
+          "public_methods": [
+            "__init__",
+            "to_info_dict",
+            "get_usage",
+            "get_params",
+            "format_usage",
+            "collect_usage_pieces",
+            "get_help_option_names",
+            "get_help_option",
+            "make_parser",
+            "get_help",
+            "get_short_help_str",
+            "format_help",
+            "format_help_text",
+            "format_options",
+            "format_arguments",
+            "format_epilog",
+            "make_context",
+            "parse_args",
+            "invoke",
+            "shell_complete",
+            "main",
+            "main",
+            "main"
+          ]
+        },
+        {
+          "name": "_FakeSubclassCheck",
+          "bases": [
+            "type"
+          ],
+          "lineno": 1656,
+          "init_params": [],
+          "public_methods": []
+        },
+        {
+          "name": "_BaseCommand",
+          "bases": [
+            "Command"
+          ],
+          "lineno": 1664,
+          "init_params": [],
+          "public_methods": []
+        },
+        {
+          "name": "Group",
+          "bases": [
+            "Command"
+          ],
+          "lineno": 1671,
+          "init_params": [
+            {
+              "name": "name",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "commands",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "invoke_without_command",
+              "kind": "positional_or_keyword",
+              "default": "False"
+            },
+            {
+              "name": "no_args_is_help",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "subcommand_metavar",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "chain",
+              "kind": "positional_or_keyword",
+              "default": "False"
+            },
+            {
+              "name": "result_callback",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "**kwargs",
+              "kind": "kwarg",
+              "default": null
+            }
+          ],
+          "public_methods": [
+            "__init__",
+            "to_info_dict",
+            "add_command",
+            "command",
+            "command",
+            "command",
+            "group",
+            "group",
+            "group",
+            "result_callback",
+            "get_command",
+            "list_commands",
+            "collect_usage_pieces",
+            "format_options",
+            "format_commands",
+            "parse_args",
+            "invoke",
+            "resolve_command",
+            "shell_complete"
+          ]
+        },
+        {
+          "name": "_MultiCommand",
+          "bases": [
+            "Group"
+          ],
+          "lineno": 2134,
+          "init_params": [],
+          "public_methods": []
+        },
+        {
+          "name": "CommandCollection",
+          "bases": [
+            "Group"
+          ],
+          "lineno": 2141,
+          "init_params": [
+            {
+              "name": "name",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "sources",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "**kwargs",
+              "kind": "kwarg",
+              "default": null
+            }
+          ],
+          "public_methods": [
+            "__init__",
+            "add_source",
+            "get_command",
+            "list_commands"
+          ]
+        },
+        {
+          "name": "Parameter",
+          "bases": [
+            "ABC"
+          ],
+          "lineno": 2209,
+          "init_params": [
+            {
+              "name": "param_decls",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "type",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "required",
+              "kind": "positional_or_keyword",
+              "default": "False"
+            },
+            {
+              "name": "default",
+              "kind": "positional_or_keyword",
+              "default": "UNSET"
+            },
+            {
+              "name": "callback",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "nargs",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "multiple",
+              "kind": "positional_or_keyword",
+              "default": "False"
+            },
+            {
+              "name": "metavar",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "expose_value",
+              "kind": "positional_or_keyword",
+              "default": "True"
+            },
+            {
+              "name": "is_eager",
+              "kind": "positional_or_keyword",
+              "default": "False"
+            },
+            {
+              "name": "envvar",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "shell_complete",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "deprecated",
+              "kind": "positional_or_keyword",
+              "default": "False"
+            },
+            {
+              "name": "help",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            }
+          ],
+          "public_methods": [
+            "__init__",
+            "to_info_dict",
+            "human_readable_name",
+            "make_metavar",
+            "get_default",
+            "get_default",
+            "get_default",
+            "add_to_parser",
+            "consume_value",
+            "type_cast_value",
+            "value_is_missing",
+            "process_value",
+            "resolve_envvar_value",
+            "value_from_envvar",
+            "handle_parse_result",
+            "get_help_record",
+            "get_usage_pieces",
+            "get_error_hint",
+            "shell_complete"
+          ]
+        },
+        {
+          "name": "Option",
+          "bases": [
+            "Parameter"
+          ],
+          "lineno": 2891,
+          "init_params": [
+            {
+              "name": "param_decls",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "show_default",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "prompt",
+              "kind": "positional_or_keyword",
+              "default": "False"
+            },
+            {
+              "name": "confirmation_prompt",
+              "kind": "positional_or_keyword",
+              "default": "False"
+            },
+            {
+              "name": "prompt_required",
+              "kind": "positional_or_keyword",
+              "default": "True"
+            },
+            {
+              "name": "hide_input",
+              "kind": "positional_or_keyword",
+              "default": "False"
+            },
+            {
+              "name": "is_flag",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "flag_value",
+              "kind": "positional_or_keyword",
+              "default": "UNSET"
+            },
+            {
+              "name": "multiple",
+              "kind": "positional_or_keyword",
+              "default": "False"
+            },
+            {
+              "name": "count",
+              "kind": "positional_or_keyword",
+              "default": "False"
+            },
+            {
+              "name": "allow_from_autoenv",
+              "kind": "positional_or_keyword",
+              "default": "True"
+            },
+            {
+              "name": "type",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "help",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "hidden",
+              "kind": "positional_or_keyword",
+              "default": "False"
+            },
+            {
+              "name": "show_choices",
+              "kind": "positional_or_keyword",
+              "default": "True"
+            },
+            {
+              "name": "show_envvar",
+              "kind": "positional_or_keyword",
+              "default": "False"
+            },
+            {
+              "name": "deprecated",
+              "kind": "positional_or_keyword",
+              "default": "False"
+            },
+            {
+              "name": "**attrs",
+              "kind": "kwarg",
+              "default": null
+            }
+          ],
+          "public_methods": [
+            "__init__",
+            "is_bool_flag",
+            "flag_activation_value",
+            "to_info_dict",
+            "get_default",
+            "get_error_hint",
+            "add_to_parser",
+            "get_help_spec",
+            "get_help_record",
+            "get_help_extra",
+            "prompt_for_value",
+            "resolve_envvar_value",
+            "value_from_envvar",
+            "consume_value",
+            "process_value"
+          ]
+        },
+        {
+          "name": "Argument",
+          "bases": [
+            "Parameter"
+          ],
+          "lineno": 3698,
+          "init_params": [
+            {
+              "name": "param_decls",
+              "kind": "positional_or_keyword",
+              "default": null
+            },
+            {
+              "name": "required",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "help",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "**attrs",
+              "kind": "kwarg",
+              "default": null
+            }
+          ],
+          "public_methods": [
+            "__init__",
+            "human_readable_name",
+            "make_metavar",
+            "get_usage_pieces",
+            "get_help_record",
+            "get_error_hint",
+            "add_to_parser"
+          ]
+        }
+      ],
+      "functions": [
+        {
+          "name": "batch",
+          "lineno": 124,
+          "params": [
+            {
+              "name": "iterable",
+              "kind": "positional_or_keyword",
+              "default": null
+            },
+            {
+              "name": "batch_size",
+              "kind": "positional_or_keyword",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "augment_usage_errors",
+          "lineno": 129,
+          "params": [
+            {
+              "name": "ctx",
+              "kind": "positional_or_keyword",
+              "default": null
+            },
+            {
+              "name": "param",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            }
+          ]
+        },
+        {
+          "name": "iter_params_for_processing",
+          "lineno": 147,
+          "params": [
+            {
+              "name": "invocation_order",
+              "kind": "positional_or_keyword",
+              "default": null
+            },
+            {
+              "name": "declaration_order",
+              "kind": "positional_or_keyword",
+              "default": null
+            }
+          ]
+        }
+      ],
+      "param_types": [],
+      "help_entry_points": [
+        "Context.make_formatter",
+        "Context.get_help",
+        "Command.format_usage",
+        "Command.get_help_option_names",
+        "Command.get_help_option",
+        "Command.get_help",
+        "Command.get_short_help_str",
+        "Command.format_help",
+        "Command.format_help_text",
+        "Command.format_options",
+        "Command.format_arguments",
+        "Command.format_epilog",
+        "Group.format_options",
+        "Group.format_commands",
+        "Parameter.get_help_record",
+        "Option.get_help_spec",
+        "Option.get_help_record",
+        "Option.get_help_extra",
+        "Argument.get_help_record"
+      ]
+    },
+    {
+      "path": "src/click/decorators.py",
+      "lines": 625,
+      "classes": [],
+      "functions": [
+        {
+          "name": "pass_context",
+          "lineno": 28,
+          "params": [
+            {
+              "name": "f",
+              "kind": "positional_or_keyword",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "pass_obj",
+          "lineno": 39,
+          "params": [
+            {
+              "name": "f",
+              "kind": "positional_or_keyword",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "make_pass_decorator",
+          "lineno": 51,
+          "params": [
+            {
+              "name": "object_type",
+              "kind": "positional_or_keyword",
+              "default": null
+            },
+            {
+              "name": "ensure",
+              "kind": "positional_or_keyword",
+              "default": "False"
+            }
+          ]
+        },
+        {
+          "name": "pass_meta_key",
+          "lineno": 100,
+          "params": [
+            {
+              "name": "key",
+              "kind": "positional_or_keyword",
+              "default": null
+            },
+            {
+              "name": "doc_description",
+              "kind": "keyword_only",
+              "default": "None"
+            }
+          ]
+        },
+        {
+          "name": "command",
+          "lineno": 138,
+          "params": [
+            {
+              "name": "name",
+              "kind": "positional_or_keyword",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "command",
+          "lineno": 144,
+          "params": [
+            {
+              "name": "name",
+              "kind": "positional_or_keyword",
+              "default": null
+            },
+            {
+              "name": "**attrs",
+              "kind": "kwarg",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "command",
+          "lineno": 153,
+          "params": [
+            {
+              "name": "name",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "cls",
+              "kind": "keyword_only",
+              "default": null
+            },
+            {
+              "name": "**attrs",
+              "kind": "kwarg",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "command",
+          "lineno": 163,
+          "params": [
+            {
+              "name": "name",
+              "kind": "positional_or_keyword",
+              "default": "..."
+            },
+            {
+              "name": "**attrs",
+              "kind": "kwarg",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "command",
+          "lineno": 168,
+          "params": [
+            {
+              "name": "name",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "**attrs",
+              "kind": "kwarg",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "group",
+          "lineno": 263,
+          "params": [
+            {
+              "name": "name",
+              "kind": "positional_or_keyword",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "group",
+          "lineno": 269,
+          "params": [
+            {
+              "name": "name",
+              "kind": "positional_or_keyword",
+              "default": null
+            },
+            {
+              "name": "**attrs",
+              "kind": "kwarg",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "group",
+          "lineno": 278,
+          "params": [
+            {
+              "name": "name",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "cls",
+              "kind": "keyword_only",
+              "default": null
+            },
+            {
+              "name": "**attrs",
+              "kind": "kwarg",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "group",
+          "lineno": 288,
+          "params": [
+            {
+              "name": "name",
+              "kind": "positional_or_keyword",
+              "default": "..."
+            },
+            {
+              "name": "**attrs",
+              "kind": "kwarg",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "group",
+          "lineno": 293,
+          "params": [
+            {
+              "name": "name",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "**attrs",
+              "kind": "kwarg",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "argument",
+          "lineno": 324,
+          "params": [
+            {
+              "name": "*param_decls",
+              "kind": "vararg",
+              "default": null
+            },
+            {
+              "name": "cls",
+              "kind": "keyword_only",
+              "default": "None"
+            },
+            {
+              "name": "**attrs",
+              "kind": "kwarg",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "option",
+          "lineno": 352,
+          "params": [
+            {
+              "name": "*param_decls",
+              "kind": "vararg",
+              "default": null
+            },
+            {
+              "name": "cls",
+              "kind": "keyword_only",
+              "default": "None"
+            },
+            {
+              "name": "**attrs",
+              "kind": "kwarg",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "confirmation_option",
+          "lineno": 380,
+          "params": [
+            {
+              "name": "*param_decls",
+              "kind": "vararg",
+              "default": null
+            },
+            {
+              "name": "**kwargs",
+              "kind": "kwarg",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "password_option",
+          "lineno": 404,
+          "params": [
+            {
+              "name": "*param_decls",
+              "kind": "vararg",
+              "default": null
+            },
+            {
+              "name": "**kwargs",
+              "kind": "kwarg",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "version_option",
+          "lineno": 421,
+          "params": [
+            {
+              "name": "version",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "*param_decls",
+              "kind": "vararg",
+              "default": null
+            },
+            {
+              "name": "package_name",
+              "kind": "keyword_only",
+              "default": "None"
+            },
+            {
+              "name": "prog_name",
+              "kind": "keyword_only",
+              "default": "None"
+            },
+            {
+              "name": "message",
+              "kind": "keyword_only",
+              "default": "None"
+            },
+            {
+              "name": "**kwargs",
+              "kind": "kwarg",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "custom_version_option",
+          "lineno": 559,
+          "params": [
+            {
+              "name": "callback",
+              "kind": "positional_or_keyword",
+              "default": null
+            },
+            {
+              "name": "*param_decls",
+              "kind": "vararg",
+              "default": null
+            },
+            {
+              "name": "**kwargs",
+              "kind": "kwarg",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "help_option",
+          "lineno": 601,
+          "params": [
+            {
+              "name": "*param_decls",
+              "kind": "vararg",
+              "default": null
+            },
+            {
+              "name": "**kwargs",
+              "kind": "kwarg",
+              "default": null
+            }
+          ]
+        }
+      ],
+      "param_types": [],
+      "help_entry_points": [
+        "help_option"
+      ]
+    },
+    {
+      "path": "src/click/exceptions.py",
+      "lines": 378,
+      "classes": [
+        {
+          "name": "ClickException",
+          "bases": [
+            "Exception"
+          ],
+          "lineno": 35,
+          "init_params": [
+            {
+              "name": "message",
+              "kind": "positional_or_keyword",
+              "default": null
+            }
+          ],
+          "public_methods": [
+            "__init__",
+            "format_message",
+            "show"
+          ]
+        },
+        {
+          "name": "UsageError",
+          "bases": [
+            "ClickException"
+          ],
+          "lineno": 68,
+          "init_params": [
+            {
+              "name": "message",
+              "kind": "positional_or_keyword",
+              "default": null
+            },
+            {
+              "name": "ctx",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            }
+          ],
+          "public_methods": [
+            "__init__",
+            "show"
+          ]
+        },
+        {
+          "name": "BadParameter",
+          "bases": [
+            "UsageError"
+          ],
+          "lineno": 114,
+          "init_params": [
+            {
+              "name": "message",
+              "kind": "positional_or_keyword",
+              "default": null
+            },
+            {
+              "name": "ctx",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "param",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "param_hint",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            }
+          ],
+          "public_methods": [
+            "__init__",
+            "format_message"
+          ]
+        },
+        {
+          "name": "MissingParameter",
+          "bases": [
+            "BadParameter"
+          ],
+          "lineno": 159,
+          "init_params": [
+            {
+              "name": "message",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "ctx",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "param",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "param_hint",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "param_type",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            }
+          ],
+          "public_methods": [
+            "__init__",
+            "format_message"
+          ]
+        },
+        {
+          "name": "NoSuchOption",
+          "bases": [
+            "UsageError"
+          ],
+          "lineno": 232,
+          "init_params": [
+            {
+              "name": "option_name",
+              "kind": "positional_or_keyword",
+              "default": null
+            },
+            {
+              "name": "message",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "possibilities",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "ctx",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            }
+          ],
+          "public_methods": [
+            "__init__",
+            "format_message"
+          ]
+        },
+        {
+          "name": "NoSuchCommand",
+          "bases": [
+            "UsageError"
+          ],
+          "lineno": 268,
+          "init_params": [
+            {
+              "name": "command_name",
+              "kind": "positional_or_keyword",
+              "default": null
+            },
+            {
+              "name": "message",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "possibilities",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "ctx",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            }
+          ],
+          "public_methods": [
+            "__init__",
+            "format_message"
+          ]
+        },
+        {
+          "name": "BadOptionUsage",
+          "bases": [
+            "UsageError"
+          ],
+          "lineno": 304,
+          "init_params": [
+            {
+              "name": "option_name",
+              "kind": "positional_or_keyword",
+              "default": null
+            },
+            {
+              "name": "message",
+              "kind": "positional_or_keyword",
+              "default": null
+            },
+            {
+              "name": "ctx",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            }
+          ],
+          "public_methods": [
+            "__init__"
+          ]
+        },
+        {
+          "name": "BadArgumentUsage",
+          "bases": [
+            "UsageError"
+          ],
+          "lineno": 323,
+          "init_params": [],
+          "public_methods": []
+        },
+        {
+          "name": "NoArgsIsHelpError",
+          "bases": [
+            "UsageError"
+          ],
+          "lineno": 332,
+          "init_params": [
+            {
+              "name": "ctx",
+              "kind": "positional_or_keyword",
+              "default": null
+            }
+          ],
+          "public_methods": [
+            "__init__",
+            "show"
+          ]
+        },
+        {
+          "name": "FileError",
+          "bases": [
+            "ClickException"
+          ],
+          "lineno": 342,
+          "init_params": [
+            {
+              "name": "filename",
+              "kind": "positional_or_keyword",
+              "default": null
+            },
+            {
+              "name": "hint",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            }
+          ],
+          "public_methods": [
+            "__init__",
+            "format_message"
+          ]
+        },
+        {
+          "name": "Abort",
+          "bases": [
+            "RuntimeError"
+          ],
+          "lineno": 362,
+          "init_params": [],
+          "public_methods": []
+        },
+        {
+          "name": "Exit",
+          "bases": [
+            "RuntimeError"
+          ],
+          "lineno": 366,
+          "init_params": [
+            {
+              "name": "code",
+              "kind": "positional_or_keyword",
+              "default": "0"
+            }
+          ],
+          "public_methods": [
+            "__init__"
+          ]
+        }
+      ],
+      "functions": [],
+      "param_types": [],
+      "help_entry_points": [
+        "ClickException.format_message",
+        "BadParameter.format_message",
+        "MissingParameter.format_message",
+        "NoSuchOption.format_message",
+        "NoSuchCommand.format_message",
+        "FileError.format_message"
+      ]
+    },
+    {
+      "path": "src/click/formatting.py",
+      "lines": 320,
+      "classes": [
+        {
+          "name": "HelpFormatter",
+          "bases": [],
+          "lineno": 110,
+          "init_params": [
+            {
+              "name": "indent_increment",
+              "kind": "positional_or_keyword",
+              "default": "2"
+            },
+            {
+              "name": "width",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "max_width",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            }
+          ],
+          "public_methods": [
+            "__init__",
+            "write",
+            "indent",
+            "dedent",
+            "write_usage",
+            "write_heading",
+            "write_paragraph",
+            "write_text",
+            "write_dl",
+            "section",
+            "indentation",
+            "getvalue"
+          ]
+        }
+      ],
+      "functions": [
+        {
+          "name": "measure_table",
+          "lineno": 14,
+          "params": [
+            {
+              "name": "rows",
+              "kind": "positional_or_keyword",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "iter_rows",
+          "lineno": 24,
+          "params": [
+            {
+              "name": "rows",
+              "kind": "positional_or_keyword",
+              "default": null
+            },
+            {
+              "name": "col_count",
+              "kind": "positional_or_keyword",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "wrap_text",
+          "lineno": 31,
+          "params": [
+            {
+              "name": "text",
+              "kind": "positional_or_keyword",
+              "default": null
+            },
+            {
+              "name": "width",
+              "kind": "positional_or_keyword",
+              "default": "78"
+            },
+            {
+              "name": "initial_indent",
+              "kind": "positional_or_keyword",
+              "default": "''"
+            },
+            {
+              "name": "subsequent_indent",
+              "kind": "positional_or_keyword",
+              "default": "''"
+            },
+            {
+              "name": "preserve_paragraphs",
+              "kind": "positional_or_keyword",
+              "default": "False"
+            }
+          ]
+        },
+        {
+          "name": "join_options",
+          "lineno": 302,
+          "params": [
+            {
+              "name": "options",
+              "kind": "positional_or_keyword",
+              "default": null
+            }
+          ]
+        }
+      ],
+      "param_types": [],
+      "help_entry_points": []
+    },
+    {
+      "path": "src/click/globals.py",
+      "lines": 67,
+      "classes": [],
+      "functions": [
+        {
+          "name": "get_current_context",
+          "lineno": 13,
+          "params": [
+            {
+              "name": "silent",
+              "kind": "positional_or_keyword",
+              "default": "False"
+            }
+          ]
+        },
+        {
+          "name": "get_current_context",
+          "lineno": 17,
+          "params": [
+            {
+              "name": "silent",
+              "kind": "positional_or_keyword",
+              "default": "..."
+            }
+          ]
+        },
+        {
+          "name": "get_current_context",
+          "lineno": 20,
+          "params": [
+            {
+              "name": "silent",
+              "kind": "positional_or_keyword",
+              "default": "False"
+            }
+          ]
+        },
+        {
+          "name": "push_context",
+          "lineno": 44,
+          "params": [
+            {
+              "name": "ctx",
+              "kind": "positional_or_keyword",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "pop_context",
+          "lineno": 49,
+          "params": []
+        },
+        {
+          "name": "resolve_color_default",
+          "lineno": 54,
+          "params": [
+            {
+              "name": "color",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            }
+          ]
+        }
+      ],
+      "param_types": [],
+      "help_entry_points": []
+    },
+    {
+      "path": "src/click/parser.py",
+      "lines": 533,
+      "classes": [
+        {
+          "name": "_Option",
+          "bases": [],
+          "lineno": 127,
+          "init_params": [
+            {
+              "name": "obj",
+              "kind": "positional_or_keyword",
+              "default": null
+            },
+            {
+              "name": "opts",
+              "kind": "positional_or_keyword",
+              "default": null
+            },
+            {
+              "name": "dest",
+              "kind": "positional_or_keyword",
+              "default": null
+            },
+            {
+              "name": "action",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "nargs",
+              "kind": "positional_or_keyword",
+              "default": "1"
+            },
+            {
+              "name": "const",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            }
+          ],
+          "public_methods": [
+            "__init__",
+            "takes_value",
+            "process"
+          ]
+        },
+        {
+          "name": "_Argument",
+          "bases": [],
+          "lineno": 185,
+          "init_params": [
+            {
+              "name": "obj",
+              "kind": "positional_or_keyword",
+              "default": null
+            },
+            {
+              "name": "dest",
+              "kind": "positional_or_keyword",
+              "default": null
+            },
+            {
+              "name": "nargs",
+              "kind": "positional_or_keyword",
+              "default": "1"
+            }
+          ],
+          "public_methods": [
+            "__init__",
+            "process"
+          ]
+        },
+        {
+          "name": "_ParsingState",
+          "bases": [],
+          "lineno": 216,
+          "init_params": [
+            {
+              "name": "rargs",
+              "kind": "positional_or_keyword",
+              "default": null
+            }
+          ],
+          "public_methods": [
+            "__init__"
+          ]
+        },
+        {
+          "name": "_OptionParser",
+          "bases": [],
+          "lineno": 224,
+          "init_params": [
+            {
+              "name": "ctx",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            }
+          ],
+          "public_methods": [
+            "__init__",
+            "add_option",
+            "add_argument",
+            "parse_args"
+          ]
+        }
+      ],
+      "functions": [],
+      "param_types": [],
+      "help_entry_points": []
+    },
+    {
+      "path": "src/click/shell_completion.py",
+      "lines": 796,
+      "classes": [
+        {
+          "name": "CompletionItem",
+          "bases": [
+            "t.Generic[_ValueT_co]"
+          ],
+          "lineno": 67,
+          "init_params": [
+            {
+              "name": "value",
+              "kind": "positional_or_keyword",
+              "default": null
+            },
+            {
+              "name": "type",
+              "kind": "positional_or_keyword",
+              "default": "'plain'"
+            },
+            {
+              "name": "help",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "**kwargs",
+              "kind": "kwarg",
+              "default": null
+            }
+          ],
+          "public_methods": [
+            "__init__"
+          ]
+        },
+        {
+          "name": "_SourceVarsDict",
+          "bases": [
+            "t.TypedDict"
+          ],
+          "lineno": 271,
+          "init_params": [],
+          "public_methods": []
+        },
+        {
+          "name": "ShellComplete",
+          "bases": [],
+          "lineno": 277,
+          "init_params": [
+            {
+              "name": "cli",
+              "kind": "positional_or_keyword",
+              "default": null
+            },
+            {
+              "name": "ctx_args",
+              "kind": "positional_or_keyword",
+              "default": null
+            },
+            {
+              "name": "prog_name",
+              "kind": "positional_or_keyword",
+              "default": null
+            },
+            {
+              "name": "complete_var",
+              "kind": "positional_or_keyword",
+              "default": null
+            }
+          ],
+          "public_methods": [
+            "__init__",
+            "func_name",
+            "source_vars",
+            "source",
+            "get_completion_args",
+            "get_completions",
+            "format_completion",
+            "complete"
+          ]
+        },
+        {
+          "name": "BashComplete",
+          "bases": [
+            "ShellComplete"
+          ],
+          "lineno": 388,
+          "init_params": [],
+          "public_methods": [
+            "source",
+            "get_completion_args",
+            "format_completion"
+          ]
+        },
+        {
+          "name": "ZshComplete",
+          "bases": [
+            "ShellComplete"
+          ],
+          "lineno": 447,
+          "init_params": [],
+          "public_methods": [
+            "get_completion_args",
+            "format_completion"
+          ]
+        },
+        {
+          "name": "FishComplete",
+          "bases": [
+            "ShellComplete"
+          ],
+          "lineno": 479,
+          "init_params": [],
+          "public_methods": [
+            "get_completion_args",
+            "format_completion"
+          ]
+        },
+        {
+          "name": "PowerShellComplete",
+          "bases": [
+            "ShellComplete"
+          ],
+          "lineno": 516,
+          "init_params": [],
+          "public_methods": [
+            "get_completion_args",
+            "format_completion"
+          ]
+        }
+      ],
+      "functions": [
+        {
+          "name": "shell_complete",
+          "lineno": 19,
+          "params": [
+            {
+              "name": "cli",
+              "kind": "positional_or_keyword",
+              "default": null
+            },
+            {
+              "name": "ctx_args",
+              "kind": "positional_or_keyword",
+              "default": null
+            },
+            {
+              "name": "prog_name",
+              "kind": "positional_or_keyword",
+              "default": null
+            },
+            {
+              "name": "complete_var",
+              "kind": "positional_or_keyword",
+              "default": null
+            },
+            {
+              "name": "instruction",
+              "kind": "positional_or_keyword",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "add_completion_class",
+          "lineno": 560,
+          "params": [
+            {
+              "name": "name",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            }
+          ]
+        },
+        {
+          "name": "get_completion_class",
+          "lineno": 581,
+          "params": [
+            {
+              "name": "shell",
+              "kind": "positional_or_keyword",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "get_completion_class",
+          "lineno": 583,
+          "params": [
+            {
+              "name": "shell",
+              "kind": "positional_or_keyword",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "get_completion_class",
+          "lineno": 585,
+          "params": [
+            {
+              "name": "shell",
+              "kind": "positional_or_keyword",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "get_completion_class",
+          "lineno": 587,
+          "params": [
+            {
+              "name": "shell",
+              "kind": "positional_or_keyword",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "get_completion_class",
+          "lineno": 588,
+          "params": [
+            {
+              "name": "shell",
+              "kind": "positional_or_keyword",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "split_arg_string",
+          "lineno": 598,
+          "params": [
+            {
+              "name": "string",
+              "kind": "positional_or_keyword",
+              "default": null
+            }
+          ]
+        }
+      ],
+      "param_types": [],
+      "help_entry_points": [
+        "ShellComplete.format_completion",
+        "BashComplete.format_completion",
+        "ZshComplete.format_completion",
+        "FishComplete.format_completion",
+        "PowerShellComplete.format_completion"
+      ]
+    },
+    {
+      "path": "src/click/termui.py",
+      "lines": 1024,
+      "classes": [],
+      "functions": [
+        {
+          "name": "hidden_prompt_func",
+          "lineno": 79,
+          "params": [
+            {
+              "name": "prompt",
+              "kind": "positional_or_keyword",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "prompt",
+          "lineno": 139,
+          "params": [
+            {
+              "name": "text",
+              "kind": "positional_or_keyword",
+              "default": null
+            },
+            {
+              "name": "default",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "hide_input",
+              "kind": "positional_or_keyword",
+              "default": "False"
+            },
+            {
+              "name": "confirmation_prompt",
+              "kind": "positional_or_keyword",
+              "default": "False"
+            },
+            {
+              "name": "type",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "value_proc",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "prompt_suffix",
+              "kind": "positional_or_keyword",
+              "default": "': '"
+            },
+            {
+              "name": "show_default",
+              "kind": "positional_or_keyword",
+              "default": "True"
+            },
+            {
+              "name": "err",
+              "kind": "positional_or_keyword",
+              "default": "False"
+            },
+            {
+              "name": "show_choices",
+              "kind": "positional_or_keyword",
+              "default": "True"
+            }
+          ]
+        },
+        {
+          "name": "prompt",
+          "lineno": 154,
+          "params": [
+            {
+              "name": "text",
+              "kind": "positional_or_keyword",
+              "default": null
+            },
+            {
+              "name": "default",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "hide_input",
+              "kind": "positional_or_keyword",
+              "default": "False"
+            },
+            {
+              "name": "confirmation_prompt",
+              "kind": "positional_or_keyword",
+              "default": "False"
+            },
+            {
+              "name": "type",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "value_proc",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "prompt_suffix",
+              "kind": "positional_or_keyword",
+              "default": "': '"
+            },
+            {
+              "name": "show_default",
+              "kind": "positional_or_keyword",
+              "default": "True"
+            },
+            {
+              "name": "err",
+              "kind": "positional_or_keyword",
+              "default": "False"
+            },
+            {
+              "name": "show_choices",
+              "kind": "positional_or_keyword",
+              "default": "True"
+            }
+          ]
+        },
+        {
+          "name": "prompt",
+          "lineno": 168,
+          "params": [
+            {
+              "name": "text",
+              "kind": "positional_or_keyword",
+              "default": null
+            },
+            {
+              "name": "default",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "hide_input",
+              "kind": "positional_or_keyword",
+              "default": "False"
+            },
+            {
+              "name": "confirmation_prompt",
+              "kind": "positional_or_keyword",
+              "default": "False"
+            },
+            {
+              "name": "type",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "value_proc",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "prompt_suffix",
+              "kind": "positional_or_keyword",
+              "default": "': '"
+            },
+            {
+              "name": "show_default",
+              "kind": "positional_or_keyword",
+              "default": "True"
+            },
+            {
+              "name": "err",
+              "kind": "positional_or_keyword",
+              "default": "False"
+            },
+            {
+              "name": "show_choices",
+              "kind": "positional_or_keyword",
+              "default": "True"
+            }
+          ]
+        },
+        {
+          "name": "confirm",
+          "lineno": 289,
+          "params": [
+            {
+              "name": "text",
+              "kind": "positional_or_keyword",
+              "default": null
+            },
+            {
+              "name": "default",
+              "kind": "positional_or_keyword",
+              "default": "False"
+            },
+            {
+              "name": "abort",
+              "kind": "positional_or_keyword",
+              "default": "False"
+            },
+            {
+              "name": "prompt_suffix",
+              "kind": "positional_or_keyword",
+              "default": "': '"
+            },
+            {
+              "name": "show_default",
+              "kind": "positional_or_keyword",
+              "default": "True"
+            },
+            {
+              "name": "err",
+              "kind": "positional_or_keyword",
+              "default": "False"
+            }
+          ]
+        },
+        {
+          "name": "get_pager_file",
+          "lineno": 348,
+          "params": [
+            {
+              "name": "color",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            }
+          ]
+        },
+        {
+          "name": "echo_via_pager",
+          "lineno": 367,
+          "params": [
+            {
+              "name": "text_or_generator",
+              "kind": "positional_or_keyword",
+              "default": null
+            },
+            {
+              "name": "color",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            }
+          ]
+        },
+        {
+          "name": "progressbar",
+          "lineno": 403,
+          "params": [
+            {
+              "name": "length",
+              "kind": "keyword_only",
+              "default": null
+            },
+            {
+              "name": "label",
+              "kind": "keyword_only",
+              "default": "None"
+            },
+            {
+              "name": "hidden",
+              "kind": "keyword_only",
+              "default": "False"
+            },
+            {
+              "name": "show_eta",
+              "kind": "keyword_only",
+              "default": "True"
+            },
+            {
+              "name": "show_percent",
+              "kind": "keyword_only",
+              "default": "None"
+            },
+            {
+              "name": "show_pos",
+              "kind": "keyword_only",
+              "default": "False"
+            },
+            {
+              "name": "fill_char",
+              "kind": "keyword_only",
+              "default": "'#'"
+            },
+            {
+              "name": "empty_char",
+              "kind": "keyword_only",
+              "default": "'-'"
+            },
+            {
+              "name": "bar_template",
+              "kind": "keyword_only",
+              "default": "'%(label)s  [%(bar)s]  %(info)s'"
+            },
+            {
+              "name": "info_sep",
+              "kind": "keyword_only",
+              "default": "'  '"
+            },
+            {
+              "name": "width",
+              "kind": "keyword_only",
+              "default": "36"
+            },
+            {
+              "name": "file",
+              "kind": "keyword_only",
+              "default": "None"
+            },
+            {
+              "name": "color",
+              "kind": "keyword_only",
+              "default": "None"
+            },
+            {
+              "name": "update_min_steps",
+              "kind": "keyword_only",
+              "default": "1"
+            }
+          ]
+        },
+        {
+          "name": "progressbar",
+          "lineno": 423,
+          "params": [
+            {
+              "name": "iterable",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "length",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "label",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "hidden",
+              "kind": "positional_or_keyword",
+              "default": "False"
+            },
+            {
+              "name": "show_eta",
+              "kind": "positional_or_keyword",
+              "default": "True"
+            },
+            {
+              "name": "show_percent",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "show_pos",
+              "kind": "positional_or_keyword",
+              "default": "False"
+            },
+            {
+              "name": "item_show_func",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "fill_char",
+              "kind": "positional_or_keyword",
+              "default": "'#'"
+            },
+            {
+              "name": "empty_char",
+              "kind": "positional_or_keyword",
+              "default": "'-'"
+            },
+            {
+              "name": "bar_template",
+              "kind": "positional_or_keyword",
+              "default": "'%(label)s  [%(bar)s]  %(info)s'"
+            },
+            {
+              "name": "info_sep",
+              "kind": "positional_or_keyword",
+              "default": "'  '"
+            },
+            {
+              "name": "width",
+              "kind": "positional_or_keyword",
+              "default": "36"
+            },
+            {
+              "name": "file",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "color",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "update_min_steps",
+              "kind": "positional_or_keyword",
+              "default": "1"
+            }
+          ]
+        },
+        {
+          "name": "progressbar",
+          "lineno": 443,
+          "params": [
+            {
+              "name": "iterable",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "length",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "label",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "hidden",
+              "kind": "positional_or_keyword",
+              "default": "False"
+            },
+            {
+              "name": "show_eta",
+              "kind": "positional_or_keyword",
+              "default": "True"
+            },
+            {
+              "name": "show_percent",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "show_pos",
+              "kind": "positional_or_keyword",
+              "default": "False"
+            },
+            {
+              "name": "item_show_func",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "fill_char",
+              "kind": "positional_or_keyword",
+              "default": "'#'"
+            },
+            {
+              "name": "empty_char",
+              "kind": "positional_or_keyword",
+              "default": "'-'"
+            },
+            {
+              "name": "bar_template",
+              "kind": "positional_or_keyword",
+              "default": "'%(label)s  [%(bar)s]  %(info)s'"
+            },
+            {
+              "name": "info_sep",
+              "kind": "positional_or_keyword",
+              "default": "'  '"
+            },
+            {
+              "name": "width",
+              "kind": "positional_or_keyword",
+              "default": "36"
+            },
+            {
+              "name": "file",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "color",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "update_min_steps",
+              "kind": "positional_or_keyword",
+              "default": "1"
+            }
+          ]
+        },
+        {
+          "name": "clear",
+          "lineno": 602,
+          "params": []
+        },
+        {
+          "name": "style",
+          "lineno": 641,
+          "params": [
+            {
+              "name": "text",
+              "kind": "positional_or_keyword",
+              "default": null
+            },
+            {
+              "name": "fg",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "bg",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "bold",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "dim",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "underline",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "overline",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "italic",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "blink",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "reverse",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "strikethrough",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "reset",
+              "kind": "positional_or_keyword",
+              "default": "True"
+            }
+          ]
+        },
+        {
+          "name": "unstyle",
+          "lineno": 768,
+          "params": [
+            {
+              "name": "text",
+              "kind": "positional_or_keyword",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "secho",
+          "lineno": 780,
+          "params": [
+            {
+              "name": "message",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "file",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "nl",
+              "kind": "positional_or_keyword",
+              "default": "True"
+            },
+            {
+              "name": "err",
+              "kind": "positional_or_keyword",
+              "default": "False"
+            },
+            {
+              "name": "color",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "**styles",
+              "kind": "kwarg",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "edit",
+          "lineno": 815,
+          "params": [
+            {
+              "name": "text",
+              "kind": "positional_or_keyword",
+              "default": null
+            },
+            {
+              "name": "editor",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "env",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "require_save",
+              "kind": "positional_or_keyword",
+              "default": "False"
+            },
+            {
+              "name": "extension",
+              "kind": "positional_or_keyword",
+              "default": "'.txt'"
+            }
+          ]
+        },
+        {
+          "name": "edit",
+          "lineno": 825,
+          "params": [
+            {
+              "name": "text",
+              "kind": "positional_or_keyword",
+              "default": null
+            },
+            {
+              "name": "editor",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "env",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "require_save",
+              "kind": "positional_or_keyword",
+              "default": "True"
+            },
+            {
+              "name": "extension",
+              "kind": "positional_or_keyword",
+              "default": "'.txt'"
+            }
+          ]
+        },
+        {
+          "name": "edit",
+          "lineno": 835,
+          "params": [
+            {
+              "name": "text",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "editor",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "env",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "require_save",
+              "kind": "positional_or_keyword",
+              "default": "True"
+            },
+            {
+              "name": "extension",
+              "kind": "positional_or_keyword",
+              "default": "'.txt'"
+            },
+            {
+              "name": "filename",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            }
+          ]
+        },
+        {
+          "name": "edit",
+          "lineno": 848,
+          "params": [
+            {
+              "name": "text",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "editor",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "env",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "require_save",
+              "kind": "positional_or_keyword",
+              "default": "True"
+            },
+            {
+              "name": "extension",
+              "kind": "positional_or_keyword",
+              "default": "'.txt'"
+            },
+            {
+              "name": "filename",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            }
+          ]
+        },
+        {
+          "name": "launch",
+          "lineno": 923,
+          "params": [
+            {
+              "name": "url",
+              "kind": "positional_or_keyword",
+              "default": null
+            },
+            {
+              "name": "wait",
+              "kind": "positional_or_keyword",
+              "default": "False"
+            },
+            {
+              "name": "locate",
+              "kind": "positional_or_keyword",
+              "default": "False"
+            }
+          ]
+        },
+        {
+          "name": "getchar",
+          "lineno": 957,
+          "params": [
+            {
+              "name": "echo",
+              "kind": "positional_or_keyword",
+              "default": "False"
+            }
+          ]
+        },
+        {
+          "name": "raw_terminal",
+          "lineno": 987,
+          "params": []
+        },
+        {
+          "name": "pause",
+          "lineno": 993,
+          "params": [
+            {
+              "name": "info",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "err",
+              "kind": "positional_or_keyword",
+              "default": "False"
+            }
+          ]
+        }
+      ],
+      "param_types": [],
+      "help_entry_points": []
+    },
+    {
+      "path": "src/click/testing.py",
+      "lines": 796,
+      "classes": [
+        {
+          "name": "EchoingStdin",
+          "bases": [],
+          "lineno": 32,
+          "init_params": [
+            {
+              "name": "input",
+              "kind": "positional_or_keyword",
+              "default": null
+            },
+            {
+              "name": "output",
+              "kind": "positional_or_keyword",
+              "default": null
+            }
+          ],
+          "public_methods": [
+            "__init__",
+            "read",
+            "read1",
+            "readline",
+            "readlines"
+          ]
+        },
+        {
+          "name": "_FDCapture",
+          "bases": [],
+          "lineno": 80,
+          "init_params": [
+            {
+              "name": "targetfd",
+              "kind": "positional_or_keyword",
+              "default": null
+            }
+          ],
+          "public_methods": [
+            "__init__",
+            "start",
+            "stop"
+          ]
+        },
+        {
+          "name": "BytesIOCopy",
+          "bases": [
+            "io.BytesIO"
+          ],
+          "lineno": 117,
+          "init_params": [
+            {
+              "name": "copy_to",
+              "kind": "positional_or_keyword",
+              "default": null
+            }
+          ],
+          "public_methods": [
+            "__init__",
+            "flush",
+            "write"
+          ]
+        },
+        {
+          "name": "StreamMixer",
+          "bases": [],
+          "lineno": 138,
+          "init_params": [],
+          "public_methods": [
+            "__init__"
+          ]
+        },
+        {
+          "name": "_NamedTextIOWrapper",
+          "bases": [
+            "io.TextIOWrapper"
+          ],
+          "lineno": 156,
+          "init_params": [
+            {
+              "name": "buffer",
+              "kind": "positional_or_keyword",
+              "default": null
+            },
+            {
+              "name": "name",
+              "kind": "positional_or_keyword",
+              "default": null
+            },
+            {
+              "name": "mode",
+              "kind": "positional_or_keyword",
+              "default": null
+            },
+            {
+              "name": "**kwargs",
+              "kind": "kwarg",
+              "default": null
+            }
+          ],
+          "public_methods": [
+            "__init__",
+            "close",
+            "fileno",
+            "name",
+            "mode"
+          ]
+        },
+        {
+          "name": "Result",
+          "bases": [],
+          "lineno": 231,
+          "init_params": [
+            {
+              "name": "runner",
+              "kind": "positional_or_keyword",
+              "default": null
+            },
+            {
+              "name": "stdout_bytes",
+              "kind": "positional_or_keyword",
+              "default": null
+            },
+            {
+              "name": "stderr_bytes",
+              "kind": "positional_or_keyword",
+              "default": null
+            },
+            {
+              "name": "output_bytes",
+              "kind": "positional_or_keyword",
+              "default": null
+            },
+            {
+              "name": "return_value",
+              "kind": "positional_or_keyword",
+              "default": null
+            },
+            {
+              "name": "exit_code",
+              "kind": "positional_or_keyword",
+              "default": null
+            },
+            {
+              "name": "exception",
+              "kind": "positional_or_keyword",
+              "default": null
+            },
+            {
+              "name": "exc_info",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            }
+          ],
+          "public_methods": [
+            "__init__",
+            "output",
+            "stdout",
+            "stderr"
+          ]
+        },
+        {
+          "name": "CliRunner",
+          "bases": [],
+          "lineno": 317,
+          "init_params": [
+            {
+              "name": "charset",
+              "kind": "positional_or_keyword",
+              "default": "'utf-8'"
+            },
+            {
+              "name": "env",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "echo_stdin",
+              "kind": "positional_or_keyword",
+              "default": "False"
+            },
+            {
+              "name": "catch_exceptions",
+              "kind": "positional_or_keyword",
+              "default": "True"
+            },
+            {
+              "name": "capture",
+              "kind": "positional_or_keyword",
+              "default": "'sys'"
+            }
+          ],
+          "public_methods": [
+            "__init__",
+            "get_default_prog_name",
+            "make_env",
+            "isolation",
+            "invoke",
+            "isolated_filesystem"
+          ]
+        }
+      ],
+      "functions": [
+        {
+          "name": "make_input_stream",
+          "lineno": 211,
+          "params": [
+            {
+              "name": "input",
+              "kind": "positional_or_keyword",
+              "default": null
+            },
+            {
+              "name": "charset",
+              "kind": "positional_or_keyword",
+              "default": null
+            }
+          ]
+        }
+      ],
+      "param_types": [],
+      "help_entry_points": []
+    },
+    {
+      "path": "src/click/types.py",
+      "lines": 1437,
+      "classes": [
+        {
+          "name": "ParamTypeInfoDict",
+          "bases": [
+            "t.TypedDict"
+          ],
+          "lineno": 60,
+          "init_params": [],
+          "public_methods": []
+        },
+        {
+          "name": "ParamType",
+          "bases": [
+            "t.Generic[_ValueT_co, _InputT_contra]",
+            "abc.ABC"
+          ],
+          "lineno": 65,
+          "init_params": [],
+          "public_methods": [
+            "to_info_dict",
+            "get_metavar",
+            "get_missing_message",
+            "convert",
+            "split_envvar_value",
+            "fail",
+            "shell_complete"
+          ]
+        },
+        {
+          "name": "CompositeParamType",
+          "bases": [
+            "ParamType[_ValueT_co]"
+          ],
+          "lineno": 242,
+          "init_params": [],
+          "public_methods": [
+            "arity"
+          ]
+        },
+        {
+          "name": "FuncParamType",
+          "bases": [
+            "ParamType[_ValueT_co]",
+            "t.Generic[_ValueT_contra, _ValueT_co]"
+          ],
+          "lineno": 264,
+          "init_params": [
+            {
+              "name": "func",
+              "kind": "positional_or_keyword",
+              "default": null
+            }
+          ],
+          "public_methods": [
+            "__init__",
+            "to_info_dict",
+            "convert"
+          ]
+        },
+        {
+          "name": "UnprocessedParamType",
+          "bases": [
+            "ParamType[t.Any]"
+          ],
+          "lineno": 292,
+          "init_params": [],
+          "public_methods": [
+            "convert"
+          ]
+        },
+        {
+          "name": "StringParamType",
+          "bases": [
+            "ParamType[str]"
+          ],
+          "lineno": 304,
+          "init_params": [],
+          "public_methods": [
+            "convert"
+          ]
+        },
+        {
+          "name": "Choice",
+          "bases": [
+            "ParamType[_ValueT_co]",
+            "t.Generic[_ValueT_co]"
+          ],
+          "lineno": 342,
+          "init_params": [
+            {
+              "name": "choices",
+              "kind": "positional_or_keyword",
+              "default": null
+            },
+            {
+              "name": "case_sensitive",
+              "kind": "positional_or_keyword",
+              "default": "True"
+            }
+          ],
+          "public_methods": [
+            "__init__",
+            "to_info_dict",
+            "normalize_choice",
+            "get_metavar",
+            "get_missing_message",
+            "convert",
+            "get_invalid_choice_message",
+            "shell_complete"
+          ]
+        },
+        {
+          "name": "DateTimeInfoDict",
+          "bases": [
+            "ParamTypeInfoDict"
+          ],
+          "lineno": 518,
+          "init_params": [],
+          "public_methods": []
+        },
+        {
+          "name": "DateTime",
+          "bases": [
+            "ParamType[datetime]"
+          ],
+          "lineno": 522,
+          "init_params": [
+            {
+              "name": "formats",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            }
+          ],
+          "public_methods": [
+            "__init__",
+            "to_info_dict",
+            "get_metavar",
+            "convert"
+          ]
+        },
+        {
+          "name": "_NumberParamTypeBase",
+          "bases": [
+            "ParamType[_ValueT_co]",
+            "t.Generic[_ValueT_contra, _ValueT_co]"
+          ],
+          "lineno": 593,
+          "init_params": [],
+          "public_methods": [
+            "convert"
+          ]
+        },
+        {
+          "name": "_NumberRangeBase",
+          "bases": [
+            "_NumberParamTypeBase[_ValueT_contra, _FloatValueT_co]",
+            "t.Generic[_ValueT_contra, _FloatValueT_co]"
+          ],
+          "lineno": 632,
+          "init_params": [
+            {
+              "name": "min",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "max",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "min_open",
+              "kind": "positional_or_keyword",
+              "default": "False"
+            },
+            {
+              "name": "max_open",
+              "kind": "positional_or_keyword",
+              "default": "False"
+            },
+            {
+              "name": "clamp",
+              "kind": "positional_or_keyword",
+              "default": "False"
+            }
+          ],
+          "public_methods": [
+            "__init__",
+            "to_info_dict",
+            "convert"
+          ]
+        },
+        {
+          "name": "IntParamType",
+          "bases": [
+            "_NumberParamTypeBase[t.SupportsInt | t.SupportsIndex, int]"
+          ],
+          "lineno": 736,
+          "init_params": [],
+          "public_methods": []
+        },
+        {
+          "name": "IntRange",
+          "bases": [
+            "_NumberRangeBase[int, int]",
+            "IntParamType"
+          ],
+          "lineno": 744,
+          "init_params": [],
+          "public_methods": []
+        },
+        {
+          "name": "FloatParamType",
+          "bases": [
+            "_NumberParamTypeBase[t.SupportsFloat | t.SupportsIndex, float]"
+          ],
+          "lineno": 768,
+          "init_params": [],
+          "public_methods": []
+        },
+        {
+          "name": "FloatRange",
+          "bases": [
+            "_NumberRangeBase[float, float]",
+            "FloatParamType"
+          ],
+          "lineno": 776,
+          "init_params": [
+            {
+              "name": "min",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "max",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "min_open",
+              "kind": "positional_or_keyword",
+              "default": "False"
+            },
+            {
+              "name": "max_open",
+              "kind": "positional_or_keyword",
+              "default": "False"
+            },
+            {
+              "name": "clamp",
+              "kind": "positional_or_keyword",
+              "default": "False"
+            }
+          ],
+          "public_methods": [
+            "__init__"
+          ]
+        },
+        {
+          "name": "BoolParamType",
+          "bases": [
+            "ParamType[bool]"
+          ],
+          "lineno": 819,
+          "init_params": [],
+          "public_methods": [
+            "str_to_bool",
+            "convert"
+          ]
+        },
+        {
+          "name": "UUIDParameterType",
+          "bases": [
+            "ParamType[uuid.UUID]"
+          ],
+          "lineno": 888,
+          "init_params": [],
+          "public_methods": [
+            "convert"
+          ]
+        },
+        {
+          "name": "FileInfoDict",
+          "bases": [
+            "ParamTypeInfoDict"
+          ],
+          "lineno": 910,
+          "init_params": [],
+          "public_methods": []
+        },
+        {
+          "name": "File",
+          "bases": [
+            "ParamType[t.IO[t.Any]]"
+          ],
+          "lineno": 915,
+          "init_params": [
+            {
+              "name": "mode",
+              "kind": "positional_or_keyword",
+              "default": "'r'"
+            },
+            {
+              "name": "encoding",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "errors",
+              "kind": "positional_or_keyword",
+              "default": "'strict'"
+            },
+            {
+              "name": "lazy",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "atomic",
+              "kind": "positional_or_keyword",
+              "default": "False"
+            }
+          ],
+          "public_methods": [
+            "__init__",
+            "to_info_dict",
+            "resolve_lazy_flag",
+            "convert",
+            "shell_complete"
+          ]
+        },
+        {
+          "name": "PathInfoDict",
+          "bases": [
+            "ParamTypeInfoDict"
+          ],
+          "lineno": 1050,
+          "init_params": [],
+          "public_methods": []
+        },
+        {
+          "name": "Path",
+          "bases": [
+            "ParamType[_PathT_co, str | os.PathLike[str]]",
+            "t.Generic[_PathT_co]"
+          ],
+          "lineno": 1059,
+          "init_params": [
+            {
+              "name": "exists",
+              "kind": "positional_or_keyword",
+              "default": "False"
+            },
+            {
+              "name": "file_okay",
+              "kind": "positional_or_keyword",
+              "default": "True"
+            },
+            {
+              "name": "dir_okay",
+              "kind": "positional_or_keyword",
+              "default": "True"
+            },
+            {
+              "name": "writable",
+              "kind": "positional_or_keyword",
+              "default": "False"
+            },
+            {
+              "name": "readable",
+              "kind": "positional_or_keyword",
+              "default": "True"
+            },
+            {
+              "name": "resolve_path",
+              "kind": "positional_or_keyword",
+              "default": "False"
+            },
+            {
+              "name": "allow_dash",
+              "kind": "positional_or_keyword",
+              "default": "False"
+            },
+            {
+              "name": "path_type",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "executable",
+              "kind": "positional_or_keyword",
+              "default": "False"
+            }
+          ],
+          "public_methods": [
+            "__init__",
+            "to_info_dict",
+            "coerce_path_result",
+            "convert",
+            "shell_complete"
+          ]
+        },
+        {
+          "name": "TupleInfoDict",
+          "bases": [
+            "ParamTypeInfoDict"
+          ],
+          "lineno": 1254,
+          "init_params": [],
+          "public_methods": []
+        },
+        {
+          "name": "Tuple",
+          "bases": [
+            "CompositeParamType[tuple[t.Any, ...]]"
+          ],
+          "lineno": 1258,
+          "init_params": [
+            {
+              "name": "types",
+              "kind": "positional_or_keyword",
+              "default": null
+            }
+          ],
+          "public_methods": [
+            "__init__",
+            "to_info_dict",
+            "name",
+            "arity",
+            "convert"
+          ]
+        },
+        {
+          "name": "OptionHelpExtra",
+          "bases": [
+            "t.TypedDict"
+          ],
+          "lineno": 1433,
+          "init_params": [],
+          "public_methods": []
+        }
+      ],
+      "functions": [
+        {
+          "name": "convert_type",
+          "lineno": 1347,
+          "params": [
+            {
+              "name": "ty",
+              "kind": "positional_or_keyword",
+              "default": null
+            },
+            {
+              "name": "default",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            }
+          ]
+        },
+        {
+          "name": "convert_type",
+          "lineno": 1349,
+          "params": [
+            {
+              "name": "ty",
+              "kind": "positional_or_keyword",
+              "default": null
+            },
+            {
+              "name": "default",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            }
+          ]
+        },
+        {
+          "name": "convert_type",
+          "lineno": 1353,
+          "params": [
+            {
+              "name": "ty",
+              "kind": "positional_or_keyword",
+              "default": null
+            },
+            {
+              "name": "default",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            }
+          ]
+        },
+        {
+          "name": "convert_type",
+          "lineno": 1356,
+          "params": [
+            {
+              "name": "ty",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "default",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            }
+          ]
+        }
+      ],
+      "param_types": [
+        {
+          "class": "ParamType",
+          "type_name": null,
+          "bases": [
+            "t.Generic[_ValueT_co, _InputT_contra]",
+            "abc.ABC"
+          ],
+          "init_params": [],
+          "methods": [
+            "to_info_dict",
+            "get_metavar",
+            "get_missing_message",
+            "convert",
+            "split_envvar_value",
+            "fail",
+            "shell_complete"
+          ]
+        },
+        {
+          "class": "CompositeParamType",
+          "type_name": null,
+          "bases": [
+            "ParamType[_ValueT_co]"
+          ],
+          "init_params": [],
+          "methods": [
+            "arity"
+          ]
+        },
+        {
+          "class": "FuncParamType",
+          "type_name": null,
+          "bases": [
+            "ParamType[_ValueT_co]",
+            "t.Generic[_ValueT_contra, _ValueT_co]"
+          ],
+          "init_params": [
+            {
+              "name": "func",
+              "kind": "positional_or_keyword",
+              "default": null
+            }
+          ],
+          "methods": [
+            "to_info_dict",
+            "convert"
+          ]
+        },
+        {
+          "class": "UnprocessedParamType",
+          "type_name": "text",
+          "bases": [
+            "ParamType[t.Any]"
+          ],
+          "init_params": [],
+          "methods": [
+            "convert"
+          ]
+        },
+        {
+          "class": "StringParamType",
+          "type_name": "text",
+          "bases": [
+            "ParamType[str]"
+          ],
+          "init_params": [],
+          "methods": [
+            "convert"
+          ]
+        },
+        {
+          "class": "Choice",
+          "type_name": "choice",
+          "bases": [
+            "ParamType[_ValueT_co]",
+            "t.Generic[_ValueT_co]"
+          ],
+          "init_params": [
+            {
+              "name": "choices",
+              "kind": "positional_or_keyword",
+              "default": null
+            },
+            {
+              "name": "case_sensitive",
+              "kind": "positional_or_keyword",
+              "default": "True"
+            }
+          ],
+          "methods": [
+            "to_info_dict",
+            "normalize_choice",
+            "get_metavar",
+            "get_missing_message",
+            "convert",
+            "get_invalid_choice_message",
+            "shell_complete"
+          ]
+        },
+        {
+          "class": "DateTime",
+          "type_name": "datetime",
+          "bases": [
+            "ParamType[datetime]"
+          ],
+          "init_params": [
+            {
+              "name": "formats",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            }
+          ],
+          "methods": [
+            "to_info_dict",
+            "get_metavar",
+            "convert"
+          ]
+        },
+        {
+          "class": "_NumberParamTypeBase",
+          "type_name": null,
+          "bases": [
+            "ParamType[_ValueT_co]",
+            "t.Generic[_ValueT_contra, _ValueT_co]"
+          ],
+          "init_params": [],
+          "methods": [
+            "convert"
+          ]
+        },
+        {
+          "class": "_NumberRangeBase",
+          "type_name": null,
+          "bases": [
+            "_NumberParamTypeBase[_ValueT_contra, _FloatValueT_co]",
+            "t.Generic[_ValueT_contra, _FloatValueT_co]"
+          ],
+          "init_params": [
+            {
+              "name": "min",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "max",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "min_open",
+              "kind": "positional_or_keyword",
+              "default": "False"
+            },
+            {
+              "name": "max_open",
+              "kind": "positional_or_keyword",
+              "default": "False"
+            },
+            {
+              "name": "clamp",
+              "kind": "positional_or_keyword",
+              "default": "False"
+            }
+          ],
+          "methods": [
+            "to_info_dict",
+            "convert"
+          ]
+        },
+        {
+          "class": "IntParamType",
+          "type_name": "integer",
+          "bases": [
+            "_NumberParamTypeBase[t.SupportsInt | t.SupportsIndex, int]"
+          ],
+          "init_params": [],
+          "methods": []
+        },
+        {
+          "class": "IntRange",
+          "type_name": "integer range",
+          "bases": [
+            "_NumberRangeBase[int, int]",
+            "IntParamType"
+          ],
+          "init_params": [],
+          "methods": []
+        },
+        {
+          "class": "FloatParamType",
+          "type_name": "float",
+          "bases": [
+            "_NumberParamTypeBase[t.SupportsFloat | t.SupportsIndex, float]"
+          ],
+          "init_params": [],
+          "methods": []
+        },
+        {
+          "class": "FloatRange",
+          "type_name": "float range",
+          "bases": [
+            "_NumberRangeBase[float, float]",
+            "FloatParamType"
+          ],
+          "init_params": [
+            {
+              "name": "min",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "max",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "min_open",
+              "kind": "positional_or_keyword",
+              "default": "False"
+            },
+            {
+              "name": "max_open",
+              "kind": "positional_or_keyword",
+              "default": "False"
+            },
+            {
+              "name": "clamp",
+              "kind": "positional_or_keyword",
+              "default": "False"
+            }
+          ],
+          "methods": []
+        },
+        {
+          "class": "BoolParamType",
+          "type_name": "boolean",
+          "bases": [
+            "ParamType[bool]"
+          ],
+          "init_params": [],
+          "methods": [
+            "str_to_bool",
+            "convert"
+          ]
+        },
+        {
+          "class": "UUIDParameterType",
+          "type_name": "uuid",
+          "bases": [
+            "ParamType[uuid.UUID]"
+          ],
+          "init_params": [],
+          "methods": [
+            "convert"
+          ]
+        },
+        {
+          "class": "File",
+          "type_name": "filename",
+          "bases": [
+            "ParamType[t.IO[t.Any]]"
+          ],
+          "init_params": [
+            {
+              "name": "mode",
+              "kind": "positional_or_keyword",
+              "default": "'r'"
+            },
+            {
+              "name": "encoding",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "errors",
+              "kind": "positional_or_keyword",
+              "default": "'strict'"
+            },
+            {
+              "name": "lazy",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "atomic",
+              "kind": "positional_or_keyword",
+              "default": "False"
+            }
+          ],
+          "methods": [
+            "to_info_dict",
+            "resolve_lazy_flag",
+            "convert",
+            "shell_complete"
+          ]
+        },
+        {
+          "class": "Path",
+          "type_name": null,
+          "bases": [
+            "ParamType[_PathT_co, str | os.PathLike[str]]",
+            "t.Generic[_PathT_co]"
+          ],
+          "init_params": [
+            {
+              "name": "exists",
+              "kind": "positional_or_keyword",
+              "default": "False"
+            },
+            {
+              "name": "file_okay",
+              "kind": "positional_or_keyword",
+              "default": "True"
+            },
+            {
+              "name": "dir_okay",
+              "kind": "positional_or_keyword",
+              "default": "True"
+            },
+            {
+              "name": "writable",
+              "kind": "positional_or_keyword",
+              "default": "False"
+            },
+            {
+              "name": "readable",
+              "kind": "positional_or_keyword",
+              "default": "True"
+            },
+            {
+              "name": "resolve_path",
+              "kind": "positional_or_keyword",
+              "default": "False"
+            },
+            {
+              "name": "allow_dash",
+              "kind": "positional_or_keyword",
+              "default": "False"
+            },
+            {
+              "name": "path_type",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "executable",
+              "kind": "positional_or_keyword",
+              "default": "False"
+            }
+          ],
+          "methods": [
+            "to_info_dict",
+            "coerce_path_result",
+            "convert",
+            "shell_complete"
+          ]
+        },
+        {
+          "class": "Tuple",
+          "type_name": null,
+          "bases": [
+            "CompositeParamType[tuple[t.Any, ...]]"
+          ],
+          "init_params": [
+            {
+              "name": "types",
+              "kind": "positional_or_keyword",
+              "default": null
+            }
+          ],
+          "methods": [
+            "to_info_dict",
+            "name",
+            "arity",
+            "convert"
+          ]
+        }
+      ],
+      "help_entry_points": []
+    },
+    {
+      "path": "src/click/utils.py",
+      "lines": 676,
+      "classes": [
+        {
+          "name": "_LazyFile",
+          "bases": [],
+          "lineno": 103,
+          "init_params": [
+            {
+              "name": "filename",
+              "kind": "positional_or_keyword",
+              "default": null
+            },
+            {
+              "name": "mode",
+              "kind": "positional_or_keyword",
+              "default": "'r'"
+            },
+            {
+              "name": "encoding",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "errors",
+              "kind": "positional_or_keyword",
+              "default": "'strict'"
+            },
+            {
+              "name": "atomic",
+              "kind": "positional_or_keyword",
+              "default": "False"
+            }
+          ],
+          "public_methods": [
+            "__init__",
+            "open",
+            "close",
+            "close_intelligently"
+          ]
+        },
+        {
+          "name": "_KeepOpenFile",
+          "bases": [],
+          "lineno": 199,
+          "init_params": [
+            {
+              "name": "file",
+              "kind": "positional_or_keyword",
+              "default": null
+            }
+          ],
+          "public_methods": [
+            "__init__"
+          ]
+        },
+        {
+          "name": "_PacifyFlushWrapper",
+          "bases": [],
+          "lineno": 521,
+          "init_params": [
+            {
+              "name": "wrapped",
+              "kind": "positional_or_keyword",
+              "default": null
+            }
+          ],
+          "public_methods": [
+            "__init__",
+            "flush"
+          ]
+        }
+      ],
+      "functions": [
+        {
+          "name": "make_str",
+          "lineno": 52,
+          "params": [
+            {
+              "name": "value",
+              "kind": "positional_or_keyword",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "echo",
+          "lineno": 240,
+          "params": [
+            {
+              "name": "message",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "file",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "nl",
+              "kind": "positional_or_keyword",
+              "default": "True"
+            },
+            {
+              "name": "err",
+              "kind": "positional_or_keyword",
+              "default": "False"
+            },
+            {
+              "name": "color",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            }
+          ]
+        },
+        {
+          "name": "open_file",
+          "lineno": 381,
+          "params": [
+            {
+              "name": "filename",
+              "kind": "positional_or_keyword",
+              "default": null
+            },
+            {
+              "name": "mode",
+              "kind": "positional_or_keyword",
+              "default": "'r'"
+            },
+            {
+              "name": "encoding",
+              "kind": "positional_or_keyword",
+              "default": "None"
+            },
+            {
+              "name": "errors",
+              "kind": "positional_or_keyword",
+              "default": "'strict'"
+            },
+            {
+              "name": "lazy",
+              "kind": "positional_or_keyword",
+              "default": "False"
+            },
+            {
+              "name": "atomic",
+              "kind": "positional_or_keyword",
+              "default": "False"
+            }
+          ]
+        },
+        {
+          "name": "format_filename",
+          "lineno": 430,
+          "params": [
+            {
+              "name": "filename",
+              "kind": "positional_or_keyword",
+              "default": null
+            },
+            {
+              "name": "shorten",
+              "kind": "positional_or_keyword",
+              "default": "False"
+            }
+          ]
+        },
+        {
+          "name": "get_app_dir",
+          "lineno": 472,
+          "params": [
+            {
+              "name": "app_name",
+              "kind": "positional_or_keyword",
+              "default": null
+            },
+            {
+              "name": "roaming",
+              "kind": "positional_or_keyword",
+              "default": "True"
+            },
+            {
+              "name": "force_posix",
+              "kind": "positional_or_keyword",
+              "default": "False"
+            }
+          ]
+        }
+      ],
+      "param_types": [],
+      "help_entry_points": [
+        "format_filename"
+      ]
+    }
+  ],
+  "tests": {
+    "test_files": [
+      {
+        "path": "tests/conftest.py",
+        "test_functions": 0,
+        "has_cli_runner": true,
+        "has_help_checks": false
+      },
+      {
+        "path": "tests/test_abort_interrupt.py",
+        "test_functions": 4,
+        "has_cli_runner": false,
+        "has_help_checks": false
+      },
+      {
+        "path": "tests/test_arguments.py",
+        "test_functions": 43,
+        "has_cli_runner": true,
+        "has_help_checks": true
+      },
+      {
+        "path": "tests/test_basic.py",
+        "test_functions": 42,
+        "has_cli_runner": true,
+        "has_help_checks": true
+      },
+      {
+        "path": "tests/test_chain.py",
+        "test_functions": 9,
+        "has_cli_runner": true,
+        "has_help_checks": true
+      },
+      {
+        "path": "tests/test_command_decorators.py",
+        "test_functions": 5,
+        "has_cli_runner": true,
+        "has_help_checks": false
+      },
+      {
+        "path": "tests/test_commands.py",
+        "test_functions": 29,
+        "has_cli_runner": true,
+        "has_help_checks": true
+      },
+      {
+        "path": "tests/test_compat.py",
+        "test_functions": 12,
+        "has_cli_runner": false,
+        "has_help_checks": false
+      },
+      {
+        "path": "tests/test_context.py",
+        "test_functions": 25,
+        "has_cli_runner": true,
+        "has_help_checks": true
+      },
+      {
+        "path": "tests/test_custom_classes.py",
+        "test_functions": 6,
+        "has_cli_runner": true,
+        "has_help_checks": true
+      },
+      {
+        "path": "tests/test_defaults.py",
+        "test_functions": 17,
+        "has_cli_runner": true,
+        "has_help_checks": true
+      },
+      {
+        "path": "tests/test_deprecations.py",
+        "test_functions": 4,
+        "has_cli_runner": true,
+        "has_help_checks": false
+      },
+      {
+        "path": "tests/test_exceptions/__init__.py",
+        "test_functions": 0,
+        "has_cli_runner": false,
+        "has_help_checks": false
+      },
+      {
+        "path": "tests/test_exceptions/test_FileError.py",
+        "test_functions": 1,
+        "has_cli_runner": false,
+        "has_help_checks": false
+      },
+      {
+        "path": "tests/test_formatting.py",
+        "test_functions": 23,
+        "has_cli_runner": true,
+        "has_help_checks": true
+      },
+      {
+        "path": "tests/test_imports.py",
+        "test_functions": 1,
+        "has_cli_runner": false,
+        "has_help_checks": false
+      },
+      {
+        "path": "tests/test_info_dict.py",
+        "test_functions": 8,
+        "has_cli_runner": false,
+        "has_help_checks": true
+      },
+      {
+        "path": "tests/test_normalization.py",
+        "test_functions": 3,
+        "has_cli_runner": true,
+        "has_help_checks": true
+      },
+      {
+        "path": "tests/test_options.py",
+        "test_functions": 106,
+        "has_cli_runner": true,
+        "has_help_checks": true
+      },
+      {
+        "path": "tests/test_parser.py",
+        "test_functions": 3,
+        "has_cli_runner": false,
+        "has_help_checks": false
+      },
+      {
+        "path": "tests/test_shell_completion.py",
+        "test_functions": 38,
+        "has_cli_runner": true,
+        "has_help_checks": true
+      },
+      {
+        "path": "tests/test_stream_lifecycle.py",
+        "test_functions": 27,
+        "has_cli_runner": true,
+        "has_help_checks": false
+      },
+      {
+        "path": "tests/test_termui.py",
+        "test_functions": 65,
+        "has_cli_runner": true,
+        "has_help_checks": false
+      },
+      {
+        "path": "tests/test_testing.py",
+        "test_functions": 42,
+        "has_cli_runner": true,
+        "has_help_checks": false
+      },
+      {
+        "path": "tests/test_types/__init__.py",
+        "test_functions": 0,
+        "has_cli_runner": false,
+        "has_help_checks": false
+      },
+      {
+        "path": "tests/test_types/test_Choice.py",
+        "test_functions": 1,
+        "has_cli_runner": false,
+        "has_help_checks": false
+      },
+      {
+        "path": "tests/test_types/test_File.py",
+        "test_functions": 1,
+        "has_cli_runner": false,
+        "has_help_checks": false
+      },
+      {
+        "path": "tests/test_types/test_FloatRange.py",
+        "test_functions": 3,
+        "has_cli_runner": false,
+        "has_help_checks": false
+      },
+      {
+        "path": "tests/test_types/test_FuncParamType.py",
+        "test_functions": 1,
+        "has_cli_runner": false,
+        "has_help_checks": false
+      },
+      {
+        "path": "tests/test_types/test_IntRange.py",
+        "test_functions": 2,
+        "has_cli_runner": false,
+        "has_help_checks": false
+      },
+      {
+        "path": "tests/test_types/test_ParamType.py",
+        "test_functions": 2,
+        "has_cli_runner": false,
+        "has_help_checks": false
+      },
+      {
+        "path": "tests/test_types/test_Path.py",
+        "test_functions": 6,
+        "has_cli_runner": true,
+        "has_help_checks": false
+      },
+      {
+        "path": "tests/test_types/test_convert_type.py",
+        "test_functions": 5,
+        "has_cli_runner": false,
+        "has_help_checks": false
+      },
+      {
+        "path": "tests/test_utils/__init__.py",
+        "test_functions": 0,
+        "has_cli_runner": false,
+        "has_help_checks": false
+      },
+      {
+        "path": "tests/test_utils/test_KeepOpenFile.py",
+        "test_functions": 1,
+        "has_cli_runner": false,
+        "has_help_checks": false
+      },
+      {
+        "path": "tests/test_utils/test_LazyFile.py",
+        "test_functions": 1,
+        "has_cli_runner": false,
+        "has_help_checks": false
+      },
+      {
+        "path": "tests/test_utils/test__detect_program_name.py",
+        "test_functions": 1,
+        "has_cli_runner": false,
+        "has_help_checks": false
+      },
+      {
+        "path": "tests/test_utils/test__expand_args.py",
+        "test_functions": 1,
+        "has_cli_runner": false,
+        "has_help_checks": false
+      },
+      {
+        "path": "tests/test_utils/test_confirm.py",
+        "test_functions": 3,
+        "has_cli_runner": true,
+        "has_help_checks": false
+      },
+      {
+        "path": "tests/test_utils/test_echo.py",
+        "test_functions": 6,
+        "has_cli_runner": true,
+        "has_help_checks": false
+      },
+      {
+        "path": "tests/test_utils/test_echo_via_pager.py",
+        "test_functions": 3,
+        "has_cli_runner": false,
+        "has_help_checks": false
+      },
+      {
+        "path": "tests/test_utils/test_format_filename.py",
+        "test_functions": 1,
+        "has_cli_runner": false,
+        "has_help_checks": false
+      },
+      {
+        "path": "tests/test_utils/test_make_default_short_help.py",
+        "test_functions": 1,
+        "has_cli_runner": false,
+        "has_help_checks": false
+      },
+      {
+        "path": "tests/test_utils/test_open_file.py",
+        "test_functions": 8,
+        "has_cli_runner": true,
+        "has_help_checks": false
+      },
+      {
+        "path": "tests/test_utils/test_prompt.py",
+        "test_functions": 6,
+        "has_cli_runner": true,
+        "has_help_checks": false
+      },
+      {
+        "path": "tests/test_utils/test_sentinel.py",
+        "test_functions": 3,
+        "has_cli_runner": false,
+        "has_help_checks": false
+      },
+      {
+        "path": "tests/test_utils/test_style.py",
+        "test_functions": 4,
+        "has_cli_runner": false,
+        "has_help_checks": false
+      },
+      {
+        "path": "tests/typing/typing_aliased_group.py",
+        "test_functions": 0,
+        "has_cli_runner": false,
+        "has_help_checks": false
+      },
+      {
+        "path": "tests/typing/typing_confirmation_option.py",
+        "test_functions": 0,
+        "has_cli_runner": false,
+        "has_help_checks": false
+      },
+      {
+        "path": "tests/typing/typing_edit.py",
+        "test_functions": 0,
+        "has_cli_runner": false,
+        "has_help_checks": false
+      },
+      {
+        "path": "tests/typing/typing_group_kw_options.py",
+        "test_functions": 0,
+        "has_cli_runner": false,
+        "has_help_checks": false
+      },
+      {
+        "path": "tests/typing/typing_help_option.py",
+        "test_functions": 0,
+        "has_cli_runner": false,
+        "has_help_checks": true
+      },
+      {
+        "path": "tests/typing/typing_options.py",
+        "test_functions": 0,
+        "has_cli_runner": false,
+        "has_help_checks": false
+      },
+      {
+        "path": "tests/typing/typing_password_option.py",
+        "test_functions": 0,
+        "has_cli_runner": false,
+        "has_help_checks": false
+      },
+      {
+        "path": "tests/typing/typing_path.py",
+        "test_functions": 0,
+        "has_cli_runner": false,
+        "has_help_checks": false
+      },
+      {
+        "path": "tests/typing/typing_progressbar.py",
+        "test_functions": 2,
+        "has_cli_runner": false,
+        "has_help_checks": false
+      },
+      {
+        "path": "tests/typing/typing_prompt.py",
+        "test_functions": 0,
+        "has_cli_runner": false,
+        "has_help_checks": false
+      },
+      {
+        "path": "tests/typing/typing_simple_example.py",
+        "test_functions": 0,
+        "has_cli_runner": false,
+        "has_help_checks": false
+      },
+      {
+        "path": "tests/typing/typing_version_option.py",
+        "test_functions": 0,
+        "has_cli_runner": false,
+        "has_help_checks": false
+      }
+    ],
+    "module_to_tests": {
+      "__init__": [
+        "tests/test_exceptions/__init__.py",
+        "tests/test_types/__init__.py",
+        "tests/test_utils/__init__.py"
+      ],
+      "_compat": [
+        "tests/test_compat.py",
+        "tests/test_formatting.py",
+        "tests/test_imports.py",
+        "tests/test_termui.py",
+        "tests/test_utils/test_echo.py",
+        "tests/test_utils/test_echo_via_pager.py",
+        "tests/test_utils/test_open_file.py",
+        "tests/test_utils/test_prompt.py"
+      ],
+      "_termui_impl": [
+        "tests/test_termui.py",
+        "tests/test_utils/test_echo_via_pager.py",
+        "tests/typing/typing_progressbar.py"
+      ],
+      "_textwrap": [
+        "tests/test_compat.py"
+      ],
+      "_utils": [
+        "tests/test_arguments.py",
+        "tests/test_basic.py",
+        "tests/test_defaults.py",
+        "tests/test_options.py",
+        "tests/test_termui.py",
+        "tests/test_utils/test_sentinel.py"
+      ],
+      "core": [
+        "tests/test_abort_interrupt.py",
+        "tests/test_commands.py",
+        "tests/test_context.py",
+        "tests/test_defaults.py",
+        "tests/test_deprecations.py",
+        "tests/test_shell_completion.py"
+      ],
+      "decorators": [
+        "tests/test_command_decorators.py",
+        "tests/test_context.py"
+      ],
+      "exceptions": [
+        "tests/test_termui.py",
+        "tests/test_testing.py"
+      ],
+      "formatting": [
+        "tests/test_formatting.py"
+      ],
+      "parser": [
+        "tests/test_deprecations.py",
+        "tests/test_parser.py"
+      ],
+      "shell_completion": [
+        "tests/test_deprecations.py",
+        "tests/test_parser.py",
+        "tests/test_shell_completion.py"
+      ],
+      "termui": [
+        "tests/test_termui.py",
+        "tests/test_utils/test_echo.py"
+      ],
+      "testing": [
+        "tests/conftest.py",
+        "tests/test_context.py",
+        "tests/test_options.py",
+        "tests/test_stream_lifecycle.py",
+        "tests/test_testing.py"
+      ],
+      "types": [
+        "tests/test_info_dict.py",
+        "tests/test_shell_completion.py",
+        "tests/test_types/test_FuncParamType.py",
+        "tests/test_types/test_convert_type.py"
+      ],
+      "utils": [
+        "tests/test_deprecations.py",
+        "tests/test_testing.py",
+        "tests/test_utils/test_KeepOpenFile.py",
+        "tests/test_utils/test_LazyFile.py",
+        "tests/test_utils/test__detect_program_name.py",
+        "tests/test_utils/test__expand_args.py",
+        "tests/test_utils/test_make_default_short_help.py"
+      ]
+    },
+    "help_fixture_files": [
+      "tests/test_arguments.py",
+      "tests/test_basic.py",
+      "tests/test_chain.py",
+      "tests/test_commands.py",
+      "tests/test_context.py",
+      "tests/test_custom_classes.py",
+      "tests/test_defaults.py",
+      "tests/test_formatting.py",
+      "tests/test_info_dict.py",
+      "tests/test_normalization.py",
+      "tests/test_options.py",
+      "tests/test_shell_completion.py",
+      "tests/typing/typing_help_option.py"
+    ]
+  },
+  "docs_index": [
+    {
+      "file": "advanced.md",
+      "headings": [
+        "Advanced Patterns",
+        "Callbacks and Eager Options",
+        "Callbacks for Validation",
+        "Parameter Modifications",
+        "Token Normalization",
+        "And how it works on the command line:",
+        "Invoking Other Commands",
+        "Forwarding Unknown Options",
+        "Managing Resources"
+      ]
+    },
+    {
+      "file": "api.md",
+      "headings": [
+        "API",
+        "Decorators",
+        "Utilities",
+        "Commands",
+        "Parameters",
+        "Context",
+        "Types",
+        "Exceptions",
+        "Formatting",
+        "Parsing",
+        "Shell Completion",
+        "Testing"
+      ]
+    },
+    {
+      "file": "arguments.md",
+      "headings": [
+        "Arguments",
+        "Basic Arguments",
+        "Multiple Arguments",
+        "Argument Escape Sequences",
+        "Environment Variables"
+      ]
+    },
+    {
+      "file": "changes.md",
+      "headings": [
+        "Changes"
+      ]
+    },
+    {
+      "file": "click-concepts.md",
+      "headings": [
+        "Click Concepts",
+        "Callback Evaluation Order"
+      ]
+    },
+    {
+      "file": "command-line-reference.md",
+      "headings": [
+        "General Command Line Topics",
+        "Exit Codes"
+      ]
+    },
+    {
+      "file": "commands-and-groups.md",
+      "headings": [
+        "Basic Commands, Groups, Context",
+        "Commands",
+        "Groups",
+        "Context Object",
+        "True if the value was explicitly set (command line, prompt, or env var).",
+        "True if the value came from any kind of default."
+      ]
+    },
+    {
+      "file": "commands.md",
+      "headings": [
+        "Advanced Groups and Context",
+        "Callback Invocation",
+        "Nested Handling and Contexts",
+        "Decorating Commands",
+        "Command Chaining",
+        "Command Pipelines",
+        "Overriding Defaults",
+        "Context Defaults",
+        "Command Return Values"
+      ]
+    },
+    {
+      "file": "complex.md",
+      "headings": [
+        "Complex Applications",
+        "Basic Concepts",
+        "Building a Git Clone",
+        "Lazily Loading Subcommands",
+        "in lazy_group.py",
+        "in main.py",
+        "in foo.py",
+        "in bar.py",
+        "in baz.py"
+      ]
+    },
+    {
+      "file": "contrib.md",
+      "headings": [
+        "click-contrib",
+        "Third-party projects",
+        "Interactive input libraries"
+      ]
+    },
+    {
+      "file": "contributing.md",
+      "headings": [
+        "Contributing",
+        "Extra Test Environments",
+        "Code Style",
+        "Formatting"
+      ]
+    },
+    {
+      "file": "design-opinions.md",
+      "headings": [
+        "CLI Design Opinions",
+        "Options over arguments"
+      ]
+    },
+    {
+      "file": "documentation.md",
+      "headings": [
+        "Help Pages",
+        "Help Texts",
+        "Command Short Help",
+        "Group Help Page",
+        "Command Epilog Help",
+        "Documenting Arguments",
+        "Showing Defaults",
+        "Showing Environment Variables",
+        "Click's Wrapping Behavior",
+        "Escaping Click's Wrapping",
+        "Truncating Help Texts",
+        "Placeholder / Meta Variable"
+      ]
+    },
+    {
+      "file": "entry-points.md",
+      "headings": [
+        "Packaging Entry Points",
+        "Project Files",
+        "Installation"
+      ]
+    },
+    {
+      "file": "exceptions.md",
+      "headings": [
+        "Exception Handling and Exit Codes",
+        "Where are Errors Handled?",
+        "What if I Don't Want That?",
+        "Which Exceptions Exist?",
+        "Help Pages and Exit Codes"
+      ]
+    },
+    {
+      "file": "extending-click.md",
+      "headings": [
+        "Extending Click",
+        "Custom Groups",
+        "Command Aliases"
+      ]
+    },
+    {
+      "file": "faqs.md",
+      "headings": [
+        "Frequently Asked Questions",
+        "General"
+      ]
+    },
+    {
+      "file": "handling-files.md",
+      "headings": [
+        "Handling Files",
+        "File Arguments",
+        "File Path Arguments",
+        "File Opening Behaviors"
+      ]
+    },
+    {
+      "file": "index.md",
+      "headings": [
+        "Welcome to Click",
+        "Documentation",
+        "Tutorials",
+        "How to Guides",
+        "Conceptual Guides",
+        "General Reference",
+        "API Reference",
+        "About Project"
+      ]
+    },
+    {
+      "file": "license.md",
+      "headings": [
+        "BSD-3-Clause License"
+      ]
+    },
+    {
+      "file": "option-decorators.md",
+      "headings": [
+        "Options Shortcut Decorators",
+        "Password Option",
+        "Confirmation Option",
+        "Version Option"
+      ]
+    },
+    {
+      "file": "options.md",
+      "headings": [
+        "Options",
+        "Option Decorator",
+        "Basic Example",
+        "Setting a Default",
+        "Multi Value Options",
+        "Multi Value Options as Tuples",
+        "Multiple Options",
+        "Combining short options",
+        "Counting",
+        "Boolean",
+        "Flag Value",
+        "Option value resolution"
+      ]
+    },
+    {
+      "file": "parameter-types.md",
+      "headings": [
+        "Parameter Types",
+        "Built-in Types Examples",
+        "Built-in Types Listing",
+        "How Click Infers a Type",
+        "How to Implement Custom Types"
+      ]
+    },
+    {
+      "file": "parameters.md",
+      "headings": [
+        "Parameters",
+        "Options",
+        "Arguments",
+        "Parameter Names"
+      ]
+    },
+    {
+      "file": "prompts.md",
+      "headings": [
+        "User Input Prompts",
+        "Option Prompts",
+        "Input Prompts",
+        "Optional Prompts",
+        "Confirmation Prompts",
+        "Dynamic Defaults for Prompts"
+      ]
+    },
+    {
+      "file": "quickstart.md",
+      "headings": [
+        "Quickstart",
+        "Install",
+        "Examples",
+        "Basic Concepts - Creating a Command",
+        "Echoing",
+        "Nesting Commands",
+        "Registering Commands Later",
+        "Adding Parameters",
+        "Switching to Entry Points"
+      ]
+    },
+    {
+      "file": "setuptools.md",
+      "headings": [
+        "Setuptools Integration"
+      ]
+    },
+    {
+      "file": "shell-completion.md",
+      "headings": [
+        "Shell Completion",
+        "Enabling Completion",
+        "Custom Type Completion",
+        "Overriding Value Completion",
+        "Adding Support for a Shell"
+      ]
+    },
+    {
+      "file": "standalone-apps-briefcase.md",
+      "headings": [
+        "Standalone Application with Briefcase",
+        "Installation",
+        "Configuration",
+        "Entry Point",
+        "Running from the Source Tree",
+        "Building and Packaging"
+      ]
+    },
+    {
+      "file": "standalone-apps-nuitka.md",
+      "headings": [
+        "Standalone Application with Nuitka",
+        "Installation",
+        "Configuration",
+        "Entry Point",
+        "Building",
+        "Running the Executable",
+        "Package Metadata",
+        "Lazily Loaded Subcommands"
+      ]
+    },
+    {
+      "file": "support-multiple-versions.md",
+      "headings": [
+        "Supporting Multiple Versions",
+        "Use Feature Detection",
+        "Changes in 8.2"
+      ]
+    },
+    {
+      "file": "testing.md",
+      "headings": [
+        "Testing Click Applications",
+        "Basic Example",
+        "Subcommands",
+        "Context Settings",
+        "File System Isolation",
+        "Input Streams",
+        "Capture modes"
+      ]
+    },
+    {
+      "file": "unicode-support.md",
+      "headings": [
+        "Unicode Support",
+        "Surrogate Handling"
+      ]
+    },
+    {
+      "file": "upgrade-guides.md",
+      "headings": [
+        "Upgrade Guides",
+        "Upgrading 8.3.X to 9.0"
+      ]
+    },
+    {
+      "file": "utils.md",
+      "headings": [
+        "Utilities",
+        "Printing to Stdout",
+        "ANSI Colors",
+        "Pager Support",
+        "Screen Clearing",
+        "Getting Characters from Terminal",
+        "Waiting for Key Press",
+        "Launching Editors",
+        "Launching Applications",
+        "Printing Filenames",
+        "Intelligent File Opening",
+        "Finding Application Folders"
+      ]
+    },
+    {
+      "file": "virtualenv.md",
+      "headings": [
+        "Virtualenv",
+        "Why Use Virtualenv?",
+        "How to Use Virtualenv"
+      ]
+    },
+    {
+      "file": "why.md",
+      "headings": [
+        "Why Click?",
+        "Why not Argparse?",
+        "Why not Docopt etc.?",
+        "Why Hardcoded Behaviors?",
+        "Why No Auto Correction?"
+      ]
+    },
+    {
+      "file": "wincmd.md",
+      "headings": [
+        "Windows Console Notes",
+        "Unicode Arguments",
+        "Unicode Output and Input"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,141 @@
+{
+  "tasks": [
+    {
+      "task_id": "click-command-aliases",
+      "category": "command-dispatch",
+      "primary_file": "src/click/core.py",
+      "all_files": [
+        "src/click/core.py",
+        "src/click/shell_completion.py"
+      ],
+      "public_symbols_added": [
+        "Command.aliases",
+        "Group.add_command"
+      ],
+      "error_types_raised": [
+        "TypeError",
+        "ValueError"
+      ],
+      "lines_added": 94,
+      "lines_removed": 6
+    },
+    {
+      "task_id": "click-duration-param-type",
+      "category": "param-type",
+      "primary_file": "src/click/types.py",
+      "all_files": [
+        "src/click/__init__.py",
+        "src/click/types.py"
+      ],
+      "public_symbols_added": [
+        "Duration",
+        "DurationInfoDict",
+        "click.Duration"
+      ],
+      "error_types_raised": [
+        "BadParameter",
+        "TypeError",
+        "ValueError"
+      ],
+      "lines_added": 131,
+      "lines_removed": 0
+    },
+    {
+      "task_id": "click-key-value-param-type",
+      "category": "value-aggregation",
+      "primary_file": "src/click/core.py",
+      "all_files": [
+        "src/click/__init__.py",
+        "src/click/core.py",
+        "src/click/types.py"
+      ],
+      "public_symbols_added": [
+        "KeyValue",
+        "KeyValueInfoDict",
+        "click.KeyValue"
+      ],
+      "error_types_raised": [
+        "BadParameter",
+        "ValueError"
+      ],
+      "lines_added": 121,
+      "lines_removed": 2
+    },
+    {
+      "task_id": "click-mutually-exclusive-options",
+      "category": "parameter-constraints",
+      "primary_file": "src/click/core.py",
+      "all_files": [
+        "src/click/core.py"
+      ],
+      "public_symbols_added": [
+        "Option.exclusive_with"
+      ],
+      "error_types_raised": [
+        "TypeError",
+        "UsageError",
+        "ValueError"
+      ],
+      "lines_added": 94,
+      "lines_removed": 0
+    },
+    {
+      "task_id": "click-option-help-sections",
+      "category": "help-rendering",
+      "primary_file": "src/click/core.py",
+      "all_files": [
+        "src/click/core.py",
+        "src/click/formatting.py"
+      ],
+      "public_symbols_added": [
+        "HelpFormatter.write_option_sections",
+        "Option.help_section"
+      ],
+      "error_types_raised": [
+        "ValueError"
+      ],
+      "lines_added": 24,
+      "lines_removed": 5
+    }
+  ],
+  "cross_task_grid": {
+    "click-command-aliases": {
+      "click-command-aliases": 1.0,
+      "click-duration-param-type": 0.0,
+      "click-key-value-param-type": 0.0,
+      "click-mutually-exclusive-options": 0.0,
+      "click-option-help-sections": 0.0
+    },
+    "click-duration-param-type": {
+      "click-command-aliases": 0.0,
+      "click-duration-param-type": 1.0,
+      "click-key-value-param-type": 0.0,
+      "click-mutually-exclusive-options": 0.0,
+      "click-option-help-sections": 0.0
+    },
+    "click-key-value-param-type": {
+      "click-command-aliases": 0.0,
+      "click-duration-param-type": 0.0,
+      "click-key-value-param-type": 1.0,
+      "click-mutually-exclusive-options": 0.0,
+      "click-option-help-sections": 0.0
+    },
+    "click-mutually-exclusive-options": {
+      "click-command-aliases": 0.0,
+      "click-duration-param-type": 0.0,
+      "click-key-value-param-type": 0.0,
+      "click-mutually-exclusive-options": 1.0,
+      "click-option-help-sections": 0.0
+    },
+    "click-option-help-sections": {
+      "click-command-aliases": 0.0,
+      "click-duration-param-type": 0.0,
+      "click-key-value-param-type": 0.0,
+      "click-mutually-exclusive-options": 0.0,
+      "click-option-help-sections": 1.0
+    }
+  },
+  "diagonal_all_one": true,
+  "off_diagonal_all_lt_one": true,
+  "passed": true
+}

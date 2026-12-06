@@ -1,0 +1,31 @@
+{
+  "id": "click-parameter-spec",
+  "stage": "select",
+  "title": "Add Parameter.spec display property",
+  "category": "context/runtime",
+  "reasons": [
+    "Upstream symbol collision at origin/main: origin/main:src/click/core.py:2558:    def spec(self) -> str:"
+  ],
+  "candidate": {
+    "id": "click-parameter-spec",
+    "title": "Add Parameter.spec display property",
+    "category": "context/runtime",
+    "user_story": "Diagnostic formatters and error renderers want a concise canonical representation of a parameter's invocation syntax.",
+    "public_api_change": "Parameter.spec property returning str",
+    "api_symbols": [
+      "spec"
+    ],
+    "behaviour_rules": [
+      "Return the option declaration string for Option or metavar/name for Argument.",
+      "Expose Parameter.spec as a read-only property."
+    ],
+    "edge_cases": [
+      "Option with multiple flags",
+      "Argument with custom metavar"
+    ],
+    "files_likely_touched": [
+      "src/click/core.py"
+    ],
+    "why_not_upstream": "Improves on human_readable_name for CLI diagnostics."
+  }
+}

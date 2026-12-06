@@ -1,0 +1,165 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..61f8c42 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -56,6 +56,7 @@ from .termui import unstyle as unstyle
+ from .types import BOOL as BOOL
+ from .types import Choice as Choice
+ from .types import DateTime as DateTime
++from .types import Duration as Duration
+ from .types import File as File
+ from .types import FLOAT as FLOAT
+ from .types import FloatRange as FloatRange
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..aca08f0 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -4,11 +4,13 @@ import abc
+ import collections.abc as cabc
+ import enum
+ import os
++import re
+ import stat
+ import sys
+ import typing as t
+ import uuid
+ from datetime import datetime
++from datetime import timedelta
+ from gettext import gettext as _
+ from gettext import ngettext
+ 
+@@ -515,6 +517,134 @@ class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):
+         return [CompletionItem(c) for c in matched]
+ 
+ 
++
++
++class DurationInfoDict(ParamTypeInfoDict):
++    min: float | None
++    max: float | None
++
++
++_DURATION_UNITS: tuple[tuple[str, str], ...] = (
++    ("d", "days"),
++    ("h", "hours"),
++    ("m", "minutes"),
++    ("s", "seconds"),
++)
++_DURATION_TOKEN_RE = re.compile(r"(\d+(?:\.\d+)?)([dhms])")
++_DURATION_PLAIN_RE = re.compile(r"\d+(?:\.\d+)?")
++
++
++class Duration(ParamType[timedelta]):
++    """Converts duration strings such as ``'90s'`` or ``'1h30m'`` into
++    :class:`datetime.timedelta` objects.
++
++    Plain non-negative numeric strings (e.g. ``'45'`` or ``'1.5'``) are
++    interpreted as seconds. Combined durations must list units in descending
++    order (``d``, ``h``, ``m``, ``s``) without duplicates or spaces.
++
++    :param min: Optional inclusive minimum duration.
++    :param max: Optional inclusive maximum duration.
++    """
++
++    name = "duration"
++
++    def __init__(
++        self,
++        min: timedelta | None = None,
++        max: timedelta | None = None,
++    ) -> None:
++        if min is not None and not isinstance(min, timedelta):
++            raise TypeError("'min' must be a datetime.timedelta or None.")
++        if max is not None and not isinstance(max, timedelta):
++            raise TypeError("'max' must be a datetime.timedelta or None.")
++        if min is not None and min < timedelta(0):
++            raise ValueError("'min' duration cannot be negative.")
++        if max is not None and max < timedelta(0):
++            raise ValueError("'max' duration cannot be negative.")
++        if min is not None and max is not None and min > max:
++            raise ValueError("'min' duration cannot be greater than 'max' duration.")
++        self.min = min
++        self.max = max
++
++    def to_info_dict(self) -> DurationInfoDict:
++        return {
++            "min": self.min.total_seconds() if self.min is not None else None,
++            "max": self.max.total_seconds() if self.max is not None else None,
++            **super().to_info_dict(),
++        }
++
++    def _parse_duration(self, raw: str) -> timedelta | None:
++        if not raw or raw != raw.strip():
++            return None
++        if _DURATION_PLAIN_RE.fullmatch(raw):
++            return timedelta(seconds=float(raw))
++
++        pos = 0
++        last_unit_rank = -1
++        unit_order = {u: idx for idx, (u, _) in enumerate(_DURATION_UNITS)}
++        unit_kw = dict(_DURATION_UNITS)
++        kwargs: dict[str, float] = {}
++
++        for match in _DURATION_TOKEN_RE.finditer(raw):
++            if match.start() != pos:
++                return None
++            pos = match.end()
++            num_str, unit = match.group(1), match.group(2)
++            rank = unit_order[unit]
++            if rank <= last_unit_rank:
++                return None
++            last_unit_rank = rank
++            kwargs[unit_kw[unit]] = float(num_str)
++
++        if pos != len(raw) or not kwargs:
++            return None
++        return timedelta(**kwargs)
++
++    def convert(
++        self, value: t.Any, param: Parameter | None, ctx: Context | None
++    ) -> timedelta:
++        if isinstance(value, timedelta):
++            result = value
++        elif isinstance(value, str):
++            parsed = self._parse_duration(value)
++            if parsed is None:
++                self.fail(
++                    _("{value!r} is not a valid duration.").format(value=value),
++                    param=param,
++                    ctx=ctx,
++                )
++            result = parsed
++        else:
++            self.fail(
++                _("{value!r} is not a valid duration.").format(value=value),
++                param=param,
++                ctx=ctx,
++            )
++
++        if result < timedelta(0):
++            self.fail(_("Duration cannot be negative."), param=param, ctx=ctx)
++        if self.min is not None and result < self.min:
++            self.fail(
++                _("Duration {value!r} must be at least {min}.").format(
++                    value=value, min=self.min
++                ),
++                param=param,
++                ctx=ctx,
++            )
++        if self.max is not None and result > self.max:
++            self.fail(
++                _("Duration {value!r} must be at most {max}.").format(
++                    value=value, max=self.max
++                ),
++                param=param,
++                ctx=ctx,
++            )
++        return result
++
++    def __repr__(self) -> str:
++        return f"Duration(min={self.min!r}, max={self.max!r})"
++
++
+ class DateTimeInfoDict(ParamTypeInfoDict):
+     formats: cabc.Sequence[str]
+ 

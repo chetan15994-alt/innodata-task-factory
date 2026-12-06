@@ -1,0 +1,591 @@
+{
+  "repo": "pallets/click",
+  "base_tag": "8.5.1",
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "license": "BSD-3-Clause",
+  "harbor_version": "0.25.0",
+  "click_baseline_tests": {
+    "passed": 2434,
+    "skipped": 24,
+    "deselected": 31000,
+    "xfailed": 1,
+    "duration_sec": 2.84
+  },
+  "repo_map_stats": {
+    "exports": 65,
+    "modules": 17,
+    "param_types": 18
+  },
+  "candidates": {
+    "proposed": 12,
+    "rejected": [
+      {
+        "id": "click-choice-aliases",
+        "stage": "select",
+        "reasons": [
+          "Symbol click.Choice already exported at base_commit",
+          "Upstream symbol collision at HEAD: HEAD:src/click/types.py:342:class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):"
+        ]
+      },
+      {
+        "id": "click-custom-version-option",
+        "stage": "select",
+        "reasons": [
+          "Symbol click.custom_version_option already exported at base_commit",
+          "Upstream symbol collision at HEAD: HEAD:src/click/decorators.py:559:def custom_version_option("
+        ]
+      },
+      {
+        "id": "click-parameter-spec",
+        "stage": "select",
+        "reasons": [
+          "Upstream symbol collision at origin/main: origin/main:src/click/core.py:2558:    def spec(self) -> str:"
+        ]
+      }
+    ],
+    "selected": [
+      "click-duration-param-type",
+      "click-mutually-exclusive-options",
+      "click-option-help-sections",
+      "click-command-aliases",
+      "click-key-value-param-type"
+    ]
+  },
+  "tasks": [
+    {
+      "task_id": "click-command-aliases",
+      "passed_all_gates": true,
+      "lines_added": 94,
+      "lines_removed": 6,
+      "lines_changed": 100,
+      "feature_test_count": 8,
+      "pass_to_pass_count": 2434,
+      "nop_reward": 0.0,
+      "nop_p2p_passed": 2434,
+      "oracle_reward": 1.0,
+      "oracle_flakiness_rewards": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "mutants_generated": 50,
+      "mutants_tested": 25,
+      "mutants_killed": 24,
+      "mutation_kill_rate": 0.96,
+      "mutation_survivors": [
+        {
+          "id": "M04",
+          "operator": "negate_if",
+          "file_path": "src/click/core.py",
+          "line": 1809,
+          "description": "Line 1809: negate condition `if cmd_obj.name is not None`",
+          "killed": false,
+          "exit_code": 0,
+          "summary": "8 passed in 0.01s"
+        }
+      ],
+      "instruction_leak_clean": true,
+      "repair_rounds": 0,
+      "build_sec": 0.06,
+      "run_sec": 53.54
+    },
+    {
+      "task_id": "click-duration-param-type",
+      "passed_all_gates": true,
+      "lines_added": 131,
+      "lines_removed": 0,
+      "lines_changed": 131,
+      "feature_test_count": 8,
+      "pass_to_pass_count": 2434,
+      "nop_reward": 0.0,
+      "nop_p2p_passed": 2434,
+      "oracle_reward": 1.0,
+      "oracle_flakiness_rewards": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "mutants_generated": 74,
+      "mutants_tested": 25,
+      "mutants_killed": 22,
+      "mutation_kill_rate": 0.88,
+      "mutation_survivors": [
+        {
+          "id": "M13",
+          "operator": "bool_swap",
+          "file_path": "src/click/types.py",
+          "line": 577,
+          "description": "Line 577: swap Or -> And",
+          "killed": false,
+          "exit_code": 0,
+          "summary": "27 passed in 0.02s"
+        },
+        {
+          "id": "M14",
+          "operator": "cmp_flip",
+          "file_path": "src/click/types.py",
+          "line": 626,
+          "description": "Line 626: flip Lt -> LtE",
+          "killed": false,
+          "exit_code": 0,
+          "summary": "27 passed in 0.02s"
+        },
+        {
+          "id": "M22",
+          "operator": "delete_branch",
+          "file_path": "src/click/types.py",
+          "line": 556,
+          "description": "Line 556: replace if-body with pass",
+          "killed": false,
+          "exit_code": 0,
+          "summary": "27 passed in 0.02s"
+        }
+      ],
+      "instruction_leak_clean": true,
+      "repair_rounds": 0,
+      "build_sec": 0.06,
+      "run_sec": 46.03
+    },
+    {
+      "task_id": "click-key-value-param-type",
+      "passed_all_gates": true,
+      "lines_added": 121,
+      "lines_removed": 2,
+      "lines_changed": 123,
+      "feature_test_count": 10,
+      "pass_to_pass_count": 2434,
+      "nop_reward": 0.0,
+      "nop_p2p_passed": 2434,
+      "oracle_reward": 1.0,
+      "oracle_flakiness_rewards": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "mutants_generated": 62,
+      "mutants_tested": 25,
+      "mutants_killed": 24,
+      "mutation_kill_rate": 0.96,
+      "mutation_survivors": [
+        {
+          "id": "M01",
+          "operator": "bool_swap",
+          "file_path": "src/click/core.py",
+          "line": 2571,
+          "description": "Line 2571: swap And -> Or",
+          "killed": false,
+          "exit_code": 0,
+          "summary": "12 passed in 0.03s"
+        }
+      ],
+      "instruction_leak_clean": true,
+      "repair_rounds": 0,
+      "build_sec": 0.06,
+      "run_sec": 48.5
+    },
+    {
+      "task_id": "click-mutually-exclusive-options",
+      "passed_all_gates": true,
+      "lines_added": 94,
+      "lines_removed": 0,
+      "lines_changed": 94,
+      "feature_test_count": 7,
+      "pass_to_pass_count": 2434,
+      "nop_reward": 0.0,
+      "nop_p2p_passed": 2434,
+      "oracle_reward": 1.0,
+      "oracle_flakiness_rewards": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "mutants_generated": 53,
+      "mutants_tested": 25,
+      "mutants_killed": 24,
+      "mutation_kill_rate": 0.96,
+      "mutation_survivors": [
+        {
+          "id": "M08",
+          "operator": "bool_swap",
+          "file_path": "src/click/core.py",
+          "line": 85,
+          "description": "Line 85: swap And -> Or",
+          "killed": false,
+          "exit_code": 0,
+          "summary": "7 passed in 0.01s"
+        }
+      ],
+      "instruction_leak_clean": true,
+      "repair_rounds": 0,
+      "build_sec": 0.07,
+      "run_sec": 50.45
+    },
+    {
+      "task_id": "click-option-help-sections",
+      "passed_all_gates": true,
+      "lines_added": 24,
+      "lines_removed": 5,
+      "lines_changed": 29,
+      "feature_test_count": 8,
+      "pass_to_pass_count": 2434,
+      "nop_reward": 0.0,
+      "nop_p2p_passed": 2434,
+      "oracle_reward": 1.0,
+      "oracle_flakiness_rewards": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "mutants_generated": 13,
+      "mutants_tested": 13,
+      "mutants_killed": 13,
+      "mutation_kill_rate": 1.0,
+      "mutation_survivors": [],
+      "instruction_leak_clean": true,
+      "repair_rounds": 0,
+      "build_sec": 0.07,
+      "run_sec": 46.31
+    }
+  ],
+  "summary": {
+    "total_tasks": 5,
+    "tasks_passed": 5,
+    "total_mutants_tested": 113,
+    "total_mutants_killed": 107,
+    "overall_mutation_kill_rate": 0.9469,
+    "cross_task_passed": true,
+    "total_wall_sec": 245.15
+  },
+  "variation": {
+    "tasks": [
+      {
+        "task_id": "click-command-aliases",
+        "category": "command-dispatch",
+        "primary_file": "src/click/core.py",
+        "all_files": [
+          "src/click/core.py",
+          "src/click/shell_completion.py"
+        ],
+        "public_symbols_added": [
+          "Command.aliases",
+          "Group.add_command"
+        ],
+        "error_types_raised": [
+          "TypeError",
+          "ValueError"
+        ],
+        "lines_added": 94,
+        "lines_removed": 6
+      },
+      {
+        "task_id": "click-duration-param-type",
+        "category": "param-type",
+        "primary_file": "src/click/types.py",
+        "all_files": [
+          "src/click/__init__.py",
+          "src/click/types.py"
+        ],
+        "public_symbols_added": [
+          "Duration",
+          "DurationInfoDict",
+          "click.Duration"
+        ],
+        "error_types_raised": [
+          "BadParameter",
+          "TypeError",
+          "ValueError"
+        ],
+        "lines_added": 131,
+        "lines_removed": 0
+      },
+      {
+        "task_id": "click-key-value-param-type",
+        "category": "value-aggregation",
+        "primary_file": "src/click/core.py",
+        "all_files": [
+          "src/click/__init__.py",
+          "src/click/core.py",
+          "src/click/types.py"
+        ],
+        "public_symbols_added": [
+          "KeyValue",
+          "KeyValueInfoDict",
+          "click.KeyValue"
+        ],
+        "error_types_raised": [
+          "BadParameter",
+          "ValueError"
+        ],
+        "lines_added": 121,
+        "lines_removed": 2
+      },
+      {
+        "task_id": "click-mutually-exclusive-options",
+        "category": "parameter-constraints",
+        "primary_file": "src/click/core.py",
+        "all_files": [
+          "src/click/core.py"
+        ],
+        "public_symbols_added": [
+          "Option.exclusive_with"
+        ],
+        "error_types_raised": [
+          "TypeError",
+          "UsageError",
+          "ValueError"
+        ],
+        "lines_added": 94,
+        "lines_removed": 0
+      },
+      {
+        "task_id": "click-option-help-sections",
+        "category": "help-rendering",
+        "primary_file": "src/click/core.py",
+        "all_files": [
+          "src/click/core.py",
+          "src/click/formatting.py"
+        ],
+        "public_symbols_added": [
+          "HelpFormatter.write_option_sections",
+          "Option.help_section"
+        ],
+        "error_types_raised": [
+          "ValueError"
+        ],
+        "lines_added": 24,
+        "lines_removed": 5
+      }
+    ],
+    "cross_task_grid": {
+      "click-command-aliases": {
+        "click-command-aliases": 1.0,
+        "click-duration-param-type": 0.0,
+        "click-key-value-param-type": 0.0,
+        "click-mutually-exclusive-options": 0.0,
+        "click-option-help-sections": 0.0
+      },
+      "click-duration-param-type": {
+        "click-command-aliases": 0.0,
+        "click-duration-param-type": 1.0,
+        "click-key-value-param-type": 0.0,
+        "click-mutually-exclusive-options": 0.0,
+        "click-option-help-sections": 0.0
+      },
+      "click-key-value-param-type": {
+        "click-command-aliases": 0.0,
+        "click-duration-param-type": 0.0,
+        "click-key-value-param-type": 1.0,
+        "click-mutually-exclusive-options": 0.0,
+        "click-option-help-sections": 0.0
+      },
+      "click-mutually-exclusive-options": {
+        "click-command-aliases": 0.0,
+        "click-duration-param-type": 0.0,
+        "click-key-value-param-type": 0.0,
+        "click-mutually-exclusive-options": 1.0,
+        "click-option-help-sections": 0.0
+      },
+      "click-option-help-sections": {
+        "click-command-aliases": 0.0,
+        "click-duration-param-type": 0.0,
+        "click-key-value-param-type": 0.0,
+        "click-mutually-exclusive-options": 0.0,
+        "click-option-help-sections": 1.0
+      }
+    },
+    "diagonal_all_one": true,
+    "off_diagonal_all_lt_one": true,
+    "passed": true
+  },
+  "llm_usage": {
+    "calls": 16,
+    "cache_hits": 16,
+    "live_calls": 0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "providers": [
+      "agent_fallback"
+    ],
+    "models": [
+      "antigravity-coding-agent"
+    ],
+    "entries": [
+      {
+        "stage": "propose",
+        "label": "propose_12_candidates",
+        "prompt_hash": "aaae74f09c1406e5a26c22834a45472b3ab2899c0d0ad4518293dab8aca82c48",
+        "provider": "agent_fallback",
+        "model": "antigravity-coding-agent",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "cached": true,
+        "latency_sec": 0.0
+      },
+      {
+        "stage": "build_instruction",
+        "label": "click-duration-param-type",
+        "prompt_hash": "5b2f885729040b38b58cda0ec5338bbc2e13195acc94be30d384ec23be0a90c8",
+        "provider": "agent_fallback",
+        "model": "antigravity-coding-agent",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "cached": true,
+        "latency_sec": 0.0
+      },
+      {
+        "stage": "build_solution",
+        "label": "click-duration-param-type",
+        "prompt_hash": "3db5cfecde5e02f347b43aa8b1253eecd866c86c074c811396b108a2a1dccdba",
+        "provider": "agent_fallback",
+        "model": "antigravity-coding-agent",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "cached": true,
+        "latency_sec": 0.0
+      },
+      {
+        "stage": "build_tests",
+        "label": "click-duration-param-type",
+        "prompt_hash": "3d76afe2d48e7e049ae90c98f4dd5f795ce7152d37ab8c8e134d075a51cd9e3d",
+        "provider": "agent_fallback",
+        "model": "antigravity-coding-agent",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "cached": true,
+        "latency_sec": 0.0
+      },
+      {
+        "stage": "build_instruction",
+        "label": "click-mutually-exclusive-options",
+        "prompt_hash": "90d5f06d7b6abfe1065e466565bfa13a7dc883b3f758c122a8030b5a38c2fcab",
+        "provider": "agent_fallback",
+        "model": "antigravity-coding-agent",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "cached": true,
+        "latency_sec": 0.0
+      },
+      {
+        "stage": "build_solution",
+        "label": "click-mutually-exclusive-options",
+        "prompt_hash": "05d25ea3325cf7d5566ec241d22d4026a17ad9d454618b4d5bd1ac3a6e31aa3a",
+        "provider": "agent_fallback",
+        "model": "antigravity-coding-agent",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "cached": true,
+        "latency_sec": 0.0
+      },
+      {
+        "stage": "build_tests",
+        "label": "click-mutually-exclusive-options",
+        "prompt_hash": "a651b18c9c616da83664ce95b4e588424f779d3a3f43111db0e7285724a84c54",
+        "provider": "agent_fallback",
+        "model": "antigravity-coding-agent",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "cached": true,
+        "latency_sec": 0.0
+      },
+      {
+        "stage": "build_instruction",
+        "label": "click-option-help-sections",
+        "prompt_hash": "10599b90a136ecb8034dbc7c84f893c90a582513577884beb2c3c7497f97febc",
+        "provider": "agent_fallback",
+        "model": "antigravity-coding-agent",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "cached": true,
+        "latency_sec": 0.0
+      },
+      {
+        "stage": "build_solution",
+        "label": "click-option-help-sections",
+        "prompt_hash": "5354f768d73016b75211f0ba4786a20892edbdc205ee83f062051a654f9807b8",
+        "provider": "agent_fallback",
+        "model": "antigravity-coding-agent",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "cached": true,
+        "latency_sec": 0.0
+      },
+      {
+        "stage": "build_tests",
+        "label": "click-option-help-sections",
+        "prompt_hash": "d15e35e14e22e5dc80a40af8ade076aa1ab86689f41dabe01db03cacbc41869e",
+        "provider": "agent_fallback",
+        "model": "antigravity-coding-agent",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "cached": true,
+        "latency_sec": 0.0
+      },
+      {
+        "stage": "build_instruction",
+        "label": "click-command-aliases",
+        "prompt_hash": "30a2e9bbe06c236489b70bb4224dba93f97e277f5cf6484a13ca3e8c9e83e320",
+        "provider": "agent_fallback",
+        "model": "antigravity-coding-agent",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "cached": true,
+        "latency_sec": 0.0
+      },
+      {
+        "stage": "build_solution",
+        "label": "click-command-aliases",
+        "prompt_hash": "9339ca727ed34135af44eec0ab60682e40e67a4a3ba43e6f438f5fdd308b35e3",
+        "provider": "agent_fallback",
+        "model": "antigravity-coding-agent",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "cached": true,
+        "latency_sec": 0.0
+      },
+      {
+        "stage": "build_tests",
+        "label": "click-command-aliases",
+        "prompt_hash": "4464bf2cac62d46362c797869f88a3af653eda9a8552769a76af487728f43e2f",
+        "provider": "agent_fallback",
+        "model": "antigravity-coding-agent",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "cached": true,
+        "latency_sec": 0.0
+      },
+      {
+        "stage": "build_instruction",
+        "label": "click-key-value-param-type",
+        "prompt_hash": "5330c738f140a07d86fa46f2dad879091579723942fdab2197982ed8e5041e59",
+        "provider": "agent_fallback",
+        "model": "antigravity-coding-agent",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "cached": true,
+        "latency_sec": 0.0
+      },
+      {
+        "stage": "build_solution",
+        "label": "click-key-value-param-type",
+        "prompt_hash": "2da105e6944a0fc6d9fcc369a0bd28bcd0244d3bca73558bd1790f2428eb9ad7",
+        "provider": "agent_fallback",
+        "model": "antigravity-coding-agent",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "cached": true,
+        "latency_sec": 0.0
+      },
+      {
+        "stage": "build_tests",
+        "label": "click-key-value-param-type",
+        "prompt_hash": "4d17b59d30ca8a3b5b0f9f6e6f467a1799ac1768ee0214e32e61f1b11e0668a2",
+        "provider": "agent_fallback",
+        "model": "antigravity-coding-agent",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "cached": true,
+        "latency_sec": 0.0
+      }
+    ]
+  }
+}

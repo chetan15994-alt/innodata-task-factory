@@ -1,0 +1,12 @@
+[
+  "tests/test_feature.py::test_key_value_single_and_extra_separators",
+  "tests/test_feature.py::test_key_value_errors_missing_sep_and_empty_key",
+  "tests/test_feature.py::test_key_value_custom_separator_and_metavar",
+  "tests/test_feature.py::test_key_value_multiple_empty_returns_dict",
+  "tests/test_feature.py::test_key_value_multiple_required_missing_raises",
+  "tests/test_feature.py::test_key_value_duplicate_policies",
+  "tests/test_feature.py::test_key_value_envvar_splitting_with_multiple",
+  "tests/test_feature.py::test_key_value_default_mapping_passthrough",
+  "tests/test_feature.py::test_key_value_constructor_and_info_dict",
+  "tests/test_feature.py::test_key_value_default_none_and_non_kv_coexistence"
+]

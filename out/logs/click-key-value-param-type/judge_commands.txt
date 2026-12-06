@@ -1,0 +1,1276 @@
+$ harbor run -p tasks/click-key-value-param-type -a nop -k 1 -o out/runs/click-key-value-param-type/nop --no-delete -y
+  1/1 Mean: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:09 0:00:00
+adhoc • nop
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│      1 │          0 │ 0.000 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 0.0    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 9s
+Results written to 
+/Users/akkic/Documents/GenAI_Projects/innodata_hackathon/out/runs/click-key-valu
+e-param-type/nop/2026-12-06__17-13-42/result.json
+Inspect results by running `harbor view 
+/Users/akkic/Documents/GenAI_Projects/innodata_hackathon/out/runs/click-key-valu
+e-param-type/nop`
+Share results by running `harbor upload 
+/Users/akkic/Documents/GenAI_Projects/innodata_hackathon/out/runs/click-key-valu
+e-param-type/nop/2026-12-06__17-13-42`
+
+
+
+--- nop verifier stdout ---
+........................................................................ [  2%]
+........................................................................ [  5%]
+........................................................................ [  8%]
+........................................................................ [ 11%]
+........................................................................ [ 14%]
+........................................................................ [ 17%]
+........................................................................ [ 20%]
+........................................................................ [ 23%]
+........................................................................ [ 26%]
+........................................................................ [ 29%]
+........................................................................ [ 32%]
+........................................................................ [ 35%]
+........................................................................ [ 38%]
+........................................................................ [ 41%]
+........................................................................ [ 44%]
+........................................................................ [ 47%]
+........................................................................ [ 50%]
+........................................................................ [ 53%]
+........................................................................ [ 56%]
+........................................................................ [ 59%]
+........................................................................ [ 62%]
+........................................................................ [ 65%]
+........................................................................ [ 68%]
+........................................................................ [ 70%]
+........................................................................ [ 73%]
+........................................................................ [ 76%]
+........................................................................ [ 79%]
+........................................................................ [ 82%]
+........................................................................ [ 85%]
+........................................................................ [ 88%]
+........................................................................ [ 91%]
+........................................................................ [ 94%]
+........................................................................ [ 97%]
+..........................................................               [100%]
+2434 passed in 3.17s
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python3.12
+rootdir: /app
+configfile: pyproject.toml
+collecting ... collected 12 items
+
+tests/test_feature.py::test_key_value_single_and_extra_separators FAILED [  8%]
+tests/test_feature.py::test_key_value_errors_missing_sep_and_empty_key FAILED [ 16%]
+tests/test_feature.py::test_key_value_custom_separator_and_metavar FAILED [ 25%]
+tests/test_feature.py::test_key_value_multiple_empty_returns_dict FAILED [ 33%]
+tests/test_feature.py::test_key_value_multiple_required_missing_raises FAILED [ 41%]
+tests/test_feature.py::test_key_value_duplicate_policies[error-2-Duplicate key 'env'] FAILED [ 50%]
+tests/test_feature.py::test_key_value_duplicate_policies[last-0-{'env': 'prod', 'region': 'us'}] FAILED [ 58%]
+tests/test_feature.py::test_key_value_duplicate_policies[first-0-{'env': 'dev', 'region': 'us'}] FAILED [ 66%]
+tests/test_feature.py::test_key_value_envvar_splitting_with_multiple FAILED [ 75%]
+tests/test_feature.py::test_key_value_default_mapping_passthrough FAILED [ 83%]
+tests/test_feature.py::test_key_value_constructor_and_info_dict FAILED   [ 91%]
+tests/test_feature.py::test_key_value_default_none_and_non_kv_coexistence FAILED [100%]
+
+=================================== FAILURES ===================================
+__________________ test_key_value_single_and_extra_separators __________________
+
+    def test_key_value_single_and_extra_separators():
+        runner = CliRunner()
+    
+        @click.command()
+>       @click.option("-p", "--pair", type=click.KeyValue())
+                                           ^^^^^^^^^^^^^^
+
+tests/test_feature.py:11: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'KeyValue'
+
+    def __getattr__(name: str) -> object:
+        import warnings
+    
+        if name == "BaseCommand":
+            from .core import _BaseCommand
+    
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            from .core import _MultiCommand
+    
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+        if name == "OptionParser":
+            from .parser import _OptionParser
+    
+            warnings.warn(
+                "'OptionParser' is deprecated and will be removed in Click 9.0. The"
+                " old parser is available in 'optparse'.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _OptionParser
+    
+        if name == "__version__":
+            import importlib.metadata
+    
+            warnings.warn(
+                "The '__version__' attribute is deprecated and will be removed in"
+                " Click 9.1. Use feature detection or"
+                " 'importlib.metadata.version(\"click\")' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return importlib.metadata.version("click")
+    
+        if name == "get_binary_stream":
+            from .utils import _get_binary_stream
+    
+            warnings.warn(
+                "'get_binary_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_binary_stream
+    
+        if name == "get_text_stream":
+            from .utils import _get_text_stream
+    
+            warnings.warn(
+                "'get_text_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_text_stream
+    
+>       raise AttributeError(name)
+E       AttributeError: KeyValue
+
+src/click/__init__.py:144: AttributeError
+_______________ test_key_value_errors_missing_sep_and_empty_key ________________
+
+    def test_key_value_errors_missing_sep_and_empty_key():
+        runner = CliRunner()
+    
+        @click.command()
+>       @click.option("-p", "--pair", type=click.KeyValue())
+                                           ^^^^^^^^^^^^^^
+
+tests/test_feature.py:32: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'KeyValue'
+
+    def __getattr__(name: str) -> object:
+        import warnings
+    
+        if name == "BaseCommand":
+            from .core import _BaseCommand
+    
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            from .core import _MultiCommand
+    
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+        if name == "OptionParser":
+            from .parser import _OptionParser
+    
+            warnings.warn(
+                "'OptionParser' is deprecated and will be removed in Click 9.0. The"
+                " old parser is available in 'optparse'.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _OptionParser
+    
+        if name == "__version__":
+            import importlib.metadata
+    
+            warnings.warn(
+                "The '__version__' attribute is deprecated and will be removed in"
+                " Click 9.1. Use feature detection or"
+                " 'importlib.metadata.version(\"click\")' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return importlib.metadata.version("click")
+    
+        if name == "get_binary_stream":
+            from .utils import _get_binary_stream
+    
+            warnings.warn(
+                "'get_binary_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_binary_stream
+    
+        if name == "get_text_stream":
+            from .utils import _get_text_stream
+    
+            warnings.warn(
+                "'get_text_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_text_stream
+    
+>       raise AttributeError(name)
+E       AttributeError: KeyValue
+
+src/click/__init__.py:144: AttributeError
+_________________ test_key_value_custom_separator_and_metavar __________________
+
+    def test_key_value_custom_separator_and_metavar():
+        runner = CliRunner()
+    
+        @click.command()
+>       @click.option("-h", "--header", type=click.KeyValue(separator=":"), multiple=True)
+                                             ^^^^^^^^^^^^^^
+
+tests/test_feature.py:49: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'KeyValue'
+
+    def __getattr__(name: str) -> object:
+        import warnings
+    
+        if name == "BaseCommand":
+            from .core import _BaseCommand
+    
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            from .core import _MultiCommand
+    
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+        if name == "OptionParser":
+            from .parser import _OptionParser
+    
+            warnings.warn(
+                "'OptionParser' is deprecated and will be removed in Click 9.0. The"
+                " old parser is available in 'optparse'.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _OptionParser
+    
+        if name == "__version__":
+            import importlib.metadata
+    
+            warnings.warn(
+                "The '__version__' attribute is deprecated and will be removed in"
+                " Click 9.1. Use feature detection or"
+                " 'importlib.metadata.version(\"click\")' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return importlib.metadata.version("click")
+    
+        if name == "get_binary_stream":
+            from .utils import _get_binary_stream
+    
+            warnings.warn(
+                "'get_binary_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_binary_stream
+    
+        if name == "get_text_stream":
+            from .utils import _get_text_stream
+    
+            warnings.warn(
+                "'get_text_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_text_stream
+    
+>       raise AttributeError(name)
+E       AttributeError: KeyValue
+
+src/click/__init__.py:144: AttributeError
+__________________ test_key_value_multiple_empty_returns_dict __________________
+
+    def test_key_value_multiple_empty_returns_dict():
+        runner = CliRunner()
+    
+        @click.command()
+>       @click.option("-m", type=click.KeyValue(), multiple=True)
+                                 ^^^^^^^^^^^^^^
+
+tests/test_feature.py:66: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'KeyValue'
+
+    def __getattr__(name: str) -> object:
+        import warnings
+    
+        if name == "BaseCommand":
+            from .core import _BaseCommand
+    
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            from .core import _MultiCommand
+    
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+        if name == "OptionParser":
+            from .parser import _OptionParser
+    
+            warnings.warn(
+                "'OptionParser' is deprecated and will be removed in Click 9.0. The"
+                " old parser is available in 'optparse'.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _OptionParser
+    
+        if name == "__version__":
+            import importlib.metadata
+    
+            warnings.warn(
+                "The '__version__' attribute is deprecated and will be removed in"
+                " Click 9.1. Use feature detection or"
+                " 'importlib.metadata.version(\"click\")' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return importlib.metadata.version("click")
+    
+        if name == "get_binary_stream":
+            from .utils import _get_binary_stream
+    
+            warnings.warn(
+                "'get_binary_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_binary_stream
+    
+        if name == "get_text_stream":
+            from .utils import _get_text_stream
+    
+            warnings.warn(
+                "'get_text_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_text_stream
+    
+>       raise AttributeError(name)
+E       AttributeError: KeyValue
+
+src/click/__init__.py:144: AttributeError
+_______________ test_key_value_multiple_required_missing_raises ________________
+
+    def test_key_value_multiple_required_missing_raises():
+        runner = CliRunner()
+    
+        @click.command()
+>       @click.option("-m", type=click.KeyValue(), multiple=True, required=True)
+                                 ^^^^^^^^^^^^^^
+
+tests/test_feature.py:79: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'KeyValue'
+
+    def __getattr__(name: str) -> object:
+        import warnings
+    
+        if name == "BaseCommand":
+            from .core import _BaseCommand
+    
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            from .core import _MultiCommand
+    
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+        if name == "OptionParser":
+            from .parser import _OptionParser
+    
+            warnings.warn(
+                "'OptionParser' is deprecated and will be removed in Click 9.0. The"
+                " old parser is available in 'optparse'.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _OptionParser
+    
+        if name == "__version__":
+            import importlib.metadata
+    
+            warnings.warn(
+                "The '__version__' attribute is deprecated and will be removed in"
+                " Click 9.1. Use feature detection or"
+                " 'importlib.metadata.version(\"click\")' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return importlib.metadata.version("click")
+    
+        if name == "get_binary_stream":
+            from .utils import _get_binary_stream
+    
+            warnings.warn(
+                "'get_binary_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_binary_stream
+    
+        if name == "get_text_stream":
+            from .utils import _get_text_stream
+    
+            warnings.warn(
+                "'get_text_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_text_stream
+    
+>       raise AttributeError(name)
+E       AttributeError: KeyValue
+
+src/click/__init__.py:144: AttributeError
+________ test_key_value_duplicate_policies[error-2-Duplicate key 'env'] ________
+
+policy = 'error', expected_code = 2, expected_out = "Duplicate key 'env'"
+
+    @pytest.mark.parametrize(
+        ("policy", "expected_code", "expected_out"),
+        [
+            ("error", 2, "Duplicate key 'env'"),
+            ("last", 0, "{'env': 'prod', 'region': 'us'}"),
+            ("first", 0, "{'env': 'dev', 'region': 'us'}"),
+        ],
+    )
+    def test_key_value_duplicate_policies(policy, expected_code, expected_out):
+        runner = CliRunner()
+    
+        @click.command()
+>       @click.option("-m", type=click.KeyValue(on_duplicate=policy), multiple=True)
+                                 ^^^^^^^^^^^^^^
+
+tests/test_feature.py:100: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'KeyValue'
+
+    def __getattr__(name: str) -> object:
+        import warnings
+    
+        if name == "BaseCommand":
+            from .core import _BaseCommand
+    
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            from .core import _MultiCommand
+    
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+        if name == "OptionParser":
+            from .parser import _OptionParser
+    
+            warnings.warn(
+                "'OptionParser' is deprecated and will be removed in Click 9.0. The"
+                " old parser is available in 'optparse'.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _OptionParser
+    
+        if name == "__version__":
+            import importlib.metadata
+    
+            warnings.warn(
+                "The '__version__' attribute is deprecated and will be removed in"
+                " Click 9.1. Use feature detection or"
+                " 'importlib.metadata.version(\"click\")' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return importlib.metadata.version("click")
+    
+        if name == "get_binary_stream":
+            from .utils import _get_binary_stream
+    
+            warnings.warn(
+                "'get_binary_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_binary_stream
+    
+        if name == "get_text_stream":
+            from .utils import _get_text_stream
+    
+            warnings.warn(
+                "'get_text_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_text_stream
+    
+>       raise AttributeError(name)
+E       AttributeError: KeyValue
+
+src/click/__init__.py:144: AttributeError
+__ test_key_value_duplicate_policies[last-0-{'env': 'prod', 'region': 'us'}] ___
+
+policy = 'last', expected_code = 0
+expected_out = "{'env': 'prod', 'region': 'us'}"
+
+    @pytest.mark.parametrize(
+        ("policy", "expected_code", "expected_out"),
+        [
+            ("error", 2, "Duplicate key 'env'"),
+            ("last", 0, "{'env': 'prod', 'region': 'us'}"),
+            ("first", 0, "{'env': 'dev', 'region': 'us'}"),
+        ],
+    )
+    def test_key_value_duplicate_policies(policy, expected_code, expected_out):
+        runner = CliRunner()
+    
+        @click.command()
+>       @click.option("-m", type=click.KeyValue(on_duplicate=policy), multiple=True)
+                                 ^^^^^^^^^^^^^^
+
+tests/test_feature.py:100: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'KeyValue'
+
+    def __getattr__(name: str) -> object:
+        import warnings
+    
+        if name == "BaseCommand":
+            from .core import _BaseCommand
+    
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            from .core import _MultiCommand
+    
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+        if name == "OptionParser":
+            from .parser import _OptionParser
+    
+            warnings.warn(
+                "'OptionParser' is deprecated and will be removed in Click 9.0. The"
+                " old parser is available in 'optparse'.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _OptionParser
+    
+        if name == "__version__":
+            import importlib.metadata
+    
+            warnings.warn(
+                "The '__version__' attribute is deprecated and will be removed in"
+                " Click 9.1. Use feature detection or"
+                " 'importlib.metadata.version(\"click\")' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return importlib.metadata.version("click")
+    
+        if name == "get_binary_stream":
+            from .utils import _get_binary_stream
+    
+            warnings.warn(
+                "'get_binary_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_binary_stream
+    
+        if name == "get_text_stream":
+            from .utils import _get_text_stream
+    
+            warnings.warn(
+                "'get_text_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_text_stream
+    
+>       raise AttributeError(name)
+E       AttributeError: KeyValue
+
+src/click/__init__.py:144: AttributeError
+__ test_key_value_duplicate_policies[first-0-{'env': 'dev', 'region': 'us'}] ___
+
+policy = 'first', expected_code = 0
+expected_out = "{'env': 'dev', 'region': 'us'}"
+
+    @pytest.mark.parametrize(
+        ("policy", "expected_code", "expected_out"),
+        [
+            ("error", 2, "Duplicate key 'env'"),
+            ("last", 0, "{'env': 'prod', 'region': 'us'}"),
+            ("first", 0, "{'env': 'dev', 'region': 'us'}"),
+        ],
+    )
+    def test_key_value_duplicate_policies(policy, expected_code, expected_out):
+        runner = CliRunner()
+    
+        @click.command()
+>       @click.option("-m", type=click.KeyValue(on_duplicate=policy), multiple=True)
+                                 ^^^^^^^^^^^^^^
+
+tests/test_feature.py:100: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'KeyValue'
+
+    def __getattr__(name: str) -> object:
+        import warnings
+    
+        if name == "BaseCommand":
+            from .core import _BaseCommand
+    
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            from .core import _MultiCommand
+    
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+        if name == "OptionParser":
+            from .parser import _OptionParser
+    
+            warnings.warn(
+                "'OptionParser' is deprecated and will be removed in Click 9.0. The"
+                " old parser is available in 'optparse'.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _OptionParser
+    
+        if name == "__version__":
+            import importlib.metadata
+    
+            warnings.warn(
+                "The '__version__' attribute is deprecated and will be removed in"
+                " Click 9.1. Use feature detection or"
+                " 'importlib.metadata.version(\"click\")' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return importlib.metadata.version("click")
+    
+        if name == "get_binary_stream":
+            from .utils import _get_binary_stream
+    
+            warnings.warn(
+                "'get_binary_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_binary_stream
+    
+        if name == "get_text_stream":
+            from .utils import _get_text_stream
+    
+            warnings.warn(
+                "'get_text_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_text_stream
+    
+>       raise AttributeError(name)
+E       AttributeError: KeyValue
+
+src/click/__init__.py:144: AttributeError
+________________ test_key_value_envvar_splitting_with_multiple _________________
+
+    def test_key_value_envvar_splitting_with_multiple():
+        runner = CliRunner()
+    
+        @click.command()
+        @click.option(
+>           "-m", type=click.KeyValue(on_duplicate="last"), multiple=True, envvar="APP_META"
+                       ^^^^^^^^^^^^^^
+        )
+
+tests/test_feature.py:114: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'KeyValue'
+
+    def __getattr__(name: str) -> object:
+        import warnings
+    
+        if name == "BaseCommand":
+            from .core import _BaseCommand
+    
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            from .core import _MultiCommand
+    
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+        if name == "OptionParser":
+            from .parser import _OptionParser
+    
+            warnings.warn(
+                "'OptionParser' is deprecated and will be removed in Click 9.0. The"
+                " old parser is available in 'optparse'.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _OptionParser
+    
+        if name == "__version__":
+            import importlib.metadata
+    
+            warnings.warn(
+                "The '__version__' attribute is deprecated and will be removed in"
+                " Click 9.1. Use feature detection or"
+                " 'importlib.metadata.version(\"click\")' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return importlib.metadata.version("click")
+    
+        if name == "get_binary_stream":
+            from .utils import _get_binary_stream
+    
+            warnings.warn(
+                "'get_binary_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_binary_stream
+    
+        if name == "get_text_stream":
+            from .utils import _get_text_stream
+    
+            warnings.warn(
+                "'get_text_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_text_stream
+    
+>       raise AttributeError(name)
+E       AttributeError: KeyValue
+
+src/click/__init__.py:144: AttributeError
+__________________ test_key_value_default_mapping_passthrough __________________
+
+    def test_key_value_default_mapping_passthrough():
+        runner = CliRunner()
+    
+        @click.command()
+        @click.option(
+            "-m",
+>           type=click.KeyValue(),
+                 ^^^^^^^^^^^^^^
+            multiple=True,
+            default={"env": "staging"},
+        )
+
+tests/test_feature.py:130: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'KeyValue'
+
+    def __getattr__(name: str) -> object:
+        import warnings
+    
+        if name == "BaseCommand":
+            from .core import _BaseCommand
+    
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            from .core import _MultiCommand
+    
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+        if name == "OptionParser":
+            from .parser import _OptionParser
+    
+            warnings.warn(
+                "'OptionParser' is deprecated and will be removed in Click 9.0. The"
+                " old parser is available in 'optparse'.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _OptionParser
+    
+        if name == "__version__":
+            import importlib.metadata
+    
+            warnings.warn(
+                "The '__version__' attribute is deprecated and will be removed in"
+                " Click 9.1. Use feature detection or"
+                " 'importlib.metadata.version(\"click\")' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return importlib.metadata.version("click")
+    
+        if name == "get_binary_stream":
+            from .utils import _get_binary_stream
+    
+            warnings.warn(
+                "'get_binary_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_binary_stream
+    
+        if name == "get_text_stream":
+            from .utils import _get_text_stream
+    
+            warnings.warn(
+                "'get_text_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_text_stream
+    
+>       raise AttributeError(name)
+E       AttributeError: KeyValue
+
+src/click/__init__.py:144: AttributeError
+___________________ test_key_value_constructor_and_info_dict ___________________
+
+    def test_key_value_constructor_and_info_dict():
+        with pytest.raises(ValueError, match="separator"):
+>           click.KeyValue(separator="")
+            ^^^^^^^^^^^^^^
+
+tests/test_feature.py:144: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'KeyValue'
+
+    def __getattr__(name: str) -> object:
+        import warnings
+    
+        if name == "BaseCommand":
+            from .core import _BaseCommand
+    
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            from .core import _MultiCommand
+    
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+        if name == "OptionParser":
+            from .parser import _OptionParser
+    
+            warnings.warn(
+                "'OptionParser' is deprecated and will be removed in Click 9.0. The"
+                " old parser is available in 'optparse'.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _OptionParser
+    
+        if name == "__version__":
+            import importlib.metadata
+    
+            warnings.warn(
+                "The '__version__' attribute is deprecated and will be removed in"
+                " Click 9.1. Use feature detection or"
+                " 'importlib.metadata.version(\"click\")' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return importlib.metadata.version("click")
+    
+        if name == "get_binary_stream":
+            from .utils import _get_binary_stream
+    
+            warnings.warn(
+                "'get_binary_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_binary_stream
+    
+        if name == "get_text_stream":
+            from .utils import _get_text_stream
+    
+            warnings.warn(
+                "'get_text_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_text_stream
+    
+>       raise AttributeError(name)
+E       AttributeError: KeyValue
+
+src/click/__init__.py:144: AttributeError
+______________ test_key_value_default_none_and_non_kv_coexistence ______________
+
+    def test_key_value_default_none_and_non_kv_coexistence():
+        runner = CliRunner()
+    
+        @click.command()
+>       @click.option("-m", type=click.KeyValue(), multiple=True, default=None)
+                                 ^^^^^^^^^^^^^^
+
+tests/test_feature.py:166: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'KeyValue'
+
+    def __getattr__(name: str) -> object:
+        import warnings
+    
+        if name == "BaseCommand":
+            from .core import _BaseCommand
+    
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            from .core import _MultiCommand
+    
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+        if name == "OptionParser":
+            from .parser import _OptionParser
+    
+            warnings.warn(
+                "'OptionParser' is deprecated and will be removed in Click 9.0. The"
+                " old parser is available in 'optparse'.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _OptionParser
+    
+        if name == "__version__":
+            import importlib.metadata
+    
+            warnings.warn(
+                "The '__version__' attribute is deprecated and will be removed in"
+                " Click 9.1. Use feature detection or"
+                " 'importlib.metadata.version(\"click\")' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return importlib.metadata.version("click")
+    
+        if name == "get_binary_stream":
+            from .utils import _get_binary_stream
+    
+            warnings.warn(
+                "'get_binary_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_binary_stream
+    
+        if name == "get_text_stream":
+            from .utils import _get_text_stream
+    
+            warnings.warn(
+                "'get_text_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_text_stream
+    
+>       raise AttributeError(name)
+E       AttributeError: KeyValue
+
+src/click/__init__.py:144: AttributeError
+----------------------- generated xml file: /tmp/f2p.xml -----------------------
+=========================== short test summary info ============================
+FAILED tests/test_feature.py::test_key_value_single_and_extra_separators - At...
+FAILED tests/test_feature.py::test_key_value_errors_missing_sep_and_empty_key
+FAILED tests/test_feature.py::test_key_value_custom_separator_and_metavar - A...
+FAILED tests/test_feature.py::test_key_value_multiple_empty_returns_dict - At...
+FAILED tests/test_feature.py::test_key_value_multiple_required_missing_raises
+FAILED tests/test_feature.py::test_key_value_duplicate_policies[error-2-Duplicate key 'env']
+FAILED tests/test_feature.py::test_key_value_duplicate_policies[last-0-{'env': 'prod', 'region': 'us'}]
+FAILED tests/test_feature.py::test_key_value_duplicate_policies[first-0-{'env': 'dev', 'region': 'us'}]
+FAILED tests/test_feature.py::test_key_value_envvar_splitting_with_multiple
+FAILED tests/test_feature.py::test_key_value_default_mapping_passthrough - At...
+FAILED tests/test_feature.py::test_key_value_constructor_and_info_dict - Attr...
+FAILED tests/test_feature.py::test_key_value_default_none_and_non_kv_coexistence
+============================== 12 failed in 0.09s ==============================
+P2P_SUMMARY: total=2434 bad=0
+F2P_SUMMARY: total=12 passed=0 reward=0.0
+
+
+$ harbor run -p tasks/click-key-value-param-type -a oracle -k 1 -o out/runs/click-key-value-param-type/oracle --no-delete -y
+  1/1 Mean: 1.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:09 0:00:00
+adhoc • oracle
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│      1 │          0 │ 1.000 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 1.0    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 9s
+Results written to 
+/Users/akkic/Documents/GenAI_Projects/innodata_hackathon/out/runs/click-key-valu
+e-param-type/oracle/2026-12-06__17-13-54/result.json
+Inspect results by running `harbor view 
+/Users/akkic/Documents/GenAI_Projects/innodata_hackathon/out/runs/click-key-valu
+e-param-type/oracle`
+Share results by running `harbor upload 
+/Users/akkic/Documents/GenAI_Projects/innodata_hackathon/out/runs/click-key-valu
+e-param-type/oracle/2026-12-06__17-13-54`
+
+
+
+--- oracle verifier stdout ---
+........................................................................ [  2%]
+........................................................................ [  5%]
+........................................................................ [  8%]
+........................................................................ [ 11%]
+........................................................................ [ 14%]
+........................................................................ [ 17%]
+........................................................................ [ 20%]
+........................................................................ [ 23%]
+........................................................................ [ 26%]
+........................................................................ [ 29%]
+........................................................................ [ 32%]
+........................................................................ [ 35%]
+........................................................................ [ 38%]
+........................................................................ [ 41%]
+........................................................................ [ 44%]
+........................................................................ [ 47%]
+........................................................................ [ 50%]
+........................................................................ [ 53%]
+........................................................................ [ 56%]
+........................................................................ [ 59%]
+........................................................................ [ 62%]
+........................................................................ [ 65%]
+........................................................................ [ 68%]
+........................................................................ [ 70%]
+........................................................................ [ 73%]
+........................................................................ [ 76%]
+........................................................................ [ 79%]
+........................................................................ [ 82%]
+........................................................................ [ 85%]
+........................................................................ [ 88%]
+........................................................................ [ 91%]
+........................................................................ [ 94%]
+........................................................................ [ 97%]
+..........................................................               [100%]
+2434 passed in 3.18s
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python3.12
+rootdir: /app
+configfile: pyproject.toml
+collecting ... collected 12 items
+
+tests/test_feature.py::test_key_value_single_and_extra_separators PASSED [  8%]
+tests/test_feature.py::test_key_value_errors_missing_sep_and_empty_key PASSED [ 16%]
+tests/test_feature.py::test_key_value_custom_separator_and_metavar PASSED [ 25%]
+tests/test_feature.py::test_key_value_multiple_empty_returns_dict PASSED [ 33%]
+tests/test_feature.py::test_key_value_multiple_required_missing_raises PASSED [ 41%]
+tests/test_feature.py::test_key_value_duplicate_policies[error-2-Duplicate key 'env'] PASSED [ 50%]
+tests/test_feature.py::test_key_value_duplicate_policies[last-0-{'env': 'prod', 'region': 'us'}] PASSED [ 58%]
+tests/test_feature.py::test_key_value_duplicate_policies[first-0-{'env': 'dev', 'region': 'us'}] PASSED [ 66%]
+tests/test_feature.py::test_key_value_envvar_splitting_with_multiple PASSED [ 75%]
+tests/test_feature.py::test_key_value_default_mapping_passthrough PASSED [ 83%]
+tests/test_feature.py::test_key_value_constructor_and_info_dict PASSED   [ 91%]
+tests/test_feature.py::test_key_value_default_none_and_non_kv_coexistence PASSED [100%]
+
+==================================== PASSES ====================================
+----------------------- generated xml file: /tmp/f2p.xml -----------------------
+=========================== short test summary info ============================
+PASSED tests/test_feature.py::test_key_value_single_and_extra_separators
+PASSED tests/test_feature.py::test_key_value_errors_missing_sep_and_empty_key
+PASSED tests/test_feature.py::test_key_value_custom_separator_and_metavar
+PASSED tests/test_feature.py::test_key_value_multiple_empty_returns_dict
+PASSED tests/test_feature.py::test_key_value_multiple_required_missing_raises
+PASSED tests/test_feature.py::test_key_value_duplicate_policies[error-2-Duplicate key 'env']
+PASSED tests/test_feature.py::test_key_value_duplicate_policies[last-0-{'env': 'prod', 'region': 'us'}]
+PASSED tests/test_feature.py::test_key_value_duplicate_policies[first-0-{'env': 'dev', 'region': 'us'}]
+PASSED tests/test_feature.py::test_key_value_envvar_splitting_with_multiple
+PASSED tests/test_feature.py::test_key_value_default_mapping_passthrough
+PASSED tests/test_feature.py::test_key_value_constructor_and_info_dict
+PASSED tests/test_feature.py::test_key_value_default_none_and_non_kv_coexistence
+============================== 12 passed in 0.03s ==============================
+P2P_SUMMARY: total=2434 bad=0
+F2P_SUMMARY: total=12 passed=12 reward=1.0
+

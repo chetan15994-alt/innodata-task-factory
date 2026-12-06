@@ -1,0 +1,10 @@
+[
+  "tests/test_feature.py::test_duration_valid_strings",
+  "tests/test_feature.py::test_duration_rejects_invalid_strings",
+  "tests/test_feature.py::test_duration_bounds_inclusive_and_rejected",
+  "tests/test_feature.py::test_duration_constructor_validation",
+  "tests/test_feature.py::test_duration_timedelta_passthrough_and_negative_rejection",
+  "tests/test_feature.py::test_duration_default_passthrough_and_help_metavar",
+  "tests/test_feature.py::test_duration_envvar_and_multiple",
+  "tests/test_feature.py::test_duration_to_info_dict"
+]

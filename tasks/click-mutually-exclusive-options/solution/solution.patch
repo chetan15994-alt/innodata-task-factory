@@ -1,0 +1,154 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..ef0eeea 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -79,6 +79,60 @@ def _complete_visible_commands(
+                 yield name, command
+ 
+ 
++
++def _validate_command_exclusions(params: cabc.Sequence[Parameter]) -> None:
++    option_names = {
++        param.name for param in params if isinstance(param, Option) and param.name
++    }
++    for param in params:
++        if isinstance(param, Option) and param.exclusive_with:
++            for target in param.exclusive_with:
++                if target not in option_names:
++                    raise ValueError(
++                        f"Unknown option name {target!r} in 'exclusive_with'"
++                        f" for option {param.name!r}."
++                    )
++
++
++def _check_mutually_exclusive_options(
++    params: cabc.Sequence[Parameter], ctx: Context
++) -> None:
++    _validate_command_exclusions(params)
++    options_by_name: dict[str, Option] = {}
++    for param in params:
++        if isinstance(param, Option) and param.name and param.name not in options_by_name:
++            options_by_name[param.name] = param
++
++    seen_pairs: set[tuple[str, str]] = set()
++    for param in params:
++        if not isinstance(param, Option) or not param.exclusive_with or not param.name:
++            continue
++        for target_name in param.exclusive_with:
++            pair = (
++                (param.name, target_name)
++                if param.name <= target_name
++                else (target_name, param.name)
++            )
++            if pair in seen_pairs:
++                continue
++            seen_pairs.add(pair)
++
++            src_a = ctx.get_parameter_source(param.name)
++            src_b = ctx.get_parameter_source(target_name)
++            used_a = src_a is not None and src_a < ParameterSource.DEFAULT_MAP
++            used_b = src_b is not None and src_b < ParameterSource.DEFAULT_MAP
++            if used_a and used_b:
++                opt_b = options_by_name[target_name]
++                label_a = param.opts[0] if param.opts else param.name
++                label_b = opt_b.opts[0] if opt_b.opts else target_name
++                raise UsageError(
++                    _("Illegal usage: {opt_a} is mutually exclusive with {opt_b}.").format(
++                        opt_a=label_a, opt_b=label_b
++                    ),
++                    ctx=ctx,
++                )
++
++
+ def _check_nested_chain(
+     base_command: Group, cmd_name: str, cmd: Command, register: bool = False
+ ) -> None:
+@@ -1076,6 +1130,7 @@ class Command:
+         self.no_args_is_help = no_args_is_help
+         self.hidden = hidden
+         self.deprecated = deprecated
++        _validate_command_exclusions(self.params)
+ 
+     def to_info_dict(self, ctx: Context) -> dict[str, t.Any]:
+         return {
+@@ -1384,6 +1439,9 @@ class Command:
+             if value is UNSET:
+                 ctx.params[name] = None
+ 
++        if not ctx.resilient_parsing:
++            _check_mutually_exclusive_options(self.get_params(ctx), ctx)
++
+         if args and not ctx.allow_extra_args and not ctx.resilient_parsing:
+             ctx.fail(
+                 ngettext(
+@@ -2979,6 +3037,7 @@ class Option(Parameter):
+     show_default: bool | str | None
+     show_choices: bool
+     show_envvar: bool
++    exclusive_with: tuple[str, ...]
+ 
+     def __init__(
+         self,
+@@ -2999,6 +3058,7 @@ class Option(Parameter):
+         show_choices: bool = True,
+         show_envvar: bool = False,
+         deprecated: bool | str = False,
++        exclusive_with: cabc.Sequence[str] = (),
+         **attrs: t.Any,
+     ) -> None:
+         super().__init__(
+@@ -3053,6 +3113,11 @@ class Option(Parameter):
+         self.show_default = show_default
+         self.show_choices = show_choices
+         self.show_envvar = show_envvar
++        if isinstance(exclusive_with, str):
++            raise TypeError("'exclusive_with' must be a sequence of option names, not a string.")
++        self.exclusive_with = tuple(exclusive_with)
++        if self.name and self.name in self.exclusive_with:
++            raise ValueError(f"Option {self.name!r} cannot be mutually exclusive with itself.")
+ 
+         # Phase 5: validate. Raises on illegal kwarg combinations.
+         self._validate(prompt, deprecated)
+@@ -3413,6 +3478,13 @@ class Option(Parameter):
+             extra_items.append(extra["range"])
+         if "required" in extra:
+             extra_items.append(_(extra["required"]))
++        exclusive_labels = self._get_exclusive_help_labels(ctx)
++        if exclusive_labels:
++            extra_items.append(
++                _("mutually exclusive with: {opts}").format(
++                    opts=", ".join(exclusive_labels)
++                )
++            )
+ 
+         if extra_items:
+             extra_str = "; ".join(extra_items)
+@@ -3420,6 +3492,28 @@ class Option(Parameter):
+ 
+         return self.get_help_spec(ctx), help
+ 
++    def _get_exclusive_help_labels(self, ctx: Context) -> list[str]:
++        peers: dict[str, Option] = {}
++        cmd_params = ctx.command.params if ctx.command is not None else ()
++        options_by_name = {
++            p.name: p for p in cmd_params if isinstance(p, Option) and p.name
++        }
++        for target in self.exclusive_with:
++            if target in options_by_name:
++                peers[target] = options_by_name[target]
++        for p in cmd_params:
++            if (
++                isinstance(p, Option)
++                and p.name
++                and p.name != self.name
++                and self.name in p.exclusive_with
++                and p.name not in peers
++            ):
++                peers[p.name] = p
++        return [
++            (opt.opts[0] if opt.opts else name) for name, opt in peers.items()
++        ]
++
+     def get_help_extra(self, ctx: Context) -> types.OptionHelpExtra:
+         extra: types.OptionHelpExtra = {}
+ 

@@ -1,0 +1,105 @@
+[
+  {
+    "candidate": {
+      "id": "click-byte-size-param-type",
+      "title": "Add click.ByteSize parameter type",
+      "category": "param-type",
+      "user_story": "Tools configuring buffer sizes, quotas, or upload limits want to accept human-friendly sizes like '10MB' or '1.5GiB' and receive integer byte counts.",
+      "public_api_change": "click.ByteSize(min: int | None = None, max: int | None = None) -> ParamType[int]",
+      "api_symbols": [
+        "ByteSize"
+      ],
+      "behaviour_rules": [
+        "Support plain integer bytes plus SI (KB, MB, GB, TB) and IEC (KiB, MiB, GiB, TiB) suffixes.",
+        "Reject negative or unparseable sizes with BadParameter.",
+        "Enforce optional min/max byte bounds."
+      ],
+      "edge_cases": [
+        "Case-insensitive suffix matching",
+        "Fractional IEC values rounded or rejected if non-integer bytes"
+      ],
+      "files_likely_touched": [
+        "src/click/types.py",
+        "src/click/__init__.py"
+      ],
+      "why_not_upstream": "No ByteSize ParamType exists in click.types."
+    },
+    "not_selected_reason": "Duplicate category 'param-type'"
+  },
+  {
+    "candidate": {
+      "id": "click-requires-option",
+      "title": "Add requires option dependency constraint",
+      "category": "parameter-constraints",
+      "user_story": "Some CLI flags such as --tls-cert are only valid when another option like --tls is enabled, and should fail early with UsageError if used alone.",
+      "public_api_change": "click.Option(..., requires: cabc.Sequence[str] = ())",
+      "api_symbols": [
+        "requires"
+      ],
+      "behaviour_rules": [
+        "When an option with requires is provided on the CLI or envvar, verify every named dependency parameter was also provided.",
+        "Raise UsageError naming the missing required option."
+      ],
+      "edge_cases": [
+        "Dependency supplied via envvar",
+        "Option not provided -> dependencies not enforced"
+      ],
+      "files_likely_touched": [
+        "src/click/core.py"
+      ],
+      "why_not_upstream": "Click has no declarative option-to-option requirement constraint."
+    },
+    "not_selected_reason": "Duplicate category 'parameter-constraints'"
+  },
+  {
+    "candidate": {
+      "id": "click-context-timing",
+      "title": "Add execution timing hook on Context",
+      "category": "context/runtime",
+      "user_story": "CLI frameworks built on Click want built-in elapsed wall-time tracking per command invocation exposed on Context.",
+      "public_api_change": "Context.elapsed_seconds property and Command.timing: bool = False",
+      "api_symbols": [
+        "elapsed_seconds",
+        "timing"
+      ],
+      "behaviour_rules": [
+        "Record monotonic start and end timestamps around Command.invoke on Context.",
+        "Expose elapsed_seconds on Context and optionally emit summary timing on stderr."
+      ],
+      "edge_cases": [
+        "Aborted or failing command invocation",
+        "Nested group + subcommand timing"
+      ],
+      "files_likely_touched": [
+        "src/click/core.py"
+      ],
+      "why_not_upstream": "Click Context tracks invocation lifecycle without built-in timing."
+    },
+    "not_selected_reason": "Lower diversity score / backup candidate after top 5 filled"
+  },
+  {
+    "candidate": {
+      "id": "click-runner-env-prefix",
+      "title": "Add env_prefix convenience parameter to CliRunner",
+      "category": "testing-utilities",
+      "user_story": "Tests verifying auto_envvar_prefix behavior across many commands often repeat prefixed env dictionaries in every CliRunner.invoke call.",
+      "public_api_change": "CliRunner(..., default_env: cabc.Mapping[str, str] | None = None)",
+      "api_symbols": [
+        "default_env"
+      ],
+      "behaviour_rules": [
+        "Merge runner-level default_env beneath per-invoke env dictionaries.",
+        "Isolate runner environment mutations cleanly across invocations."
+      ],
+      "edge_cases": [
+        "Per-call env overriding default_env to None removes the key",
+        "Empty default_env mapping"
+      ],
+      "files_likely_touched": [
+        "src/click/testing.py"
+      ],
+      "why_not_upstream": "CliRunner only supports instance-wide env at init without explicit default_env layering."
+    },
+    "not_selected_reason": "Lower diversity score / backup candidate after top 5 filled"
+  }
+]

@@ -1,0 +1,457 @@
+{
+  "tasks_validated": 5,
+  "tasks_passed": 5,
+  "results": {
+    "click-command-aliases": {
+      "task_id": "click-command-aliases",
+      "image_tag": "harbor-task-click-command-aliases",
+      "passed": true,
+      "failed_gate": null,
+      "repair_rounds": 0,
+      "run_sec": 53.54,
+      "gates": {
+        "G1_build": {
+          "passed": true,
+          "build_sec": 0.06,
+          "lint_returncode": 0,
+          "lint_output": ""
+        },
+        "G2_nop": {
+          "passed": true,
+          "reward": 0.0,
+          "p2p": {
+            "total": 2434,
+            "bad": 0
+          },
+          "f2p": {
+            "total": 8,
+            "passed": 0,
+            "reward": 0.0
+          }
+        },
+        "G3_oracle": {
+          "passed": true,
+          "reward": 1.0,
+          "p2p": {
+            "total": 2434,
+            "bad": 0
+          },
+          "f2p": {
+            "total": 8,
+            "passed": 8,
+            "reward": 1.0
+          }
+        },
+        "G4_flakiness": {
+          "passed": true,
+          "runs": 3,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "G5_mutation": {
+          "passed": true,
+          "mutants_tested": 25,
+          "killed": 24,
+          "kill_rate": 0.96
+        },
+        "G6_instruction_leak": {
+          "passed": true,
+          "leaked_test_names": [],
+          "leaked_body_lines": []
+        }
+      }
+    },
+    "click-duration-param-type": {
+      "task_id": "click-duration-param-type",
+      "image_tag": "harbor-task-click-duration-param-type",
+      "passed": true,
+      "failed_gate": null,
+      "repair_rounds": 0,
+      "run_sec": 46.03,
+      "gates": {
+        "G1_build": {
+          "passed": true,
+          "build_sec": 0.06,
+          "lint_returncode": 0,
+          "lint_output": ""
+        },
+        "G2_nop": {
+          "passed": true,
+          "reward": 0.0,
+          "p2p": {
+            "total": 2434,
+            "bad": 0
+          },
+          "f2p": {
+            "total": 27,
+            "passed": 0,
+            "reward": 0.0
+          }
+        },
+        "G3_oracle": {
+          "passed": true,
+          "reward": 1.0,
+          "p2p": {
+            "total": 2434,
+            "bad": 0
+          },
+          "f2p": {
+            "total": 27,
+            "passed": 27,
+            "reward": 1.0
+          }
+        },
+        "G4_flakiness": {
+          "passed": true,
+          "runs": 3,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "G5_mutation": {
+          "passed": true,
+          "mutants_tested": 25,
+          "killed": 22,
+          "kill_rate": 0.88
+        },
+        "G6_instruction_leak": {
+          "passed": true,
+          "leaked_test_names": [],
+          "leaked_body_lines": []
+        }
+      }
+    },
+    "click-key-value-param-type": {
+      "task_id": "click-key-value-param-type",
+      "image_tag": "harbor-task-click-key-value-param-type",
+      "passed": true,
+      "failed_gate": null,
+      "repair_rounds": 0,
+      "run_sec": 48.5,
+      "gates": {
+        "G1_build": {
+          "passed": true,
+          "build_sec": 0.06,
+          "lint_returncode": 0,
+          "lint_output": ""
+        },
+        "G2_nop": {
+          "passed": true,
+          "reward": 0.0,
+          "p2p": {
+            "total": 2434,
+            "bad": 0
+          },
+          "f2p": {
+            "total": 12,
+            "passed": 0,
+            "reward": 0.0
+          }
+        },
+        "G3_oracle": {
+          "passed": true,
+          "reward": 1.0,
+          "p2p": {
+            "total": 2434,
+            "bad": 0
+          },
+          "f2p": {
+            "total": 12,
+            "passed": 12,
+            "reward": 1.0
+          }
+        },
+        "G4_flakiness": {
+          "passed": true,
+          "runs": 3,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "G5_mutation": {
+          "passed": true,
+          "mutants_tested": 25,
+          "killed": 24,
+          "kill_rate": 0.96
+        },
+        "G6_instruction_leak": {
+          "passed": true,
+          "leaked_test_names": [],
+          "leaked_body_lines": []
+        }
+      }
+    },
+    "click-mutually-exclusive-options": {
+      "task_id": "click-mutually-exclusive-options",
+      "image_tag": "harbor-task-click-mutually-exclusive-options",
+      "passed": true,
+      "failed_gate": null,
+      "repair_rounds": 0,
+      "run_sec": 50.45,
+      "gates": {
+        "G1_build": {
+          "passed": true,
+          "build_sec": 0.07,
+          "lint_returncode": 0,
+          "lint_output": ""
+        },
+        "G2_nop": {
+          "passed": true,
+          "reward": 0.0,
+          "p2p": {
+            "total": 2434,
+            "bad": 0
+          },
+          "f2p": {
+            "total": 7,
+            "passed": 0,
+            "reward": 0.0
+          }
+        },
+        "G3_oracle": {
+          "passed": true,
+          "reward": 1.0,
+          "p2p": {
+            "total": 2434,
+            "bad": 0
+          },
+          "f2p": {
+            "total": 7,
+            "passed": 7,
+            "reward": 1.0
+          }
+        },
+        "G4_flakiness": {
+          "passed": true,
+          "runs": 3,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "G5_mutation": {
+          "passed": true,
+          "mutants_tested": 25,
+          "killed": 24,
+          "kill_rate": 0.96
+        },
+        "G6_instruction_leak": {
+          "passed": true,
+          "leaked_test_names": [],
+          "leaked_body_lines": []
+        }
+      }
+    },
+    "click-option-help-sections": {
+      "task_id": "click-option-help-sections",
+      "image_tag": "harbor-task-click-option-help-sections",
+      "passed": true,
+      "failed_gate": null,
+      "repair_rounds": 0,
+      "run_sec": 46.31,
+      "gates": {
+        "G1_build": {
+          "passed": true,
+          "build_sec": 0.07,
+          "lint_returncode": 0,
+          "lint_output": ""
+        },
+        "G2_nop": {
+          "passed": true,
+          "reward": 0.0,
+          "p2p": {
+            "total": 2434,
+            "bad": 0
+          },
+          "f2p": {
+            "total": 8,
+            "passed": 0,
+            "reward": 0.0
+          }
+        },
+        "G3_oracle": {
+          "passed": true,
+          "reward": 1.0,
+          "p2p": {
+            "total": 2434,
+            "bad": 0
+          },
+          "f2p": {
+            "total": 8,
+            "passed": 8,
+            "reward": 1.0
+          }
+        },
+        "G4_flakiness": {
+          "passed": true,
+          "runs": 3,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "G5_mutation": {
+          "passed": true,
+          "mutants_tested": 13,
+          "killed": 13,
+          "kill_rate": 1.0
+        },
+        "G6_instruction_leak": {
+          "passed": true,
+          "leaked_test_names": [],
+          "leaked_body_lines": []
+        }
+      }
+    }
+  },
+  "variation": {
+    "tasks": [
+      {
+        "task_id": "click-command-aliases",
+        "category": "command-dispatch",
+        "primary_file": "src/click/core.py",
+        "all_files": [
+          "src/click/core.py",
+          "src/click/shell_completion.py"
+        ],
+        "public_symbols_added": [
+          "Command.aliases",
+          "Group.add_command"
+        ],
+        "error_types_raised": [
+          "TypeError",
+          "ValueError"
+        ],
+        "lines_added": 94,
+        "lines_removed": 6
+      },
+      {
+        "task_id": "click-duration-param-type",
+        "category": "param-type",
+        "primary_file": "src/click/types.py",
+        "all_files": [
+          "src/click/__init__.py",
+          "src/click/types.py"
+        ],
+        "public_symbols_added": [
+          "Duration",
+          "DurationInfoDict",
+          "click.Duration"
+        ],
+        "error_types_raised": [
+          "BadParameter",
+          "TypeError",
+          "ValueError"
+        ],
+        "lines_added": 131,
+        "lines_removed": 0
+      },
+      {
+        "task_id": "click-key-value-param-type",
+        "category": "value-aggregation",
+        "primary_file": "src/click/core.py",
+        "all_files": [
+          "src/click/__init__.py",
+          "src/click/core.py",
+          "src/click/types.py"
+        ],
+        "public_symbols_added": [
+          "KeyValue",
+          "KeyValueInfoDict",
+          "click.KeyValue"
+        ],
+        "error_types_raised": [
+          "BadParameter",
+          "ValueError"
+        ],
+        "lines_added": 121,
+        "lines_removed": 2
+      },
+      {
+        "task_id": "click-mutually-exclusive-options",
+        "category": "parameter-constraints",
+        "primary_file": "src/click/core.py",
+        "all_files": [
+          "src/click/core.py"
+        ],
+        "public_symbols_added": [
+          "Option.exclusive_with"
+        ],
+        "error_types_raised": [
+          "TypeError",
+          "UsageError",
+          "ValueError"
+        ],
+        "lines_added": 94,
+        "lines_removed": 0
+      },
+      {
+        "task_id": "click-option-help-sections",
+        "category": "help-rendering",
+        "primary_file": "src/click/core.py",
+        "all_files": [
+          "src/click/core.py",
+          "src/click/formatting.py"
+        ],
+        "public_symbols_added": [
+          "HelpFormatter.write_option_sections",
+          "Option.help_section"
+        ],
+        "error_types_raised": [
+          "ValueError"
+        ],
+        "lines_added": 24,
+        "lines_removed": 5
+      }
+    ],
+    "cross_task_grid": {
+      "click-command-aliases": {
+        "click-command-aliases": 1.0,
+        "click-duration-param-type": 0.0,
+        "click-key-value-param-type": 0.0,
+        "click-mutually-exclusive-options": 0.0,
+        "click-option-help-sections": 0.0
+      },
+      "click-duration-param-type": {
+        "click-command-aliases": 0.0,
+        "click-duration-param-type": 1.0,
+        "click-key-value-param-type": 0.0,
+        "click-mutually-exclusive-options": 0.0,
+        "click-option-help-sections": 0.0
+      },
+      "click-key-value-param-type": {
+        "click-command-aliases": 0.0,
+        "click-duration-param-type": 0.0,
+        "click-key-value-param-type": 1.0,
+        "click-mutually-exclusive-options": 0.0,
+        "click-option-help-sections": 0.0
+      },
+      "click-mutually-exclusive-options": {
+        "click-command-aliases": 0.0,
+        "click-duration-param-type": 0.0,
+        "click-key-value-param-type": 0.0,
+        "click-mutually-exclusive-options": 1.0,
+        "click-option-help-sections": 0.0
+      },
+      "click-option-help-sections": {
+        "click-command-aliases": 0.0,
+        "click-duration-param-type": 0.0,
+        "click-key-value-param-type": 0.0,
+        "click-mutually-exclusive-options": 0.0,
+        "click-option-help-sections": 1.0
+      }
+    },
+    "diagonal_all_one": true,
+    "off_diagonal_all_lt_one": true,
+    "passed": true
+  }
+}

@@ -1,0 +1,10 @@
+[
+  "tests/test_feature.py::test_command_aliases_invocation_and_info_name",
+  "tests/test_feature.py::test_add_command_with_aliases_and_help_rendering",
+  "tests/test_feature.py::test_nested_group_aliases",
+  "tests/test_feature.py::test_alias_collisions_raise_value_error",
+  "tests/test_feature.py::test_alias_validation_errors",
+  "tests/test_feature.py::test_alias_shell_completion_lists_primary_only_and_resolves_alias",
+  "tests/test_feature.py::test_hidden_aliased_command_excluded_from_help",
+  "tests/test_feature.py::test_alias_with_token_normalize_func"
+]

@@ -1,0 +1,191 @@
+{
+  "calls": 16,
+  "cache_hits": 16,
+  "live_calls": 0,
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "providers": [
+    "agent_fallback"
+  ],
+  "models": [
+    "antigravity-coding-agent"
+  ],
+  "entries": [
+    {
+      "stage": "propose",
+      "label": "propose_12_candidates",
+      "prompt_hash": "aaae74f09c1406e5a26c22834a45472b3ab2899c0d0ad4518293dab8aca82c48",
+      "provider": "agent_fallback",
+      "model": "antigravity-coding-agent",
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cached": true,
+      "latency_sec": 0.0
+    },
+    {
+      "stage": "build_instruction",
+      "label": "click-duration-param-type",
+      "prompt_hash": "5b2f885729040b38b58cda0ec5338bbc2e13195acc94be30d384ec23be0a90c8",
+      "provider": "agent_fallback",
+      "model": "antigravity-coding-agent",
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cached": true,
+      "latency_sec": 0.0
+    },
+    {
+      "stage": "build_solution",
+      "label": "click-duration-param-type",
+      "prompt_hash": "3db5cfecde5e02f347b43aa8b1253eecd866c86c074c811396b108a2a1dccdba",
+      "provider": "agent_fallback",
+      "model": "antigravity-coding-agent",
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cached": true,
+      "latency_sec": 0.0
+    },
+    {
+      "stage": "build_tests",
+      "label": "click-duration-param-type",
+      "prompt_hash": "3d76afe2d48e7e049ae90c98f4dd5f795ce7152d37ab8c8e134d075a51cd9e3d",
+      "provider": "agent_fallback",
+      "model": "antigravity-coding-agent",
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cached": true,
+      "latency_sec": 0.0
+    },
+    {
+      "stage": "build_instruction",
+      "label": "click-mutually-exclusive-options",
+      "prompt_hash": "90d5f06d7b6abfe1065e466565bfa13a7dc883b3f758c122a8030b5a38c2fcab",
+      "provider": "agent_fallback",
+      "model": "antigravity-coding-agent",
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cached": true,
+      "latency_sec": 0.0
+    },
+    {
+      "stage": "build_solution",
+      "label": "click-mutually-exclusive-options",
+      "prompt_hash": "05d25ea3325cf7d5566ec241d22d4026a17ad9d454618b4d5bd1ac3a6e31aa3a",
+      "provider": "agent_fallback",
+      "model": "antigravity-coding-agent",
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cached": true,
+      "latency_sec": 0.0
+    },
+    {
+      "stage": "build_tests",
+      "label": "click-mutually-exclusive-options",
+      "prompt_hash": "a651b18c9c616da83664ce95b4e588424f779d3a3f43111db0e7285724a84c54",
+      "provider": "agent_fallback",
+      "model": "antigravity-coding-agent",
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cached": true,
+      "latency_sec": 0.0
+    },
+    {
+      "stage": "build_instruction",
+      "label": "click-option-help-sections",
+      "prompt_hash": "10599b90a136ecb8034dbc7c84f893c90a582513577884beb2c3c7497f97febc",
+      "provider": "agent_fallback",
+      "model": "antigravity-coding-agent",
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cached": true,
+      "latency_sec": 0.0
+    },
+    {
+      "stage": "build_solution",
+      "label": "click-option-help-sections",
+      "prompt_hash": "5354f768d73016b75211f0ba4786a20892edbdc205ee83f062051a654f9807b8",
+      "provider": "agent_fallback",
+      "model": "antigravity-coding-agent",
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cached": true,
+      "latency_sec": 0.0
+    },
+    {
+      "stage": "build_tests",
+      "label": "click-option-help-sections",
+      "prompt_hash": "d15e35e14e22e5dc80a40af8ade076aa1ab86689f41dabe01db03cacbc41869e",
+      "provider": "agent_fallback",
+      "model": "antigravity-coding-agent",
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cached": true,
+      "latency_sec": 0.0
+    },
+    {
+      "stage": "build_instruction",
+      "label": "click-command-aliases",
+      "prompt_hash": "30a2e9bbe06c236489b70bb4224dba93f97e277f5cf6484a13ca3e8c9e83e320",
+      "provider": "agent_fallback",
+      "model": "antigravity-coding-agent",
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cached": true,
+      "latency_sec": 0.0
+    },
+    {
+      "stage": "build_solution",
+      "label": "click-command-aliases",
+      "prompt_hash": "9339ca727ed34135af44eec0ab60682e40e67a4a3ba43e6f438f5fdd308b35e3",
+      "provider": "agent_fallback",
+      "model": "antigravity-coding-agent",
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cached": true,
+      "latency_sec": 0.0
+    },
+    {
+      "stage": "build_tests",
+      "label": "click-command-aliases",
+      "prompt_hash": "4464bf2cac62d46362c797869f88a3af653eda9a8552769a76af487728f43e2f",
+      "provider": "agent_fallback",
+      "model": "antigravity-coding-agent",
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cached": true,
+      "latency_sec": 0.0
+    },
+    {
+      "stage": "build_instruction",
+      "label": "click-key-value-param-type",
+      "prompt_hash": "5330c738f140a07d86fa46f2dad879091579723942fdab2197982ed8e5041e59",
+      "provider": "agent_fallback",
+      "model": "antigravity-coding-agent",
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cached": true,
+      "latency_sec": 0.0
+    },
+    {
+      "stage": "build_solution",
+      "label": "click-key-value-param-type",
+      "prompt_hash": "2da105e6944a0fc6d9fcc369a0bd28bcd0244d3bca73558bd1790f2428eb9ad7",
+      "provider": "agent_fallback",
+      "model": "antigravity-coding-agent",
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cached": true,
+      "latency_sec": 0.0
+    },
+    {
+      "stage": "build_tests",
+      "label": "click-key-value-param-type",
+      "prompt_hash": "4d17b59d30ca8a3b5b0f9f6e6f467a1799ac1768ee0214e32e61f1b11e0668a2",
+      "provider": "agent_fallback",
+      "model": "antigravity-coding-agent",
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cached": true,
+      "latency_sec": 0.0
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "id": "click-choice-aliases",
+  "stage": "select",
+  "title": "Add alias mapping to Choice",
+  "category": "value-aggregation",
+  "reasons": [
+    "Symbol click.Choice already exported at base_commit",
+    "Upstream symbol collision at HEAD: HEAD:src/click/types.py:342:class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):"
+  ],
+  "candidate": {
+    "id": "click-choice-aliases",
+    "title": "Add alias mapping to Choice",
+    "category": "value-aggregation",
+    "user_story": "CLI options accepting format names like 'yaml' or 'markdown' often want short user aliases like 'yml' or 'md' normalized to canonical choice values.",
+    "public_api_change": "click.Choice(choices, case_sensitive=True, aliases: cabc.Mapping[str, str] | None = None)",
+    "api_symbols": [
+      "Choice"
+    ],
+    "behaviour_rules": [
+      "Normalize alias inputs to their canonical choice target while validating every alias target exists in choices.",
+      "Show canonical choices in --help metavar."
+    ],
+    "edge_cases": [
+      "case_sensitive=False interaction with aliases",
+      "Alias targeting unknown choice raises ValueError"
+    ],
+    "files_likely_touched": [
+      "src/click/types.py"
+    ],
+    "why_not_upstream": "Choice currently supports only exact canonical choices."
+  }
+}

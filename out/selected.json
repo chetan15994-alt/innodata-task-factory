@@ -1,0 +1,143 @@
+[
+  {
+    "id": "click-duration-param-type",
+    "title": "Add click.Duration parameter type",
+    "category": "param-type",
+    "user_story": "CLI developers often need timeout, TTL, or interval options parsed from human-readable duration strings like '1h30m' or '90s' directly into datetime.timedelta objects with optional min/max bounds.",
+    "public_api_change": "click.Duration(min: timedelta | None = None, max: timedelta | None = None) -> ParamType[timedelta]",
+    "api_symbols": [
+      "Duration"
+    ],
+    "behaviour_rules": [
+      "Parse integer or float plain seconds strings such as '45' or '1.5' into datetime.timedelta.",
+      "Parse suffixed tokens using units 'd' (days), 'h' (hours), 'm' (minutes), 's' (seconds), supporting combined descending unit tokens like '1d2h30m15s' without spaces or duplicates.",
+      "Reject empty strings, whitespace-only strings, negative values, out-of-order units, duplicate units, and unknown unit suffixes by calling self.fail(...) with a clear BadParameter message.",
+      "Pass through existing datetime.timedelta instances (subject to min/max checks); reject negative timedeltas.",
+      "Enforce optional min and max datetime.timedelta bounds inclusive, raising BadParameter if outside range.",
+      "Expose class attribute name = 'duration' so --help displays metavar DURATION."
+    ],
+    "edge_cases": [
+      "timedelta(0) when min is None vs min=timedelta(seconds=5)",
+      "Combined fractional final unit like '1m30.5s' vs invalid '1.5m30s'",
+      "Leading/trailing whitespace or case sensitivity ('1H30M' vs '1h30m')",
+      "Default value passed as datetime.timedelta object"
+    ],
+    "files_likely_touched": [
+      "src/click/types.py",
+      "src/click/__init__.py"
+    ],
+    "why_not_upstream": "Click provides DateTime for timestamps and IntRange/FloatRange for numbers, but has no Duration ParamType producing datetime.timedelta."
+  },
+  {
+    "id": "click-mutually-exclusive-options",
+    "title": "Add mutually exclusive option constraints",
+    "category": "parameter-constraints",
+    "user_story": "CLI authors frequently need options like --json and --yaml or --quiet and --verbose to be mutually exclusive without writing repetitive manual checks in every command callback.",
+    "public_api_change": "click.Option(..., exclusive_with: cabc.Sequence[str] = ())",
+    "api_symbols": [
+      "exclusive_with"
+    ],
+    "behaviour_rules": [
+      "Accept exclusive_with as a sequence of parameter names (defaults to empty tuple) on Option.",
+      "Treat exclusion symmetrically at parse time even if exclusive_with is declared on only one of the two options.",
+      "Count an option as used only when its ParameterSource is COMMANDLINE or ENVIRONMENT (defaults and default_map entries do not trigger conflicts unless supplied on CLI or envvar).",
+      "Raise click.UsageError naming both conflicting options by their primary CLI option string (e.g. '--json' and '--yaml') when both are supplied.",
+      "Append an exclusion note to the option's help text in --help (e.g. '[mutually exclusive with: --yaml]')."
+    ],
+    "edge_cases": [
+      "One option supplied via CLI flag and the conflicting one supplied via envvar",
+      "Both options have default values and neither is explicitly passed",
+      "Unknown parameter name in exclusive_with raises ValueError or clear configuration error when validated",
+      "Flag option with secondary --no-flag passed vs not passed"
+    ],
+    "files_likely_touched": [
+      "src/click/core.py"
+    ],
+    "why_not_upstream": "Click has no built-in parameter exclusivity parameter on Option or Parameter."
+  },
+  {
+    "id": "click-option-help-sections",
+    "title": "Add option help sections grouping",
+    "category": "help-rendering",
+    "user_story": "Large CLI commands with dozens of options need logical grouping under named sections such as 'Network options' or 'Output options' in --help instead of one long flat 'Options:' block.",
+    "public_api_change": "click.Option(..., help_section: str | None = None)",
+    "api_symbols": [
+      "help_section"
+    ],
+    "behaviour_rules": [
+      "Accept help_section: str | None = None on Option (and @click.option via **attrs).",
+      "Render options that specify help_section under a HelpFormatter section heading matching that string.",
+      "Preserve section order by first declaration appearance among visible options; options with help_section=None are grouped under the standard 'Options' section in their first-appearance position (or when no custom sections exist, identical to existing output).",
+      "Skip hidden=True options so an empty section with only hidden options does not render a heading.",
+      "Work identically on both Command and Group (before the Commands section)."
+    ],
+    "edge_cases": [
+      "All visible options belong to custom sections (no default 'Options' heading emitted, except --help if placed there)",
+      "Hidden option is the only member of a section",
+      "Mix of default options and multiple named sections interleaved in declaration order",
+      "Empty string help_section treated as invalid or default Options section"
+    ],
+    "files_likely_touched": [
+      "src/click/core.py",
+      "src/click/formatting.py"
+    ],
+    "why_not_upstream": "Click's Command.format_options writes every visible option under a single hardcoded 'Options' section."
+  },
+  {
+    "id": "click-command-aliases",
+    "title": "Add command aliases to Group",
+    "category": "command-dispatch",
+    "user_story": "CLI tools like git or docker let users invoke commands via short aliases such as 'rm' or 'del' for 'remove' while keeping unified help and documentation.",
+    "public_api_change": "Group.add_command(cmd, name=None, *, aliases: cabc.Sequence[str] | None = None) and @group.command(..., aliases=...)",
+    "api_symbols": [
+      "aliases"
+    ],
+    "behaviour_rules": [
+      "Accept aliases on Command/Group decorators and Group.add_command, storing canonical alias mappings on the Group.",
+      "Raise ValueError at registration/definition time if an alias collides with an existing command name, another registered alias, or the command's own primary name.",
+      "Resolve any registered alias in Group.get_command / resolve_command and invoke the target command, setting ctx.info_name to the exact alias string the user typed.",
+      "Render aliases next to the primary command name in Group.format_commands help output as '<name> (<alias1>, <alias2>)' while leaving commands without aliases unchanged.",
+      "Support aliases inside nested groups and keep Group.shell_complete yielding only primary command names (not duplicate alias completions)."
+    ],
+    "edge_cases": [
+      "Duplicate aliases within the same command's aliases list",
+      "Alias colliding with a command registered later (raises ValueError on add_command)",
+      "Hidden command with aliases remains hidden in --help and shell completion",
+      "token_normalize_func interaction when resolving aliases"
+    ],
+    "files_likely_touched": [
+      "src/click/core.py",
+      "src/click/shell_completion.py"
+    ],
+    "why_not_upstream": "Click Group stores a flat dict of name -> Command and has no built-in alias registry or help formatting for aliases."
+  },
+  {
+    "id": "click-key-value-param-type",
+    "title": "Add click.KeyValue parameter type",
+    "category": "value-aggregation",
+    "user_story": "Users passing repeated key-value pairs like '-m env=prod -m region=us-east' currently receive a tuple of strings and must manually split and merge them into a dictionary.",
+    "public_api_change": "click.KeyValue(separator: str = '=', on_duplicate: Literal['error', 'last', 'first'] = 'error') -> ParamType[dict[str, str]]",
+    "api_symbols": [
+      "KeyValue"
+    ],
+    "behaviour_rules": [
+      "Accept separator (non-empty str, default '=') and on_duplicate ('error', 'last', or 'first', default 'error'); validate constructor arguments with ValueError.",
+      "Parse a single 'KEY=VALUE' string into a single-entry dict {key: value}, allowing separator characters inside VALUE after the first split.",
+      "Reject values missing the separator or having an empty key (e.g. '=val') via self.fail(...) raising BadParameter.",
+      "When used with multiple=True on Option/Argument, aggregate all supplied pairs into a single merged dict (returning {} if unset with multiple=True) and enforce on_duplicate across entries.",
+      "Support envvar splitting when multiple=True so whitespace-separated envvar tokens merge into a dict honoring on_duplicate."
+    ],
+    "edge_cases": [
+      "Value containing multiple separators like 'url=https://a.example?x=1&y=2'",
+      "Empty value after separator like 'flag=' is valid and maps 'flag' -> ''",
+      "on_duplicate='error' raising BadParameter naming the duplicate key",
+      "Already-parsed dict passed as default value"
+    ],
+    "files_likely_touched": [
+      "src/click/types.py",
+      "src/click/core.py",
+      "src/click/__init__.py"
+    ],
+    "why_not_upstream": "Click has Tuple for positional multi-type values, but no KeyValue ParamType or dict aggregation for multiple=True."
+  }
+]

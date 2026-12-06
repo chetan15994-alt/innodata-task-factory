@@ -1,0 +1,143 @@
+{
+  "task_id": "click-option-help-sections",
+  "total_candidates_generated": 13,
+  "mutants_tested": 13,
+  "killed": 13,
+  "survived": 0,
+  "kill_rate": 1.0,
+  "threshold": 0.8,
+  "passed": true,
+  "survivors": [],
+  "mutants": [
+    {
+      "id": "M01",
+      "operator": "delete_branch",
+      "file_path": "src/click/core.py",
+      "line": 1302,
+      "description": "Line 1302: replace if-body with pass",
+      "killed": true,
+      "exit_code": 1,
+      "summary": "1 failed in 0.02s"
+    },
+    {
+      "id": "M02",
+      "operator": "negate_if",
+      "file_path": "src/click/core.py",
+      "line": 1302,
+      "description": "Line 1302: negate condition `if rv is not None and (not isinstance(param, Argument))`",
+      "killed": true,
+      "exit_code": 1,
+      "summary": "1 failed in 0.02s"
+    },
+    {
+      "id": "M03",
+      "operator": "bool_swap",
+      "file_path": "src/click/core.py",
+      "line": 1303,
+      "description": "Line 1303: swap Or -> And",
+      "killed": true,
+      "exit_code": 1,
+      "summary": "1 failed in 0.02s"
+    },
+    {
+      "id": "M04",
+      "operator": "delete_branch",
+      "file_path": "src/click/core.py",
+      "line": 1306,
+      "description": "Line 1306: replace if-body with pass",
+      "killed": true,
+      "exit_code": 1,
+      "summary": "1 failed in 0.02s"
+    },
+    {
+      "id": "M05",
+      "operator": "negate_if",
+      "file_path": "src/click/core.py",
+      "line": 1306,
+      "description": "Line 1306: negate condition `if sections`",
+      "killed": true,
+      "exit_code": 1,
+      "summary": "1 failed in 0.01s"
+    },
+    {
+      "id": "M06",
+      "operator": "cmp_flip",
+      "file_path": "src/click/core.py",
+      "line": 3059,
+      "description": "Line 3059: flip IsNot -> Is",
+      "killed": true,
+      "exit_code": 1,
+      "summary": "1 failed in 0.04s"
+    },
+    {
+      "id": "M07",
+      "operator": "delete_branch",
+      "file_path": "src/click/core.py",
+      "line": 3059,
+      "description": "Line 3059: replace if-body with pass",
+      "killed": true,
+      "exit_code": 1,
+      "summary": "1 failed, 5 passed in 0.02s"
+    },
+    {
+      "id": "M08",
+      "operator": "negate_if",
+      "file_path": "src/click/core.py",
+      "line": 3059,
+      "description": "Line 3059: negate condition `if help_section is not None`",
+      "killed": true,
+      "exit_code": 1,
+      "summary": "1 failed in 0.04s"
+    },
+    {
+      "id": "M09",
+      "operator": "bool_swap",
+      "file_path": "src/click/core.py",
+      "line": 3060,
+      "description": "Line 3060: swap Or -> And",
+      "killed": true,
+      "exit_code": 1,
+      "summary": "1 failed, 5 passed in 0.02s"
+    },
+    {
+      "id": "M10",
+      "operator": "delete_branch",
+      "file_path": "src/click/core.py",
+      "line": 3060,
+      "description": "Line 3060: replace if-body with pass",
+      "killed": true,
+      "exit_code": 1,
+      "summary": "1 failed, 5 passed in 0.02s"
+    },
+    {
+      "id": "M11",
+      "operator": "negate_if",
+      "file_path": "src/click/core.py",
+      "line": 3060,
+      "description": "Line 3060: negate condition `if not isinstance(help_section, str) or not help_section.strip()`",
+      "killed": true,
+      "exit_code": 1,
+      "summary": "1 failed in 0.04s"
+    },
+    {
+      "id": "M12",
+      "operator": "delete_branch",
+      "file_path": "src/click/formatting.py",
+      "line": 305,
+      "description": "Line 305: replace if-body with pass",
+      "killed": true,
+      "exit_code": 1,
+      "summary": "1 failed in 0.02s"
+    },
+    {
+      "id": "M13",
+      "operator": "negate_if",
+      "file_path": "src/click/formatting.py",
+      "line": 305,
+      "description": "Line 305: negate condition `if row_list`",
+      "killed": true,
+      "exit_code": 1,
+      "summary": "1 failed in 0.02s"
+    }
+  ]
+}

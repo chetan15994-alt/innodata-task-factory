@@ -1,0 +1,596 @@
+$ harbor run -p tasks/click-option-help-sections -a nop -k 1 -o out/runs/click-option-help-sections/nop --no-delete -y
+  1/1 Mean: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:10 0:00:00
+adhoc • nop
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│      1 │          0 │ 0.000 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 0.0    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 10s
+Results written to 
+/Users/akkic/Documents/GenAI_Projects/innodata_hackathon/out/runs/click-option-h
+elp-sections/nop/2026-12-06__17-15-21/result.json
+Inspect results by running `harbor view 
+/Users/akkic/Documents/GenAI_Projects/innodata_hackathon/out/runs/click-option-h
+elp-sections/nop`
+Share results by running `harbor upload 
+/Users/akkic/Documents/GenAI_Projects/innodata_hackathon/out/runs/click-option-h
+elp-sections/nop/2026-12-06__17-15-21`
+
+
+
+--- nop verifier stdout ---
+........................................................................ [  2%]
+........................................................................ [  5%]
+........................................................................ [  8%]
+........................................................................ [ 11%]
+........................................................................ [ 14%]
+........................................................................ [ 17%]
+........................................................................ [ 20%]
+........................................................................ [ 23%]
+........................................................................ [ 26%]
+........................................................................ [ 29%]
+........................................................................ [ 32%]
+........................................................................ [ 35%]
+........................................................................ [ 38%]
+........................................................................ [ 41%]
+........................................................................ [ 44%]
+........................................................................ [ 47%]
+........................................................................ [ 50%]
+........................................................................ [ 53%]
+........................................................................ [ 56%]
+........................................................................ [ 59%]
+........................................................................ [ 62%]
+........................................................................ [ 65%]
+........................................................................ [ 68%]
+........................................................................ [ 70%]
+........................................................................ [ 73%]
+........................................................................ [ 76%]
+........................................................................ [ 79%]
+........................................................................ [ 82%]
+........................................................................ [ 85%]
+........................................................................ [ 88%]
+........................................................................ [ 91%]
+........................................................................ [ 94%]
+........................................................................ [ 97%]
+..........................................................               [100%]
+2434 passed in 3.60s
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python3.12
+rootdir: /app
+configfile: pyproject.toml
+collecting ... collected 8 items
+
+tests/test_feature.py::test_help_sections_ordering_and_grouping FAILED   [ 12%]
+tests/test_feature.py::test_help_sections_all_custom_omits_default_options_when_no_help FAILED [ 25%]
+tests/test_feature.py::test_help_sections_hidden_only_section_is_omitted FAILED [ 37%]
+tests/test_feature.py::test_help_sections_hidden_and_visible_in_same_section FAILED [ 50%]
+tests/test_feature.py::test_help_sections_works_on_group_before_commands FAILED [ 62%]
+tests/test_feature.py::test_help_sections_invalid_values_raise FAILED    [ 75%]
+tests/test_feature.py::test_help_sections_default_none_matches_standard_help FAILED [ 87%]
+tests/test_feature.py::test_help_formatter_write_option_sections_direct FAILED [100%]
+
+=================================== FAILURES ===================================
+___________________ test_help_sections_ordering_and_grouping ___________________
+
+    def test_help_sections_ordering_and_grouping():
+        runner = CliRunner()
+    
+        @click.command()
+        @click.option("--host", help="Server host.", help_section="Network")
+        @click.option("--verbose", is_flag=True, help="Verbose logging.")
+        @click.option("--format", "fmt", help="Output format.", help_section="Output")
+>       @click.option("--port", type=int, help="Server port.", help_section="Network")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature.py:14: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xffff8f7f0950>
+param_decls = ('--port',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = <class 'int'>, help = 'Server port.'
+hidden = False, show_choices = True, show_envvar = False, deprecated = False
+attrs = {'help_section': 'Network'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_section'
+
+src/click/core.py:3004: TypeError
+_______ test_help_sections_all_custom_omits_default_options_when_no_help _______
+
+    def test_help_sections_all_custom_omits_default_options_when_no_help():
+        @click.command(add_help_option=False)
+        @click.option("--host", help="Host.", help_section="Network")
+>       @click.option("--format", "fmt", help="Format.", help_section="Output")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature.py:38: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xffff8f7f2bd0>
+param_decls = ('--format', 'fmt'), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = 'Format.', hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'help_section': 'Output'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_section'
+
+src/click/core.py:3004: TypeError
+______________ test_help_sections_hidden_only_section_is_omitted _______________
+
+    def test_help_sections_hidden_only_section_is_omitted():
+        runner = CliRunner()
+    
+        @click.command()
+        @click.option("--secret", hidden=True, help_section="Internal")
+>       @click.option("--port", type=int, help="Port.", help_section="Network")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature.py:54: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xffff8f812360>
+param_decls = ('--port',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = <class 'int'>, help = 'Port.', hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'help_section': 'Network'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_section'
+
+src/click/core.py:3004: TypeError
+____________ test_help_sections_hidden_and_visible_in_same_section _____________
+
+    def test_help_sections_hidden_and_visible_in_same_section():
+        runner = CliRunner()
+    
+        @click.command()
+        @click.option("--internal-host", hidden=True, help_section="Network")
+>       @click.option("--host", help="Public host.", help_section="Network")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature.py:69: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xffff8f813800>
+param_decls = ('--host',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = 'Public host.', hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'help_section': 'Network'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_section'
+
+src/click/core.py:3004: TypeError
+______________ test_help_sections_works_on_group_before_commands _______________
+
+    def test_help_sections_works_on_group_before_commands():
+        runner = CliRunner()
+    
+        @click.group()
+>       @click.option("--endpoint", help="API endpoint.", help_section="Connection")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature.py:84: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xffff8f7f2b40>
+param_decls = ('--endpoint',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = 'API endpoint.', hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'help_section': 'Connection'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_section'
+
+src/click/core.py:3004: TypeError
+___________________ test_help_sections_invalid_values_raise ____________________
+
+    def test_help_sections_invalid_values_raise():
+        with pytest.raises(ValueError, match="non-empty"):
+>           click.Option(["--a"], help_section="")
+
+tests/test_feature.py:101: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xffff8fab9370>
+param_decls = ['--a'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'help_section': ''}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_section'
+
+src/click/core.py:3004: TypeError
+____________ test_help_sections_default_none_matches_standard_help _____________
+
+    def test_help_sections_default_none_matches_standard_help():
+        runner = CliRunner()
+    
+        @click.command()
+        @click.option("--alpha", help="Alpha opt.")
+>       @click.option("--beta", help="Beta opt.", help_section=None)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature.py:113: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xffff8f811940>
+param_decls = ('--beta',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = 'Beta opt.', hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'help_section': None}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_section'
+
+src/click/core.py:3004: TypeError
+_______________ test_help_formatter_write_option_sections_direct _______________
+
+    def test_help_formatter_write_option_sections_direct():
+        fmt = click.HelpFormatter(width=60)
+>       fmt.write_option_sections(
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+            {
+                "Network": [("--host TEXT", "Host name.")],
+                "Empty": [],
+                "Auth": [("--token TEXT", "API token.")],
+            }
+        )
+E       AttributeError: 'HelpFormatter' object has no attribute 'write_option_sections'
+
+tests/test_feature.py:129: AttributeError
+----------------------- generated xml file: /tmp/f2p.xml -----------------------
+=========================== short test summary info ============================
+FAILED tests/test_feature.py::test_help_sections_ordering_and_grouping - Type...
+FAILED tests/test_feature.py::test_help_sections_all_custom_omits_default_options_when_no_help
+FAILED tests/test_feature.py::test_help_sections_hidden_only_section_is_omitted
+FAILED tests/test_feature.py::test_help_sections_hidden_and_visible_in_same_section
+FAILED tests/test_feature.py::test_help_sections_works_on_group_before_commands
+FAILED tests/test_feature.py::test_help_sections_invalid_values_raise - TypeE...
+FAILED tests/test_feature.py::test_help_sections_default_none_matches_standard_help
+FAILED tests/test_feature.py::test_help_formatter_write_option_sections_direct
+============================== 8 failed in 0.24s ===============================
+P2P_SUMMARY: total=2434 bad=0
+F2P_SUMMARY: total=8 passed=0 reward=0.0
+
+
+$ harbor run -p tasks/click-option-help-sections -a oracle -k 1 -o out/runs/click-option-help-sections/oracle --no-delete -y
+  1/1 Mean: 1.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:09 0:00:00
+adhoc • oracle
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│      1 │          0 │ 1.000 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 1.0    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 9s
+Results written to 
+/Users/akkic/Documents/GenAI_Projects/innodata_hackathon/out/runs/click-option-h
+elp-sections/oracle/2026-12-06__17-15-35/result.json
+Inspect results by running `harbor view 
+/Users/akkic/Documents/GenAI_Projects/innodata_hackathon/out/runs/click-option-h
+elp-sections/oracle`
+Share results by running `harbor upload 
+/Users/akkic/Documents/GenAI_Projects/innodata_hackathon/out/runs/click-option-h
+elp-sections/oracle/2026-12-06__17-15-35`
+
+
+
+--- oracle verifier stdout ---
+........................................................................ [  2%]
+........................................................................ [  5%]
+........................................................................ [  8%]
+........................................................................ [ 11%]
+........................................................................ [ 14%]
+........................................................................ [ 17%]
+........................................................................ [ 20%]
+........................................................................ [ 23%]
+........................................................................ [ 26%]
+........................................................................ [ 29%]
+........................................................................ [ 32%]
+........................................................................ [ 35%]
+........................................................................ [ 38%]
+........................................................................ [ 41%]
+........................................................................ [ 44%]
+........................................................................ [ 47%]
+........................................................................ [ 50%]
+........................................................................ [ 53%]
+........................................................................ [ 56%]
+........................................................................ [ 59%]
+........................................................................ [ 62%]
+........................................................................ [ 65%]
+........................................................................ [ 68%]
+........................................................................ [ 70%]
+........................................................................ [ 73%]
+........................................................................ [ 76%]
+........................................................................ [ 79%]
+........................................................................ [ 82%]
+........................................................................ [ 85%]
+........................................................................ [ 88%]
+........................................................................ [ 91%]
+........................................................................ [ 94%]
+........................................................................ [ 97%]
+..........................................................               [100%]
+2434 passed in 3.29s
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python3.12
+rootdir: /app
+configfile: pyproject.toml
+collecting ... collected 8 items
+
+tests/test_feature.py::test_help_sections_ordering_and_grouping PASSED   [ 12%]
+tests/test_feature.py::test_help_sections_all_custom_omits_default_options_when_no_help PASSED [ 25%]
+tests/test_feature.py::test_help_sections_hidden_only_section_is_omitted PASSED [ 37%]
+tests/test_feature.py::test_help_sections_hidden_and_visible_in_same_section PASSED [ 50%]
+tests/test_feature.py::test_help_sections_works_on_group_before_commands PASSED [ 62%]
+tests/test_feature.py::test_help_sections_invalid_values_raise PASSED    [ 75%]
+tests/test_feature.py::test_help_sections_default_none_matches_standard_help PASSED [ 87%]
+tests/test_feature.py::test_help_formatter_write_option_sections_direct PASSED [100%]
+
+==================================== PASSES ====================================
+----------------------- generated xml file: /tmp/f2p.xml -----------------------
+=========================== short test summary info ============================
+PASSED tests/test_feature.py::test_help_sections_ordering_and_grouping
+PASSED tests/test_feature.py::test_help_sections_all_custom_omits_default_options_when_no_help
+PASSED tests/test_feature.py::test_help_sections_hidden_only_section_is_omitted
+PASSED tests/test_feature.py::test_help_sections_hidden_and_visible_in_same_section
+PASSED tests/test_feature.py::test_help_sections_works_on_group_before_commands
+PASSED tests/test_feature.py::test_help_sections_invalid_values_raise
+PASSED tests/test_feature.py::test_help_sections_default_none_matches_standard_help
+PASSED tests/test_feature.py::test_help_formatter_write_option_sections_direct
+============================== 8 passed in 0.02s ===============================
+P2P_SUMMARY: total=2434 bad=0
+F2P_SUMMARY: total=8 passed=8 reward=1.0
+

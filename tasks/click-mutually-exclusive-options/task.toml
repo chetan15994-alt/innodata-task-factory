@@ -1,0 +1,31 @@
+schema_version = "1.4"
+
+[task]
+name = "chetan15994-alt/click-mutually-exclusive-options"
+version = "1.0.0"
+description = "Add mutually exclusive option constraints"
+
+[metadata]
+name = "click-mutually-exclusive-options"
+repo = "https://github.com/pallets/click.git"
+base_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+base_tag = "8.5.1"
+language = "python"
+license = "BSD-3-Clause"
+category = "parameter-constraints"
+difficulty = "medium"
+generator = "innodata-task-factory/1.0.0"
+
+[metadata.harbor.lint]
+ignore = ["shared-verifier"]
+
+[verifier]
+timeout_sec = 600.0
+environment_mode = "shared"
+
+[agent]
+timeout_sec = 1800.0
+
+[environment]
+build_timeout_sec = 600.0
+workdir = "/app"

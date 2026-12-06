@@ -1,0 +1,294 @@
+{
+  "task_id": "click-duration-param-type",
+  "total_candidates_generated": 74,
+  "mutants_tested": 25,
+  "killed": 22,
+  "survived": 3,
+  "kill_rate": 0.88,
+  "threshold": 0.8,
+  "passed": true,
+  "survivors": [
+    {
+      "id": "M13",
+      "operator": "bool_swap",
+      "file_path": "src/click/types.py",
+      "line": 577,
+      "description": "Line 577: swap Or -> And",
+      "killed": false,
+      "exit_code": 0,
+      "summary": "27 passed in 0.02s"
+    },
+    {
+      "id": "M14",
+      "operator": "cmp_flip",
+      "file_path": "src/click/types.py",
+      "line": 626,
+      "description": "Line 626: flip Lt -> LtE",
+      "killed": false,
+      "exit_code": 0,
+      "summary": "27 passed in 0.02s"
+    },
+    {
+      "id": "M22",
+      "operator": "delete_branch",
+      "file_path": "src/click/types.py",
+      "line": 556,
+      "description": "Line 556: replace if-body with pass",
+      "killed": false,
+      "exit_code": 0,
+      "summary": "27 passed in 0.02s"
+    }
+  ],
+  "mutants": [
+    {
+      "id": "M01",
+      "operator": "bool_swap",
+      "file_path": "src/click/types.py",
+      "line": 558,
+      "description": "Line 558: swap And -> Or",
+      "killed": true,
+      "exit_code": 1,
+      "summary": "1 failed in 0.04s"
+    },
+    {
+      "id": "M02",
+      "operator": "cmp_flip",
+      "file_path": "src/click/types.py",
+      "line": 626,
+      "description": "Line 626: flip IsNot -> Is",
+      "killed": true,
+      "exit_code": 1,
+      "summary": "1 failed in 0.02s"
+    },
+    {
+      "id": "M03",
+      "operator": "const_tweak",
+      "file_path": "src/click/types.py",
+      "line": 592,
+      "description": "Line 592: constant 1 -> 2",
+      "killed": true,
+      "exit_code": 1,
+      "summary": "1 failed, 2 passed in 0.02s"
+    },
+    {
+      "id": "M04",
+      "operator": "delete_branch",
+      "file_path": "src/click/types.py",
+      "line": 594,
+      "description": "Line 594: replace if-body with pass",
+      "killed": true,
+      "exit_code": 1,
+      "summary": "1 failed, 15 passed in 0.03s"
+    },
+    {
+      "id": "M05",
+      "operator": "negate_if",
+      "file_path": "src/click/types.py",
+      "line": 608,
+      "description": "Line 608: negate condition `if isinstance(value, str)`",
+      "killed": true,
+      "exit_code": 1,
+      "summary": "1 failed in 0.02s"
+    },
+    {
+      "id": "M06",
+      "operator": "return_none",
+      "file_path": "src/click/types.py",
+      "line": 601,
+      "description": "Line 601: replace return value with None",
+      "killed": true,
+      "exit_code": 1,
+      "summary": "1 failed, 2 passed in 0.02s"
+    },
+    {
+      "id": "M07",
+      "operator": "bool_swap",
+      "file_path": "src/click/types.py",
+      "line": 556,
+      "description": "Line 556: swap And -> Or",
+      "killed": true,
+      "exit_code": 1,
+      "summary": "1 failed in 0.02s"
+    },
+    {
+      "id": "M08",
+      "operator": "cmp_flip",
+      "file_path": "src/click/types.py",
+      "line": 560,
+      "description": "Line 560: flip IsNot -> Is",
+      "killed": true,
+      "exit_code": 1,
+      "summary": "1 failed in 0.03s"
+    },
+    {
+      "id": "M09",
+      "operator": "const_tweak",
+      "file_path": "src/click/types.py",
+      "line": 562,
+      "description": "Line 562: constant 0 -> 1",
+      "killed": true,
+      "exit_code": 1,
+      "summary": "1 failed, 21 passed in 0.04s"
+    },
+    {
+      "id": "M10",
+      "operator": "delete_branch",
+      "file_path": "src/click/types.py",
+      "line": 610,
+      "description": "Line 610: replace if-body with pass",
+      "killed": true,
+      "exit_code": 1,
+      "summary": "1 failed, 9 passed in 0.02s"
+    },
+    {
+      "id": "M11",
+      "operator": "negate_if",
+      "file_path": "src/click/types.py",
+      "line": 624,
+      "description": "Line 624: negate condition `if result < timedelta(0)`",
+      "killed": true,
+      "exit_code": 1,
+      "summary": "1 failed in 0.02s"
+    },
+    {
+      "id": "M12",
+      "operator": "return_none",
+      "file_path": "src/click/types.py",
+      "line": 570,
+      "description": "Line 570: replace return value with None",
+      "killed": true,
+      "exit_code": 1,
+      "summary": "1 failed, 26 passed in 0.03s"
+    },
+    {
+      "id": "M13",
+      "operator": "bool_swap",
+      "file_path": "src/click/types.py",
+      "line": 577,
+      "description": "Line 577: swap Or -> And",
+      "killed": false,
+      "exit_code": 0,
+      "summary": "27 passed in 0.02s"
+    },
+    {
+      "id": "M14",
+      "operator": "cmp_flip",
+      "file_path": "src/click/types.py",
+      "line": 626,
+      "description": "Line 626: flip Lt -> LtE",
+      "killed": false,
+      "exit_code": 0,
+      "summary": "27 passed in 0.02s"
+    },
+    {
+      "id": "M15",
+      "operator": "const_tweak",
+      "file_path": "src/click/types.py",
+      "line": 560,
+      "description": "Line 560: constant 0 -> 1",
+      "killed": true,
+      "exit_code": 1,
+      "summary": "1 failed, 21 passed in 0.04s"
+    },
+    {
+      "id": "M16",
+      "operator": "delete_branch",
+      "file_path": "src/click/types.py",
+      "line": 624,
+      "description": "Line 624: replace if-body with pass",
+      "killed": true,
+      "exit_code": 1,
+      "summary": "1 failed, 23 passed in 0.03s"
+    },
+    {
+      "id": "M17",
+      "operator": "negate_if",
+      "file_path": "src/click/types.py",
+      "line": 577,
+      "description": "Line 577: negate condition `if not raw or raw != raw.strip()`",
+      "killed": true,
+      "exit_code": 1,
+      "summary": "1 failed in 0.02s"
+    },
+    {
+      "id": "M18",
+      "operator": "return_none",
+      "file_path": "src/click/types.py",
+      "line": 642,
+      "description": "Line 642: replace return value with None",
+      "killed": true,
+      "exit_code": 1,
+      "summary": "1 failed in 0.02s"
+    },
+    {
+      "id": "M19",
+      "operator": "bool_swap",
+      "file_path": "src/click/types.py",
+      "line": 560,
+      "description": "Line 560: swap And -> Or",
+      "killed": true,
+      "exit_code": 1,
+      "summary": "1 failed in 0.02s"
+    },
+    {
+      "id": "M20",
+      "operator": "cmp_flip",
+      "file_path": "src/click/types.py",
+      "line": 594,
+      "description": "Line 594: flip LtE -> Lt",
+      "killed": true,
+      "exit_code": 1,
+      "summary": "1 failed in 0.03s"
+    },
+    {
+      "id": "M21",
+      "operator": "const_tweak",
+      "file_path": "src/click/types.py",
+      "line": 624,
+      "description": "Line 624: constant 0 -> 1",
+      "killed": true,
+      "exit_code": 1,
+      "summary": "1 failed in 0.02s"
+    },
+    {
+      "id": "M22",
+      "operator": "delete_branch",
+      "file_path": "src/click/types.py",
+      "line": 556,
+      "description": "Line 556: replace if-body with pass",
+      "killed": false,
+      "exit_code": 0,
+      "summary": "27 passed in 0.02s"
+    },
+    {
+      "id": "M23",
+      "operator": "negate_if",
+      "file_path": "src/click/types.py",
+      "line": 599,
+      "description": "Line 599: negate condition `if pos != len(raw) or not kwargs`",
+      "killed": true,
+      "exit_code": 1,
+      "summary": "1 failed, 2 passed in 0.02s"
+    },
+    {
+      "id": "M24",
+      "operator": "return_none",
+      "file_path": "src/click/types.py",
+      "line": 645,
+      "description": "Line 645: replace return value with None",
+      "killed": true,
+      "exit_code": 1,
+      "summary": "1 failed, 26 passed in 0.03s"
+    },
+    {
+      "id": "M25",
+      "operator": "bool_swap",
+      "file_path": "src/click/types.py",
+      "line": 634,
+      "description": "Line 634: swap And -> Or",
+      "killed": true,
+      "exit_code": 1,
+      "summary": "1 failed in 0.02s"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "id": "click-custom-version-option",
+  "stage": "select",
+  "title": "Add custom_version_option decorator",
+  "category": "context/runtime",
+  "reasons": [
+    "Symbol click.custom_version_option already exported at base_commit",
+    "Upstream symbol collision at HEAD: HEAD:src/click/decorators.py:559:def custom_version_option("
+  ],
+  "candidate": {
+    "id": "click-custom-version-option",
+    "title": "Add custom_version_option decorator",
+    "category": "context/runtime",
+    "user_story": "Applications needing dynamically computed version strings from plugins or runtime state want a callback-driven --version decorator.",
+    "public_api_change": "click.custom_version_option(callback: Callable[[], str], *param_decls: str, **kwargs)",
+    "api_symbols": [
+      "custom_version_option"
+    ],
+    "behaviour_rules": [
+      "Register an eager option defaulting to '--version' that invokes the user callback and prints its return value before exiting.",
+      "Forward extra option keyword arguments to click.option."
+    ],
+    "edge_cases": [
+      "Custom option flags like '-V', '--ver'",
+      "Callback returning multi-line version output"
+    ],
+    "files_likely_touched": [
+      "src/click/decorators.py",
+      "src/click/__init__.py"
+    ],
+    "why_not_upstream": "Allows arbitrary callable output instead of static version_option strings."
+  }
+}
