@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import json
+import shutil
 import subprocess
+import sys
 from pathlib import Path
 from typing import Any
 
@@ -94,10 +96,9 @@ def run_report() -> dict[str, Any]:
         sum(t["build_sec"] + t["run_sec"] for t in per_task), 2
     )
 
-    harbor_ver = subprocess.check_output(
-        ["sh", "-c", ".venv/bin/harbor --version || harbor --version"],
-        text=True,
-    ).strip()
+    venv_harbor = Path(sys.executable).parent / "harbor"
+    harbor_exe = str(venv_harbor) if venv_harbor.exists() else (shutil.which("harbor") or "harbor")
+    harbor_ver = subprocess.check_output([harbor_exe, "--version"], text=True).strip()
 
     report: dict[str, Any] = {
         "repo": repo_cfg["name"],

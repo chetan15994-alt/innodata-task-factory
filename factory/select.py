@@ -13,26 +13,24 @@ from factory.config import PATHS, load_config
 
 
 def _extract_candidate_symbols(candidate: dict[str, Any]) -> list[str]:
-    symbols: list[str] = []
-    for sym in candidate.get("api_symbols", []):
-        if isinstance(sym, str) and sym.strip():
-            symbols.append(sym.strip())
+    explicit = [
+        sym.strip()
+        for sym in candidate.get("api_symbols", [])
+        if isinstance(sym, str) and sym.strip()
+    ]
+    if explicit:
+        return list(dict.fromkeys(explicit))
 
+    symbols: list[str] = []
     api_text = str(candidate.get("public_api_change", ""))
     for m in re.finditer(r"click\.([A-Za-z_][A-Za-z0-9_]*)", api_text):
         symbols.append(m.group(1))
     for m in re.finditer(r"([a-z_][a-z0-9_]*)\s*=", api_text):
         name = m.group(1)
-        if name not in {"default", "min", "max", "separator", "on_duplicate", "cls"}:
+        if name not in {"default", "min", "max", "separator", "on_duplicate", "cls", "name"}:
             symbols.append(name)
 
-    deduped: list[str] = []
-    seen: set[str] = set()
-    for sym in symbols:
-        if sym not in seen:
-            seen.add(sym)
-            deduped.append(sym)
-    return deduped
+    return list(dict.fromkeys(symbols))
 
 
 def _git_refs_to_check(click_dir: Path) -> list[str]:
@@ -82,9 +80,9 @@ def check_upstream_and_collisions(
         # Search click source and CHANGES.md at both base_commit and origin/main
         for ref in refs:
             if sym[0].isupper():
-                pattern = rf"(class|def)\s+{re.escape(sym)}\b"
+                pattern = rf"(class|def)[[:space:]]+{re.escape(sym)}([^A-Za-z0-9_]|$)"
             else:
-                pattern = rf"\b{re.escape(sym)}\s*[:=]"
+                pattern = rf"(^|[[:space:]])def[[:space:]]+{re.escape(sym)}([^A-Za-z0-9_]|$)|(^|[^A-Za-z0-9_]){re.escape(sym)}[[:space:]]*:"
             cmd = [
                 "git",
                 "-C",
@@ -99,17 +97,20 @@ def check_upstream_and_collisions(
             ]
             proc = subprocess.run(cmd, capture_output=True, text=True)
             if proc.returncode == 0 and proc.stdout.strip():
-                first_hit = proc.stdout.strip().splitlines()[0]
-                # Ignore false matches inside unrelated local variables unless it's a top-level class/def or signature param
-                if sym[0].isupper() or any(
-                    f"{cls_name}(" in api_text or f"Option" in api_text or f"Command" in api_text or f"Group" in api_text or f"Context" in api_text or f"Argument" in api_text
-                    for cls_name in core_params
+                hits = [
+                    ln
+                    for ln in proc.stdout.strip().splitlines()
+                    if ":param " not in ln
+                ]
+                if not hits:
+                    continue
+                first_hit = hits[0]
+                if sym[0].isupper() or f"def {sym}" in first_hit or any(
+                    cls_name in api_text
+                    for cls_name in (*core_params.keys(), "CliRunner")
                 ):
-                    if sym[0].isupper() or f"def __init__" in first_hit or sym in {
-                        p for params in core_params.values() for p in params
-                    }:
-                        reasons.append(f"Upstream symbol collision at {ref}: {first_hit}")
-                        break
+                    reasons.append(f"Upstream symbol collision at {ref}: {first_hit}")
+                    break
 
     # Validate likely touched files exist in src/click
     touched = candidate.get("files_likely_touched", [])
@@ -176,9 +177,14 @@ def _select_diverse(pool: list[dict[str, Any]], count: int) -> tuple[list[dict[s
                 continue
 
             min_dist = min(_candidate_distance(cand, s) for s in selected)
-            # Prefer candidates covering distinct primary files (smaller overlap, higher diversity)
-            if min_dist > best_score:
-                best_score = min_dist
+            richness = min(
+                1.0,
+                (len(cand.get("behaviour_rules", [])) + len(cand.get("edge_cases", [])))
+                / 10.0,
+            )
+            score = 0.60 * min_dist + 0.40 * richness
+            if score > best_score:
+                best_score = score
                 best_idx = idx
 
         if best_idx == -1:
@@ -209,7 +215,9 @@ def run_select(
     repo_map = json.loads(rm_path.read_text(encoding="utf-8"))
 
     PATHS.rejected_dir.mkdir(parents=True, exist_ok=True)
-    # Clear previous stage-3 rejections while keeping stage-5 rejections if any
+    for old_rej in PATHS.rejected_dir.glob("*.json"):
+        if not old_rej.name.endswith("_stage5.json"):
+            old_rej.unlink()
     clean_pool: list[dict[str, Any]] = []
     rejected_stage3: list[dict[str, Any]] = []
 

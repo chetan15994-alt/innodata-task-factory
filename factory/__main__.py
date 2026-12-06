@@ -59,6 +59,7 @@ def main(argv: list[str] | None = None) -> int:
 
     args = parser.parse_args(argv)
     llm = LLMClient(replay=args.replay, refresh_cache=args.refresh_cache)
+    exit_code = 0
 
     if args.stage in ("analyze", "all"):
         console.rule("[bold]Stage 1: Analyze repository[/bold]")
@@ -96,18 +97,20 @@ def main(argv: list[str] | None = None) -> int:
         console.print(
             f"Validated {val['tasks_passed']}/{val['tasks_validated']} tasks"
         )
+        if val["tasks_validated"] == 0 or val["tasks_passed"] < val["tasks_validated"]:
+            exit_code = 1
 
-    if args.stage in ("report", "all"):
+    if args.stage in ("report", "all") or (args.stage == "validate" and args.task is None):
         console.rule("[bold]Stage 6: Generate report[/bold]")
         if llm.ledger.entries:
             llm.write_usage_report()
         rep = run_report()
         _print_report_table(rep)
 
-    if llm.ledger.entries and args.stage != "report":
+    if llm.ledger.entries and args.stage != "report" and not (args.stage == "validate" and args.task is None):
         llm.write_usage_report()
 
-    return 0
+    return exit_code
 
 
 if __name__ == "__main__":

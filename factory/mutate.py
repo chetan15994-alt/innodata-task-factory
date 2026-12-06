@@ -381,14 +381,21 @@ for m in mutants:
         originals[m["file_path"]] = fp.read_text(encoding="utf-8")
     fp.write_text(m["source"], encoding="utf-8")
     try:
-        proc = subprocess.run(
-            ["pytest", "-q", "-p", "no:cacheprovider", "-x", *f2p],
-            cwd="/app",
-            capture_output=True,
-            text=True,
-        )
-        killed = proc.returncode != 0
-        summary = (proc.stdout + "\n" + proc.stderr).strip().splitlines()[-1:] or [""]
+        try:
+            proc = subprocess.run(
+                ["pytest", "-q", "-p", "no:cacheprovider", "-x", *f2p],
+                cwd="/app",
+                capture_output=True,
+                text=True,
+                timeout=5,
+            )
+            killed = proc.returncode != 0
+            exit_code = proc.returncode
+            summary = ((proc.stdout + "\n" + proc.stderr).strip().splitlines()[-1:] or [""])[0]
+        except subprocess.TimeoutExpired:
+            killed = True
+            exit_code = -1
+            summary = "TimeoutExpired (5s) - mutant caused hang/infinite loop"
         results.append({
             "id": m["id"],
             "operator": m["operator"],
@@ -396,8 +403,8 @@ for m in mutants:
             "line": m["line"],
             "description": m["description"],
             "killed": killed,
-            "exit_code": proc.returncode,
-            "summary": summary[0],
+            "exit_code": exit_code,
+            "summary": summary,
         })
     finally:
         fp.write_text(originals[m["file_path"]], encoding="utf-8")

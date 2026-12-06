@@ -1,4 +1,4 @@
-PYTHON := $(shell if [ -x .venv/bin/python ]; then echo .venv/bin/python; else echo python3; fi)
+PYTHON := $(shell if [ ! -f /.dockerenv ] && [ -x .venv/bin/python ]; then echo .venv/bin/python; else echo python3; fi)
 
 .PHONY: setup analyze propose select build validate replay report all clean-runs
 

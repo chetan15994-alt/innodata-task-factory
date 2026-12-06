@@ -50,31 +50,65 @@ def _analyze_task_patch(task_dir: Path, base_commit: str) -> dict[str, Any]:
                 capture_output=True,
                 text=True,
             )
-            # Check newly added exports in __init__.py or top-level defs/params in added lines
             for rel, line_nums in added_by_file.items():
                 if not rel.endswith(".py"):
                     continue
                 src = (wt / rel).read_text(encoding="utf-8")
                 tree = ast.parse(src, filename=rel)
+                # Extract public classes, exports, new public methods, and new public parameters
+                for node in tree.body:
+                    if isinstance(node, ast.ImportFrom) and rel.endswith("__init__.py"):
+                        if getattr(node, "lineno", None) in line_nums:
+                            for a in node.names:
+                                public_symbols.add(f"click.{a.asname or a.name}")
+                    elif isinstance(node, ast.ClassDef) and not node.name.startswith("_"):
+                        if node.lineno in line_nums:
+                            public_symbols.add(node.name)
+                        else:
+                            for item in node.body:
+                                if isinstance(item, ast.FunctionDef) and (
+                                    item.name == "__init__" or not item.name.startswith("_")
+                                ):
+                                    if item.lineno in line_nums and item.name != "__init__":
+                                        public_symbols.add(f"{node.name}.{item.name}")
+                                        continue
+                                    for arg in (
+                                        *item.args.posonlyargs,
+                                        *item.args.args,
+                                        *item.args.kwonlyargs,
+                                    ):
+                                        if (
+                                            arg.arg not in ("self", "cls")
+                                            and getattr(arg, "lineno", None) in line_nums
+                                        ):
+                                            if item.name == "__init__":
+                                                public_symbols.add(f"{node.name}.{arg.arg}")
+                                            else:
+                                                public_symbols.add(
+                                                    f"{node.name}.{item.name}(..., {arg.arg})"
+                                                )
+                    elif (
+                        isinstance(node, ast.FunctionDef)
+                        and not node.name.startswith("_")
+                        and node.lineno in line_nums
+                    ):
+                        public_symbols.add(node.name)
+
                 for node in ast.walk(tree):
                     ln = getattr(node, "lineno", None)
                     if ln not in line_nums:
                         continue
-                    if isinstance(node, ast.ClassDef) and not node.name.startswith("_"):
-                        public_symbols.add(node.name)
-                    elif isinstance(node, ast.ImportFrom) and rel.endswith("__init__.py"):
-                        for a in node.names:
-                            public_symbols.add(a.asname or a.name)
-                    elif isinstance(node, ast.arg) and node.arg not in ("self", "cls"):
-                        public_symbols.add(node.arg)
-                    elif isinstance(node, ast.Raise) and isinstance(node.exc, ast.Call):
+                    if isinstance(node, ast.Raise) and isinstance(node.exc, ast.Call):
                         if isinstance(node.exc.func, ast.Name):
                             error_types.add(node.exc.func.id)
                         elif isinstance(node.exc.func, ast.Attribute):
                             error_types.add(node.exc.func.attr)
                     elif isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute):
                         if node.func.attr == "fail":
-                            error_types.add("UsageError(ctx.fail)")
+                            if isinstance(node.func.value, ast.Name) and node.func.value.id == "self":
+                                error_types.add("BadParameter")
+                            else:
+                                error_types.add("UsageError(ctx.fail)")
         finally:
             subprocess.run(
                 ["git", "-C", str(PATHS.click_repo), "worktree", "remove", "--force", str(wt)],

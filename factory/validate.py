@@ -101,6 +101,7 @@ def check_instruction_leak(task_dir: Path) -> dict[str, Any]:
             len(code_line) < 24
             or code_line.startswith(("#", "def ", "class ", "from ", "import ", '"', "'", "@"))
             or code_line in ("pass", "return None")
+            or re.match(r"^[a-zA-Z_][a-zA-Z0-9_]*\s*:", code_line)
         ):
             continue
         if code_line in instruction:
@@ -406,7 +407,8 @@ def run_validate(
         "results": results,
         "variation": variation_res,
     }
-    (PATHS.out_dir / "validation_summary.json").write_text(
-        json.dumps(summary, indent=2) + "\n", encoding="utf-8"
-    )
+    if not task_filter:
+        (PATHS.out_dir / "validation_summary.json").write_text(
+            json.dumps(summary, indent=2) + "\n", encoding="utf-8"
+        )
     return summary
